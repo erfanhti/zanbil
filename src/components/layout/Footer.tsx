@@ -12,30 +12,30 @@ const Footer = () => {
   }, []);
 
   const socialMediaIconStyle =
-    "p-2 rounded-lg bg-gray-800/50 dark:bg-gray-700 hover:text-gray-300 text-gray-400 transition-all duration-300 hover:-translate-y-1";
+    "inline-flex size-11 items-center justify-center rounded-lg border border-primary-foreground/15 bg-primary-foreground/10 text-primary-foreground/75 transition-colors duration-200 hover:bg-primary-foreground/15 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none";
   return (
-    <footer className="w-full bg-sky-800 dark:bg-gray-800 backdrop-blur-md border-t dark:border-gray-800 border-sky-800 text-gray-300 rtl py-6">
+    <footer className="w-full border-t border-secondary bg-secondary py-8 text-secondary-foreground rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* بخش اصلی فوتر */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
           {/* ستون اول: درباره برند */}
-          <div className="md:col-span-1 flex flex-col space-y-4">
-            <div className="flex items-center gap-2 text-white font-bold text-xl">
-              <Link href="/" className="flex items-center gap-2.5">
-                <div className="p-2.5 bg-sky-600 rounded-2xl dark:shadow-none">
+          <div className="flex flex-col space-y-4 md:col-span-1">
+            <div className="flex items-center gap-2 text-secondary-foreground font-bold text-xl">
+              <Link href="/" className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground">
+                <div className="rounded-xl bg-primary p-2.5 text-primary-foreground">
                   <Store size={26} color="white" strokeWidth={2} />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xl font-black dark:text-white tracking-tight leading-none ">
+                  <span className="text-xl font-black tracking-tight leading-none">
                     نکست شاپ
                   </span>
-                  <span className="text-[10px] text-gray-300 font-bold tracking-widest uppercase">
+                  <span className="text-[10px] font-bold tracking-widest text-secondary-foreground/70 uppercase">
                     Next.js Shop
                   </span>
                 </div>
               </Link>
             </div>
-            <p className="text-sm text-gray-300 leading-relaxed">
+            <p className="text-sm leading-relaxed text-secondary-foreground/80">
               ما در تلاشیم تا بهترین خدمات و تجربه‌ی کاربری را در دنیای وب برای
               شما خلق کنیم. خلاقیت، مأموریت ماست.
             </p>
@@ -43,14 +43,14 @@ const Footer = () => {
 
           {/* ستون دوم: دسترسی سریع */}
           <div>
-            <h3 className="text-white font-semibold text-base mb-4 border-r-2 border-sky-500 pr-2">
+            <h3 className="mb-4 border-r-2 border-brand-accent pr-2 text-base font-semibold text-secondary-foreground">
               دسترسی سریع
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-sm text-secondary-foreground/80">
               <li>
                 <Link
                   href="/"
-                  className="hover:text-sky-500 transition-colors duration-200 block py-1"
+                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
                 >
                   صفحه اصلی
                 </Link>
@@ -58,7 +58,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/services"
-                  className="hover:text-sky-500 transition-colors duration-200 block py-1"
+                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
                 >
                   خدمات ما
                 </Link>
@@ -66,7 +66,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/tracking"
-                  className="hover:text-sky-500 transition-colors duration-200 block py-1"
+                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
                 >
                   پیگیری سفارش
                 </Link>
@@ -76,14 +76,14 @@ const Footer = () => {
 
           {/* ستون سوم: پشتیبانی */}
           <div>
-            <h3 className="text-white font-semibold text-base mb-4 border-r-2 border-sky-500 pr-2">
+            <h3 className="mb-4 border-r-2 border-brand-accent pr-2 text-base font-semibold text-secondary-foreground">
               پشتیبانی
             </h3>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-sm text-secondary-foreground/80">
               <li>
                 <Link
                   href="/faq"
-                  className="hover:text-sky-500 transition-colors duration-200 block py-1"
+                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
                 >
                   سوالات متداول
                 </Link>
@@ -91,7 +91,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/contact"
-                  className="hover:text-sky-500 transition-colors duration-200 block py-1"
+                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
                 >
                   تماس با ما
                 </Link>
@@ -99,7 +99,7 @@ const Footer = () => {
               <li>
                 <Link
                   href="/about"
-                  className="hover:text-sky-500 transition-colors duration-200 block py-1"
+                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
                 >
                   درباره ما
                 </Link>
@@ -108,10 +108,10 @@ const Footer = () => {
           </div>
 
           <div className="flex flex-col space-y-4">
-            <h3 className="text-white font-semibold text-base border-r-2 border-sky-500 pr-2">
+            <h3 className="border-r-2 border-brand-accent pr-2 text-base font-semibold text-secondary-foreground">
               همراه ما باشید
             </h3>
-            <p className="text-sm text-gray-300">
+            <p className="text-sm text-secondary-foreground/80">
               آخرین اخبار و به‌روزرسانی‌ها را دنبال کنید.
             </p>
             <div className="flex items-center gap-4">
@@ -182,15 +182,15 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-400 dark:border-gray-700  pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-300">
+        <div className="mt-2 flex flex-col items-center justify-between gap-4 border-t border-secondary-foreground/20 pt-6 text-xs text-secondary-foreground/75 sm:flex-row">
           <div>
             <p>© {currentYear ?? ""} تمام حقوق این وب‌سایت محفوظ است.</p>
           </div>
-          <div className="flex items-center gap-1 text-gray-300">
+          <div className="flex items-center gap-1 text-secondary-foreground/75">
             <span>طراحی شده با</span>
             <Heart
               size={12}
-              className="text-rose-500 fill-rose-500 animate-pulse"
+              className="animate-pulse fill-brand-accent text-brand-accent motion-reduce:animate-none"
             />
             <span>توسط عرفان حاتمی</span>
           </div>

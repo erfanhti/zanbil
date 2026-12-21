@@ -1,7 +1,17 @@
 import { cancelOrder } from "@/actions/orderActions";
-import { AlertTriangle, Loader2, X } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import toast from "react-hot-toast";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Textarea } from "@/components/ui/textarea";
 
 interface CancelOrderModalProps {
   orderId: string;
@@ -60,43 +70,29 @@ export default function CancelOrderModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        onClick={!isPending ? onClose : undefined}
-      />
-
-      {/* Modal */}
-      <div className="relative bg-white dark:bg-gray-800 rounded-2xl dark:text-gray-300 shadow-2xl w-full max-w-md max-h-full p-6 animate-in fade-in zoom-in duration-200 overflow-y-scroll no-scrollbar">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-5">
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open && !isPending) onClose();
+      }}
+    >
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-5 sm:max-w-md sm:p-6">
+        <div className="mb-5 flex items-start gap-3 pe-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
-              <AlertTriangle
-                size={20}
-                className="text-red-600 dark:text-red-400"
-              />
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-destructive/10">
+              <AlertTriangle size={20} className="text-destructive" />
             </div>
             <div>
-              <h3 className="text-base font-bold ">لغو سفارش</h3>
-              <p className="text-xs text-gray-400 font-mono mt-0.5">
+              <DialogTitle className="text-base font-bold">لغو سفارش</DialogTitle>
+              <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                 {orderNumber}
               </p>
             </div>
           </div>
-          <button
-            onClick={onClose}
-            disabled={isPending}
-            className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition cursor-pointer disabled:opacity-50"
-          >
-            <X size={18} />
-          </button>
         </div>
 
-        {/* Warning */}
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/50 rounded-xl p-3 mb-5">
-          <p className="text-sm text-red-700 dark:text-red-400 leading-relaxed">
+        <div className="mb-5 rounded-lg border border-destructive/30 bg-destructive/10 p-3">
+          <p className="text-sm leading-relaxed text-foreground">
             با لغو این سفارش، موجودی محصولات به انبار بازمی‌گردد. این عملیات
             قابل بازگشت نیست.
           </p>
@@ -112,59 +108,65 @@ export default function CancelOrderModal({
               )}
             </legend>
 
-            <div className="flex flex-col gap-2">
+            <RadioGroup
+              value={cancelReason}
+              onValueChange={setCancelReason}
+              disabled={isPending}
+              className="flex flex-col gap-2"
+            >
               {(accessLevel === "ADMIN" ? adminReasons : customerReasons).map(
-                (item) => (
-                  <label
+                (item) => {
+                  const id = `cancel-reason-${item.value}`;
+                  return (
+                  <Label
                     key={item.value}
-                    className={`flex items-center gap-3 p-4 border rounded-xl transition cursor-pointer ${
+                    htmlFor={id}
+                    className={`flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-colors ${
                       cancelReason === item.value
-                        ? "border-sky-600 bg-sky-50 dark:bg-gray-700"
-                        : "border-gray-300 dark:border-gray-700"
+                        ? "border-primary bg-primary/5"
+                        : "border-border bg-card"
                     } ${isPending ? "opacity-60 cursor-not-allowed" : ""}`}
                   >
-                    <input
-                      type="radio"
-                      name="cancelReason"
+                    <RadioGroupItem
+                      id={id}
                       value={item.value}
-                      checked={cancelReason === item.value}
-                      onChange={(e) => setCancelReason(e.target.value)}
-                      disabled={isPending}
                     />
-
                     <span>{item.label}</span>
-                  </label>
-                ),
+                  </Label>
+                  );
+                },
               )}
-            </div>
+            </RadioGroup>
           </fieldset>
 
           <div>
-            <label className="block mb-2 text-sm font-medium">
+            <Label className="mb-2 block text-sm font-medium">
               توضیحات تکمیلی
               {cancelReason === "other" && (
                 <span className="text-red-500"> *</span>
               )}
-            </label>
+            </Label>
 
-            <textarea
+            <Textarea
               rows={4}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               disabled={isPending}
               required={cancelReason === "other"}
               placeholder="در صورت نیاز توضیحات بیشتری وارد کنید..."
-              className="w-full focus:ring-1! focus:ring-red-400! resize-none"
+              className="min-h-24 resize-none focus-visible:ring-destructive/20"
             />
           </div>
         </div>
 
         {/* Buttons */}
-        <div className="flex gap-3 mt-2">
-          <button
+        <DialogFooter className="mt-5 flex-row gap-3">
+          <Button
+            type="button"
             onClick={handleConfirm}
             disabled={isPending || !cancelReason.trim()}
-            className="flex-1 flex items-center justify-center gap-2 py-3 bg-red-700 hover:bg-red-500 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold rounded-xl transition active:scale-95 cursor-pointer shadow-lg  dark:shadow-none"
+            variant="destructive"
+            className="min-h-11 flex-1 gap-2 font-bold"
           >
             {isPending ? (
               <>
@@ -174,16 +176,18 @@ export default function CancelOrderModal({
             ) : (
               "تأیید و لغو سفارش"
             )}
-          </button>
-          <button
+          </Button>
+          <Button
+            type="button"
             onClick={onClose}
             disabled={isPending}
-            className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50"
+            variant="outline"
+            className="min-h-11 flex-1 font-bold"
           >
             انصراف
-          </button>
-        </div>
-      </div>
-    </div>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

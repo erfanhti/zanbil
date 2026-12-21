@@ -11,6 +11,7 @@ import { getRecentlyViewed } from "@/utils/recentlyViewed";
 import type { RecentlyViewedProduct } from "@/utils/recentlyViewed";
 import { getProductPricing } from "@/utils/productPricing";
 import DiscountCountdown from "@/components/modules/mainPage/DiscountCountdown";
+import { Badge } from "@/components/ui/badge";
 
 export default function RecentlyViewedSection() {
   const [products, setProducts] = useState<RecentlyViewedProduct[]>([]);
@@ -41,49 +42,52 @@ export default function RecentlyViewedSection() {
             <Link
               key={product._id}
               href={`/product/${product._id}`}
-              className="shrink-0 w-40 sm:w-48 snap-start group"
+              className="group w-40 shrink-0 snap-start rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-48"
             >
-              <div className="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 dark:border-gray-700">
-                <div className="relative w-full aspect-square bg-gray-50 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
+              <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-[0_4px_12px_rgba(15,23,42,0.12)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,23,42,0.16)] motion-reduce:transform-none motion-reduce:transition-none dark:shadow-none">
+                <div className="relative aspect-square w-full overflow-hidden bg-muted">
                   {product.images?.length > 0 ? (
                     <Image
                       src={product.images[0].url}
                       alt={product.name}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
                     />
                   ) : (
-                    <ImageIcon className="text-gray-300 dark:text-gray-600" />
+                    <div className="flex h-full items-center justify-center text-muted-foreground">
+                      <ImageIcon aria-hidden="true" className="size-10" />
+                    </div>
                   )}
                   {hasDiscount && (
-                    <span className="absolute top-2 right-2 bg-red-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">
+                    <Badge variant="accent" className="absolute inset-s-2 top-2 h-7 border-0 shadow-sm">
                       {e2p(product.discount)}٪
-                    </span>
+                    </Badge>
                   )}
                   {hasDiscount && product.discountEndsAt && (
                     <DiscountCountdown
                       endsAt={product.discountEndsAt}
-                      className="absolute bottom-2 right-2"
+                      variant="card"
+                      className="absolute inset-x-2 bottom-2 max-w-none justify-between rounded-lg px-2 py-2 shadow-none"
                     />
                   )}
                 </div>
-                <div className="p-3">
-                  <h3 className="text-xs font-bold text-gray-800 dark:text-gray-200 line-clamp-2 mb-2 leading-5">
+                <div className="flex grow flex-col px-3 py-3">
+                  <h3 className="mb-2 line-clamp-2 min-h-10 text-xs font-bold leading-5 text-foreground">
                     {product.name}
                   </h3>
                   {product.stock === 0 ? (
-                    <span className="text-xs text-gray-400">ناموجود</span>
+                    <Badge variant="destructive" className="self-start">ناموجود</Badge>
                   ) : (
-                    <span className="text-sm font-black text-sky-600 dark:text-sky-400">
+                    <span className="mt-auto text-sm font-bold text-foreground">
                       {sp(pricing.finalPrice)}
-                      <span className="text-[10px] font-normal text-gray-400 mr-1">
+                      <span className="mr-1 text-[10px] font-normal text-muted-foreground">
                         تومان
                       </span>
                     </span>
                   )}
                 </div>
-              </div>
+              </article>
             </Link>
           );
         })}

@@ -6,6 +6,10 @@ import { Star, MessageSquare } from "lucide-react";
 import { submitReview } from "@/actions/reviewActions";
 import toast from "react-hot-toast";
 import { e2p } from "@/utils/replaceNumbers";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export interface ProductReview {
   _id: string;
@@ -110,11 +114,11 @@ export default function ProductReviewsSection({
     <div className="space-y-6">
       {/* Rating Summary */}
       {totalReviews > 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+        <Card className="rounded-lg border-border p-4 sm:p-6">
           <div className="flex flex-col sm:flex-row gap-6 items-center">
             {/* Overall score */}
-            <div className="flex flex-col items-center justify-center bg-sky-50 dark:bg-sky-900/20 rounded-2xl p-4 min-w-35 text-center shrink-0">
-              <span className="text-5xl font-black text-sky-700 dark:text-sky-400">
+            <div className="flex min-w-35 shrink-0 flex-col items-center justify-center rounded-lg bg-primary/10 p-4 text-center">
+              <span className="text-5xl font-black text-primary">
                 {e2p(rating.toFixed(1))}
               </span>
 
@@ -125,14 +129,15 @@ export default function ProductReviewsSection({
                     size={16}
                     className={
                       s <= Math.round(rating)
-                        ? "fill-yellow-400 text-yellow-400"
-                        : "text-gray-300 dark:text-gray-600"
+                        ? "fill-warning-soft text-warning-soft"
+                        : "text-muted-foreground"
                     }
+                    aria-hidden="true"
                   />
                 ))}
               </div>
 
-              <span className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+              <span className="mt-2 text-xs text-muted-foreground">
                 بر اساس {e2p(totalReviews)} رأی
               </span>
             </div>
@@ -144,27 +149,28 @@ export default function ProductReviewsSection({
 
                 return (
                   <div key={star} className="flex items-center gap-3">
-                    <div className="flex items-center gap-1 w-16 shrink-0">
-                      <span className="text-sm text-gray-600 dark:text-gray-400">
+                    <div className="flex w-16 shrink-0 items-center gap-1">
+                      <span className="text-sm text-muted-foreground">
                         {e2p(star)}
                       </span>
 
                       <Star
                         size={12}
-                        className="fill-yellow-400 text-yellow-400"
+                        className="fill-warning-soft text-warning-soft"
+                        aria-hidden="true"
                       />
                     </div>
 
-                    <div className="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
                       <div
-                        className="h-full bg-yellow-400 rounded-full transition-all duration-500"
+                        className="h-full rounded-full bg-warning-soft transition-all duration-500 motion-reduce:transition-none"
                         style={{
                           width: `${pct}%`,
                         }}
                       />
                     </div>
 
-                    <span className="text-xs text-gray-500 dark:text-gray-400 w-5 text-left shrink-0">
+                    <span className="w-5 shrink-0 text-left text-xs text-muted-foreground">
                       {e2p(count)}
                     </span>
                   </div>
@@ -172,16 +178,16 @@ export default function ProductReviewsSection({
               })}
             </div>
           </div>
-        </div>
+        </Card>
       )}
 
       {/* Submit Review Form */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4">
-        <h3 className="font-bold text-gray-800 dark:text-gray-200 mb-4 flex items-center gap-2">
-          <MessageSquare size={18} className="text-sky-500" />
+      <Card className="gap-0 rounded-lg border-border p-4">
+        <h3 className="mb-4 flex items-center gap-2 font-bold text-foreground">
+          <MessageSquare aria-hidden="true" size={18} className="text-primary" />
           ثبت امتیاز و دیدگاه
         </h3>
-        <p className="mb-4 text-xs leading-6 text-gray-500 dark:text-gray-400">
+        <p className="mb-4 text-xs leading-6 text-muted-foreground">
           برای هر محصول یک امتیاز دارید که با انتخاب دوباره به‌روزرسانی می‌شود؛ دیدگاه‌های متنی را می‌توانید هرچند بار بخواهید ثبت کنید.
         </p>
 
@@ -193,68 +199,74 @@ export default function ProductReviewsSection({
         >
           {/* Star selector */}
           <div>
-            <label className="text-sm text-gray-600 dark:text-gray-400 mb-2 block">
+            <Label className="mb-2 block text-sm text-muted-foreground">
               امتیاز شما:
-            </label>
+            </Label>
 
             <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((s) => (
-                <button
+                <Button
+                  variant="ghost"
+                  size="icon"
                   type="button"
                   key={s}
                   onClick={() => setSelectedRating(s)}
                   onMouseEnter={() => setStarHover(s)}
                   onMouseLeave={() => setStarHover(0)}
-                  className="focus:outline-none cursor-pointer transition-transform active:scale-90"
+                  aria-label={`امتیاز ${e2p(s)} از ۵`}
+                  aria-pressed={selectedRating === s}
+                  className="size-11 rounded-lg text-warning-soft hover:bg-warning/10 hover:text-warning-soft"
                 >
                   <Star
                     size={28}
-                    className={`transition-colors ${
+                    className={`size-7 transition-colors ${
                       s <= (starHover || selectedRating)
-                        ? "fill-yellow-400 text-yellow-400"
-                        : "text-gray-300 dark:text-gray-600"
+                        ? "fill-warning-soft text-warning-soft"
+                        : "text-muted-foreground"
                     }`}
+                    aria-hidden="true"
                   />
-                </button>
+                </Button>
               ))}
             </div>
           </div>
 
           {/* Comment */}
           <div>
-            <label
+            <Label
               htmlFor="comment"
-              className="text-sm text-gray-600 dark:text-gray-400 mb-2 block"
+              className="mb-2 block text-sm text-muted-foreground"
             >
               دیدگاه (اختیاری):
-            </label>
+            </Label>
 
-            <textarea
+            <Textarea
               name="comment"
               id="comment"
               rows={3}
               placeholder="تجربه خرید خود را بنویسید..."
-              className="w-full resize-none"
+              className="resize-none"
             />
           </div>
 
           {/* Submit */}
-          <button
+          <Button
+            variant="default"
             type="submit"
             disabled={isPending || selectedRating === 0}
-            className="px-6 py-2.5 bg-sky-700 hover:bg-sky-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold rounded-xl text-sm transition flex items-center gap-2 cursor-pointer active:scale-95"
+            className="h-11 gap-2 rounded-lg px-6 text-sm font-bold"
           >
             {isPending ? (
               <>
-                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground motion-reduce:animate-none" />
                 در حال ارسال...
               </>
             ) : (
               "ثبت دیدگاه"
             )}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
 
       {/* Reviews List */}
       {commentCount > 0 ? (
@@ -263,21 +275,21 @@ export default function ProductReviewsSection({
             <div
               id={`product-review-${rev._id}`}
               key={rev._id}
-              className={`scroll-mt-24 bg-white dark:bg-gray-800 rounded-2xl border p-5 transition ${targetReviewId === rev._id ? "border-amber-400 ring-2 ring-amber-200 dark:ring-amber-900" : "border-gray-200 dark:border-gray-700"}`}
+              className={`scroll-mt-24 rounded-lg border bg-card p-4 text-card-foreground transition-colors sm:p-5 motion-reduce:transition-none ${targetReviewId === rev._id ? "border-warning-soft ring-2 ring-warning-soft/30" : "border-border"}`}
             >
               <div className="flex items-start gap-3">
                 {/* Avatar */}
-                <div className="w-10 h-10 rounded-full bg-linear-to-br from-sky-500 to-sky-700 flex items-center justify-center text-white font-bold text-sm shrink-0">
+                <div aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                   {(rev.user?.name || "؟")[0]}
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
-                    <span className="font-bold text-gray-800 dark:text-gray-200 text-sm">
+                    <span className="text-sm font-bold text-foreground">
                       {rev.user?.name || "کاربر ناشناس"}
                     </span>
 
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-muted-foreground">
                       {rev.createdAt
                         ? e2p(
                             new Date(rev.createdAt).toLocaleDateString("fa-IR"),
@@ -288,15 +300,15 @@ export default function ProductReviewsSection({
 
                   {/* Comment */}
                   {rev.comment?.trim() && (
-                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <p className="text-sm leading-relaxed text-foreground">
                       {rev.comment}
                     </p>
                   )}
                   {rev.adminReply && (
-                    <div className="mt-4 rounded-xl border-r-4 border-sky-500 bg-sky-50 p-4 dark:bg-sky-950/30">
-                      <p className="mb-1 text-xs font-bold text-sky-700 dark:text-sky-300">پاسخ مدیر</p>
-                      <p className="whitespace-pre-wrap text-sm leading-relaxed text-gray-700 dark:text-gray-200">{rev.adminReply}</p>
-                      {rev.adminRepliedAt && <p className="mt-2 text-xs text-gray-400">{e2p(new Date(rev.adminRepliedAt).toLocaleDateString("fa-IR"))}</p>}
+                    <div className="mt-4 rounded-lg border-r-4 border-primary bg-primary/5 p-4">
+                      <p className="mb-1 text-xs font-bold text-primary">پاسخ مدیر</p>
+                      <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">{rev.adminReply}</p>
+                      {rev.adminRepliedAt && <p className="mt-2 text-xs text-muted-foreground">{e2p(new Date(rev.adminRepliedAt).toLocaleDateString("fa-IR"))}</p>}
                     </div>
                   )}
                 </div>
@@ -305,15 +317,15 @@ export default function ProductReviewsSection({
           ))}
         </div>
       ) : (
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 py-12 text-center">
-          <MessageSquare className="w-10 h-10 mx-auto mb-3 text-gray-300 dark:text-gray-600" />
+        <Card className="items-center gap-0 border-border py-12 text-center">
+          <MessageSquare aria-hidden="true" className="mx-auto mb-3 size-10 text-muted-foreground" />
 
-          <p className="text-gray-400 text-sm">هنوز دیدگاهی ثبت نشده است</p>
+          <p className="text-sm text-muted-foreground">هنوز دیدگاهی ثبت نشده است</p>
 
-          <p className="text-gray-300 dark:text-gray-600 text-xs mt-1">
+          <p className="mt-1 text-xs text-muted-foreground">
             اولین نفری باشید که نظر می‌دهد!
           </p>
-        </div>
+        </Card>
       )}
     </div>
   );

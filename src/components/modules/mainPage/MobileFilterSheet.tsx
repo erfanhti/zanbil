@@ -1,73 +1,75 @@
 "use client";
 
+import { useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import { Filter, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import {
-  useRef,
-  useState,
-  useEffect,
-  type ReactNode,
-  type TouchEvent,
-} from "react";
-import { createPortal } from "react-dom";
-import { X, Filter } from "lucide-react";
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 
 interface MobileFilterSheetProps {
   isOpen: boolean;
   onClose: () => void;
+  onApply: () => void;
   children: ReactNode;
 }
 
-const CLOSE_THRESHOLD = 120; // پیکسل جابجایی برای بستن خودکار شیت
+const CLOSE_THRESHOLD = 120;
+const CLOSE_DURATION_MS = 300;
 
 export default function MobileFilterSheet({
   isOpen,
   onClose,
+  onApply,
   children,
 }: MobileFilterSheetProps) {
-  const [mounted, setMounted] = useState(false);
+  const startYRef = useRef<number | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
-  const startYRef = useRef<number>(0);
-  const sheetRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => setMounted(true), []);
-
   useEffect(() => {
     if (isOpen) {
-      setIsClosing(false);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
       setDragY(0);
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
+      setIsDragging(false);
+      setIsClosing(false);
     }
+
     return () => {
-      document.body.style.overflow = "";
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     };
   }, [isOpen]);
 
   const handleClose = () => {
+    if (isClosing) return;
+    setIsDragging(false);
     setIsClosing(true);
-    setTimeout(() => {
-      onClose();
-      setIsClosing(false);
-    }, 250);
+    closeTimerRef.current = setTimeout(onClose, CLOSE_DURATION_MS);
   };
 
-  // ─── منطق درگ (لمسی) ───
-  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    startYRef.current = e.touches[0].clientY;
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    if (isClosing) return;
+    startYRef.current = event.touches[0]?.clientY ?? null;
     setIsDragging(true);
   };
 
-  const handleTouchMove = (e: TouchEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    const currentY = e.touches[0].clientY;
-    const delta = currentY - startYRef.current;
-    if (delta > 0) setDragY(delta); // فقط کشیدن به سمت پایین مجاز است
+  const handleTouchMove = (event: TouchEvent<HTMLDivElement>) => {
+    if (!isDragging || startYRef.current === null) return;
+    const currentY = event.touches[0]?.clientY;
+    if (currentY === undefined) return;
+    setDragY(Math.max(0, currentY - startYRef.current));
   };
 
   const handleTouchEnd = () => {
+    startYRef.current = null;
     setIsDragging(false);
     if (dragY > CLOSE_THRESHOLD) {
       handleClose();
@@ -76,54 +78,58 @@ export default function MobileFilterSheet({
     }
   };
 
-  if (!mounted || (!isOpen && !isClosing)) return null;
-
-  return createPortal(
-    <div className="fixed inset-0 z-999 md:hidden">
-      {/* Overlay */}
-      <div
-        className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
-          isClosing || !isOpen ? "opacity-0" : "opacity-100"
-        }`}
-        onClick={handleClose}
-      />
-
-      {/* Sheet */}
-      <div
-        ref={sheetRef}
+  return (
+    <Sheet
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
+      <SheetContent
+        side="bottom"
+        showCloseButton={false}
+        className="max-h-[85dvh] gap-0 overflow-hidden rounded-t-3xl border-x-0 border-b-0 p-0 pb-[env(safe-area-inset-bottom)]"
+        style={{
+          translate: isClosing ? "0 100%" : `0 ${dragY}px`,
+          transition: isDragging ? "none" : `translate ${CLOSE_DURATION_MS}ms ease-out`,
+        }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        style={{
-          transform: `translateY(${isClosing || !isOpen ? "100%" : `${dragY}px`})`,
-          transition: isDragging ? "none" : "transform 300ms ease-out",
-        }}
-        className="absolute bottom-0 left-0 right-0 max-h-[85vh] bg-white dark:bg-gray-800 rounded-t-3xl shadow-2xl flex flex-col"
       >
-        {/* دستگیره کشیدن */}
-        <div className="flex justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing shrink-0">
-          <div className="w-12 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600" />
+        <div
+          aria-hidden="true"
+          className="flex shrink-0 justify-center py-3"
+        >
+          <div className="h-1.5 w-12 rounded-full bg-muted-foreground/30" />
         </div>
 
-        {/* هدر */}
-        <div className="flex items-center justify-between px-5 pb-3 border-b border-gray-100 dark:border-gray-700 shrink-0">
-          <h3 className="font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-            <Filter size={18} />
+        <SheetHeader className="flex-row items-center justify-between border-b border-border px-5 pb-3 pt-0">
+          <SheetTitle className="flex items-center gap-2 text-base">
+            <Filter aria-hidden="true" className="size-4.5" />
             فیلترها
-          </h3>
-          <button
-            type="button"
-            onClick={handleClose}
-            className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-colors cursor-pointer"
-          >
-            <X size={20} />
-          </button>
-        </div>
+          </SheetTitle>
+          <SheetClose asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className="size-11 rounded-lg"
+              aria-label="بستن فیلترها"
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </SheetClose>
+        </SheetHeader>
 
-        {/* محتوا (اسکرول‌شونده) */}
-        <div className="overflow-y-auto p-5 pb-8">{children}</div>
-      </div>
-    </div>,
-    document.body,
+        <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
+
+        <div className="shrink-0 border-t border-border bg-popover p-4">
+          <Button type="button" className="min-h-11 w-full" onClick={onApply}>
+            اعمال فیلترها
+          </Button>
+        </div>
+      </SheetContent>
+    </Sheet>
   );
 }

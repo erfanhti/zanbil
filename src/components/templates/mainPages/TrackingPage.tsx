@@ -9,6 +9,11 @@ import {
   type TrackOrderSuccess,
   type TrackOrderResult,
 } from "@/actions/orderActions";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 const initialState: TrackOrderResult = {
   success: false,
@@ -27,58 +32,58 @@ export default function TrackingPage() {
         {/* عنوان صفحه */}
         <div className="text-center">
           <div className="flex justify-center mb-4">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-100 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">
-              <PackageSearch className="mt-1 shrink-0 text-sky-600" size={32} strokeWidth={1.8} />
+            <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <PackageSearch className="shrink-0" size={32} strokeWidth={1.8} />
             </div>
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold dark:text-gray-200 mb-2">
+          <h1 className="mb-2 text-2xl font-bold text-foreground md:text-3xl">
             پیگیری سفارش
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-muted-foreground">
             شماره سفارش خود را وارد کنید تا از آخرین وضعیت آن مطلع شوید
           </p>
         </div>
 
         {/* فرم جستجو */}
-        <form
-          action={formAction}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6 flex flex-col sm:flex-row gap-3"
-        >
+        <Card className="rounded-lg p-4 sm:p-6">
+        <form action={formAction} className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground">
               <Search size={20} />
             </div>
-            <input
+            <Input
               type="text"
               name="orderNumber"
               placeholder="مثلاً: ORD-1234567890-ABCDEFG"
               defaultValue={state.success ? state.order.orderNumber : ""}
-              className="w-full pr-11!"
+              className="h-12 pe-11 pr-10"
             />
           </div>
-          <button
+          <Button
             type="submit"
             disabled={isPending}
-            className="bg-sky-700 hover:bg-sky-600 disabled:bg-gray-500 text-white font-bold px-6 py-3 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            size="lg"
+            className="min-h-12 gap-2 px-6 font-semibold"
           >
             {isPending ? (
               <>
-                <span className="w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin"></span>
+                <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground motion-reduce:animate-none" />
                 در حال جستجو
               </>
             ) : (
               "پیگیری سفارش"
             )}
-          </button>
+          </Button>
         </form>
+        </Card>
 
         {/* پیام خطا */}
         {state.success === false && state.message && (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40 rounded-xl p-4 text-center">
-            <p className="text-sm text-red-600 dark:text-red-400 font-medium">
+          <Alert variant="destructive" className="text-center">
+            <AlertDescription className="font-medium">
               {state.message}
-            </p>
-          </div>
+            </AlertDescription>
+          </Alert>
         )}
 
         {/* نتیجه */}
@@ -90,60 +95,55 @@ export default function TrackingPage() {
   );
 }
 
-const STATUS_MAP = {
+const STATUS_MAP: Record<string, { label: string; variant: "warning" | "info" | "success" | "destructive" }> = {
   pending: {
     label: "در انتظار تایید",
-    color:
-      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-400",
+    variant: "warning",
   },
   confirmed: {
     label: "تایید شده",
-    color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400",
+    variant: "info",
   },
   processing: {
     label: "در حال پردازش",
-    color:
-      "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400",
+    variant: "info",
   },
   shipped: {
     label: "ارسال شده",
-    color: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-400",
+    variant: "info",
   },
   delivered: {
     label: "تحویل داده شده",
-    color:
-      "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400",
+    variant: "success",
   },
   cancelled: {
     label: "لغو شده",
-    color: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400",
+    variant: "destructive",
   },
 };
 
 function OrderResult({ order }: { order: TrackOrderSuccess["order"] }) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+    <Card className="gap-0 overflow-hidden rounded-lg p-0 animate-in fade-in zoom-in-95 duration-300 motion-reduce:animate-none">
       {/* هدر نتیجه */}
-      <div className="p-5 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between flex-wrap gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-5">
         <div>
-          <p className="font-mono text-xs text-gray-400 mb-1">
+          <p className="mb-1 font-mono text-xs text-muted-foreground">
             {order.orderNumber}
           </p>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-muted-foreground">
             تاریخ ثبت:{" "}
             {e2p(new Date(order.createdAt).toLocaleDateString("fa-IR"))}
           </p>
         </div>
-        <span
-          className={`text-xs px-3 py-1.5 rounded-full font-medium ${STATUS_MAP[order.status]?.color}`}
-        >
+        <Badge variant={STATUS_MAP[order.status]?.variant ?? "muted"} className="h-8 rounded-full px-3 text-sm">
           {STATUS_MAP[order.status]?.label}
-        </span>
+        </Badge>
       </div>
 
       {/* Timeline */}
-      <div className="p-5 border-b border-gray-100 dark:border-gray-700">
-        <h4 className="text-sm font-bold text-gray-600 dark:text-gray-400 mb-4">
+      <div className="border-b border-border p-5">
+        <h4 className="mb-4 text-sm font-semibold text-foreground">
           مراحل پیگیری سفارش
         </h4>
         <OrderTimeline
@@ -152,6 +152,6 @@ function OrderResult({ order }: { order: TrackOrderSuccess["order"] }) {
           createdAt={order.createdAt}
         />
       </div>
-    </div>
+    </Card>
   );
 }

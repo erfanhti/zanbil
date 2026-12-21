@@ -3,13 +3,9 @@
 import { useCallback } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { ArrowUpDown } from "lucide-react";
-import { sp } from "@/utils/replaceNumbers";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-interface TopFilterSectionProps {
-  totalCount: number;
-}
-
-function TopFilterSection({ totalCount }: TopFilterSectionProps) {
+function TopFilterSection() {
   const router = useRouter();
   const pathName = usePathname();
   const searchParams = useSearchParams();
@@ -35,6 +31,10 @@ function TopFilterSection({ totalCount }: TopFilterSectionProps) {
     router.replace(`${pathName}?${queryString}`, { scroll: false });
   };
 
+  const handleSortChange = (value: string) => {
+    sortChangeHandler(value || currentSort);
+  };
+
   type SortId =
     "newest" | "price_desc" | "price_asc" | "discount_desc" | "sales_desc";
 
@@ -52,38 +52,33 @@ function TopFilterSection({ totalCount }: TopFilterSectionProps) {
   ];
 
   return (
-    <div className="flex items-center gap-4 ">
-      {/* آیکون و عنوان بخش */}
-      <div className="hidden lg:flex items-center gap-1 dark:text-gray-400 text-sm font-medium whitespace-nowrap">
-        <ArrowUpDown className="w-4 h-4" />
-        <span>مرتب‌سازی براساس :</span>
+    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+      <div className="hidden shrink-0 items-center gap-1 text-sm font-medium text-muted-foreground lg:flex">
+        <ArrowUpDown aria-hidden="true" className="size-4" />
+        <span>مرتب‌سازی بر اساس:</span>
       </div>
 
-      {/* لیست دکمه‌ها */}
-      <ul className="flex items-center gap-2">
-        {sortOptions.map((option) => {
-          const isActive = currentSort === option.id;
-          return (
-            <li key={option.id}>
-              <button
-                type="button"
-                onClick={() => sortChangeHandler(option.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-xl transition-all duration-200 whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? "bg-sky-600 text-white shadow-sm shadow-sky-100 dark:shadow-none"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
-                }`}
-              >
+      <div className="min-w-0 flex-1 basis-0">
+        <ToggleGroup
+          type="single"
+          value={currentSort}
+          onValueChange={handleSortChange}
+          aria-label="مرتب‌سازی محصولات"
+          variant="outline"
+          size="sm"
+          dir="rtl"
+          className="w-full flex-wrap justify-start gap-1.5"
+        >
+          {sortOptions.map((option) => {
+            return (
+              <ToggleGroupItem key={option.id} value={option.id} className="px-2 text-xs">
                 {option.label}
-              </button>
-            </li>
-          );
-        })}
-        <div className="max-xl:absolute max-xl:top-2 max-xl:left-20 text-xs text-sky-600 bg-gray-100 dark:bg-gray-700 px-3 py-1.5 rounded-xl font-medium flex items-center gap-1">
-          <span>{sp(totalCount)}</span>
-          <span>محصول </span>
-        </div>
-      </ul>
+              </ToggleGroupItem>
+            );
+          })}
+        </ToggleGroup>
+      </div>
+
     </div>
   );
 }

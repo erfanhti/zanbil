@@ -11,6 +11,9 @@ import HomeCategoryPromos from "@/components/modules/mainPage/HomeCategoryPromos
 import HomeServiceBanners from "@/components/modules/mainPage/HomeServiceBanners";
 import type { IProduct } from "@/models/Product";
 import type { ICategory } from "@/models/Category";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 interface HomePageProps {
   bestSelling: IProduct[];
@@ -29,30 +32,27 @@ function HomePage({
     <div>
       <div className="container mx-auto flex flex-col gap-10 p-4 md:gap-14">
         <ScrollReveal>
-          <section className="flex flex-col max-sm:-mx-4 max-sm:-mt-4 max-sm:rounded-none rounded-2xl gap-4 overflow-hidden bg-linear-to-l from-sky-700 via-sky-600 to-sky-500 p-4 shadow-lg dark:from-sky-900 dark:via-sky-800 dark:to-sky-700 sm:gap-6 sm:p-6 lg:grid lg:grid-cols-[0.8fr_1.6fr] lg:items-center lg:gap-4 lg:p-7 xl:grid-cols-[0.75fr_1.75fr]">
+          <section className="flex flex-col max-sm:-mx-4 max-sm:-mt-4 max-sm:rounded-none gap-4 overflow-hidden rounded-lg bg-linear-to-l from-brand-secondary via-primary to-brand p-4 text-primary-foreground shadow-lg sm:gap-6 sm:rounded-xl sm:p-6 lg:grid lg:grid-cols-[0.8fr_1.6fr] lg:items-center lg:gap-4 lg:p-7 xl:grid-cols-[0.75fr_1.75fr]">
             <div className="order-2 flex flex-col items-start gap-3 text-right sm:gap-4 lg:order-1 lg:pr-2">
-              <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm">
+              <Badge variant="outline" className="h-auto rounded-full border-primary-foreground/25 bg-primary-foreground/10 px-3 py-1.5 text-xs text-primary-foreground backdrop-blur-sm">
                 فروشگاه اینترنتی نکست شاپ
-              </span>
-              <h1 className="text-2xl font-black leading-tight text-white sm:text-3xl xl:text-4xl">
+              </Badge>
+              <h1 className="text-2xl font-black leading-tight text-primary-foreground sm:text-3xl xl:text-4xl">
                 خرید آسان، تحویل سریع
                 <br />
-                <span className="text-sky-100">
+                <span className="text-primary-foreground/80">
                   بهترین محصولات با بهترین قیمت
                 </span>
               </h1>
-              <p className="max-w-xl text-sm leading-7 text-sky-50/90 sm:text-base">
+              <p className="max-w-xl text-sm leading-7 text-primary-foreground/85 sm:text-base">
                 هزاران محصول متنوع با کیفیت تضمین‌شده و ارسال سریع، منتظر شماست.
                 همین حالا خرید خود را شروع کنید.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href="/filter"
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-white px-5 py-3 font-bold text-sky-700 shadow-md transition hover:bg-sky-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
-                >
-                  مشاهده محصولات
-                </Link>
-                <span className="text-xs font-medium text-white/90 sm:text-sm">
+                <Button asChild variant="default" className="h-11 min-h-11 rounded-lg border-transparent bg-brand-accent px-4 font-bold text-accent-foreground shadow-md hover:bg-brand-accent hover:text-accent-foreground hover:shadow-lg">
+                  <Link href="/filter">مشاهده محصولات</Link>
+                </Button>
+                <span className="text-xs font-medium text-primary-foreground/90 sm:text-sm">
                   پرداخت امن · ارسال سریع
                 </span>
               </div>
@@ -136,17 +136,17 @@ function HomePage({
 
         {/* حالت خالی کلی (اگر هیچ محصولی در فروشگاه نبود) */}
         {!bestSelling?.length && !newest?.length && !discounted?.length && (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="bg-gray-100 dark:bg-gray-800 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Sparkles className="w-10 h-10 text-gray-400 dark:text-gray-500" />
+          <Card className="flex flex-col items-center justify-center border-border bg-card px-6 py-16 text-center shadow-sm sm:py-20">
+            <div className="mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-accent text-accent-foreground">
+              <Sparkles aria-hidden="true" className="size-10" />
             </div>
-            <h3 className="text-xl font-bold text-gray-700 dark:text-gray-300 mb-2">
+            <h3 className="mb-2 text-xl font-bold text-foreground">
               هنوز محصولی ثبت نشده است
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-muted-foreground">
               به زودی محصولات جذاب اینجا نمایش داده می‌شوند
             </p>
-          </div>
+          </Card>
         )}
       </div>
     </div>

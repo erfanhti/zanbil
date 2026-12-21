@@ -13,9 +13,20 @@ import {
 } from "@/actions/profileActions";
 import { useActionToast } from "@/hooks/useActionToast";
 import toast from "react-hot-toast";
-import { IRAN_PROVINCES } from "@/data/iranLocations";
 import PhoneNumberInput from "@/components/elements/PhoneNumberInput";
+import ProvinceCityFields from "@/components/elements/ProvinceCityFields";
 import InputError from "@/components/elements/InputError";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface ProfilePageProps {
   user: IUser;
@@ -41,8 +52,6 @@ export default function ProfilePage({ user }: ProfilePageProps) {
   const { update } = useSession();
   const [province, setProvince] = useState(user.province ?? "");
   const [city, setCity] = useState(user.city ?? "");
-  const cities =
-    IRAN_PROVINCES.find((item) => item.name === province)?.cities ?? [];
 
   const [profileState, profileAction, isProfilePending] = useActionState<
     ProfileActionState,
@@ -101,9 +110,9 @@ export default function ProfilePage({ user }: ProfilePageProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-full">
       {/* اطلاعات پروفایل */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-bold dark:text-gray-200 flex items-center gap-2 mb-6">
-          <User className="w-6 h-6 text-sky-600" />
+      <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
+        <h2 className="mb-6 flex items-center gap-2 text-xl font-bold text-foreground">
+          <User className="size-6 text-primary" />
           اطلاعات شخصی
         </h2>
 
@@ -147,35 +156,18 @@ export default function ProfilePage({ user }: ProfilePageProps) {
             />
             <InputError error={profileState?.errors?.nationalCode} />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <LocationSelect
-                label="استان"
-                name="province"
-                value={province}
-                options={IRAN_PROVINCES.map((item) => item.name)}
-                error={Boolean(profileState?.errors?.province?.length)}
-                disabled={isProfilePending}
-                onChange={(value) => {
-                  setProvince(value);
-                  setCity("");
-                }}
-              />
-              <InputError error={profileState?.errors?.province} />
-            </div>
-            <div className="space-y-2">
-              <LocationSelect
-                label="شهرستان"
-                name="city"
-                value={city}
-                options={cities}
-                error={Boolean(profileState?.errors?.city?.length)}
-                disabled={isProfilePending || !province}
-                onChange={setCity}
-              />
-              <InputError error={profileState?.errors?.city} />
-            </div>
-          </div>
+          <ProvinceCityFields
+            province={province}
+            city={city}
+            disabled={isProfilePending}
+            provinceError={profileState.errors?.province?.[0]}
+            cityError={profileState.errors?.city?.[0]}
+            onProvinceChange={(value) => {
+              setProvince(value);
+              setCity("");
+            }}
+            onCityChange={setCity}
+          />
           <div className="space-y-2">
             <PhoneNumberInput
               defaultValue={user.phoneNumber}
@@ -185,42 +177,45 @@ export default function ProfilePage({ user }: ProfilePageProps) {
             <InputError error={profileState?.errors?.phoneNumber} />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label
+            <Label
               htmlFor="gender"
-              className="text-sm font-medium text-gray-600 dark:text-gray-400"
+              className="text-muted-foreground"
             >
               جنسیت
-            </label>
-            <select
-              id="gender"
+            </Label>
+            <Select
               name="gender"
-              defaultValue={user?.gender ?? ""}
+              defaultValue={user.gender || undefined}
               disabled={isProfilePending}
             >
-              <option value="">انتخاب نشده</option>
-              <option value="male">مرد</option>
-              <option value="female">زن</option>
-              <option value="other">سایر</option>
-            </select>
+              <SelectTrigger id="gender" className="min-h-11">
+                <SelectValue placeholder="انتخاب نشده" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="male">مرد</SelectItem>
+                <SelectItem value="female">زن</SelectItem>
+                <SelectItem value="other">سایر</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-          <div className="text-xs text-gray-400 pt-1">
+          <div className="pt-1 text-xs text-muted-foreground">
             عضو از: {e2p(new Date(user.createdAt).toLocaleDateString("fa-IR"))}
           </div>
-          <button
+          <Button
             type="submit"
             disabled={isProfilePending}
-            className="flex items-center gap-2 px-6 py-2.5 bg-sky-700 hover:bg-sky-600 text-white rounded-xl text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="min-h-11 gap-2 px-6 text-sm font-medium"
           >
             <Save className="w-4 h-4" />
             {isProfilePending ? "در حال ذخیره..." : "ذخیره تغییرات"}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
 
       {/* تغییر رمز عبور */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6">
-        <h2 className="text-xl font-bold dark:text-gray-200 flex items-center gap-2 mb-6">
-          <Lock className="w-6 h-6 text-orange-500" />
+      <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
+        <h2 className="mb-6 flex items-center gap-2 text-xl font-bold text-foreground">
+          <Lock className="size-6 text-primary" />
           تغییر رمز عبور
         </h2>
 
@@ -255,16 +250,16 @@ export default function ProfilePage({ user }: ProfilePageProps) {
             />
             <InputError error={passwordState?.errors?.confirmPassword} />
           </div>
-          <button
+          <Button
             type="submit"
             disabled={isPasswordPending}
-            className="flex items-center gap-2 px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white rounded-xl text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="min-h-11 gap-2 px-6 text-sm font-medium"
           >
             <Lock className="w-4 h-4" />
             {isPasswordPending ? "در حال تغییر..." : "تغییر رمز عبور"}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
     </div>
   );
 }
@@ -284,54 +279,6 @@ interface FieldProps {
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 }
 
-interface LocationSelectProps {
-  label: string;
-  name: string;
-  value: string;
-  options: readonly string[];
-  error?: boolean;
-  disabled: boolean;
-  onChange: (value: string) => void;
-}
-
-function LocationSelect({
-  label,
-  name,
-  value,
-  options,
-  error,
-  disabled,
-  onChange,
-}: LocationSelectProps) {
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label
-        htmlFor={name}
-        className={`text-sm font-medium ${error ? "text-red-500" : "text-gray-600 dark:text-gray-400"}`}
-      >
-        {error || label}
-      </label>
-      <select
-        id={name}
-        name={name}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-        aria-invalid={error}
-        className={`w-full disabled:opacity-60 ${error ? "border-red-400 focus:border-red-500 focus:ring-red-500/20" : ""}`}
-        required
-      >
-        <option value="">{`انتخاب ${label}`}</option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </div>
-  );
-}
-
 function Field({
   label,
   name,
@@ -348,13 +295,13 @@ function Field({
 }: FieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label
+      <Label
         htmlFor={name}
-        className={`text-sm font-medium ${error ? "text-red-500" : "text-gray-600 dark:text-gray-400"}`}
+        className={error ? "text-destructive" : "text-muted-foreground"}
       >
         {error || label}
-      </label>
-      <input
+      </Label>
+      <Input
         id={name}
         name={name}
         type={type}
@@ -367,7 +314,7 @@ function Field({
         autoComplete={autoComplete}
         onChange={onChange}
         aria-invalid={error}
-        className={`w-full ${error ? "border-red-400 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+        className={`min-h-11 ${error ? "border-destructive focus-visible:ring-destructive/20" : ""}`}
       />
     </div>
   );

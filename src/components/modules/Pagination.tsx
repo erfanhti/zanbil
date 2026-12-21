@@ -1,7 +1,18 @@
 "use client";
 
-import { e2p } from "@/utils/replaceNumbers";
+import type { MouseEvent } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import {
+  Pagination as PaginationRoot,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+import { e2p } from "@/utils/replaceNumbers";
 
 interface PaginationProps {
   currentPage: number;
@@ -15,7 +26,17 @@ function Pagination({ currentPage, totalPages }: PaginationProps) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const changePage = (newPage: number): void => {
+  const getPageHref = (newPage: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", newPage.toString());
+    return `${pathname}?${params.toString()}`;
+  };
+
+  const changePage = (
+    event: MouseEvent<HTMLAnchorElement>,
+    newPage: number,
+  ) => {
+    event.preventDefault();
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", newPage.toString());
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
@@ -40,40 +61,56 @@ function Pagination({ currentPage, totalPages }: PaginationProps) {
   };
 
   const visiblePages = getVisiblePages();
+  const isPreviousDisabled = currentPage === 1;
+  const isNextDisabled = currentPage === totalPages;
+
   return (
-    <div className="flex justify-center items-center gap-2 py-5 drop-shadow-lg">
-      <button
-        disabled={currentPage === 1}
-        onClick={() => changePage(currentPage - 1)}
-        className=" bg-sky-50 dark:bg-sky-800 text-sky-600 dark:text-sky-100 px-2.5 py-1 rounded-xl hover:bg-sky-100 dark:hover:bg-sky-700 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-      >
-        قبلی
-      </button>
-      <div className="flex gap-1">
-        {visiblePages.map((page, index) =>
-          page === "..." ? (
-            <span key={`ellipsis-${index}`} className="px-3 py-1 text-gray-500">
-              ...
-            </span>
-          ) : (
-            <button
-              key={page}
-              onClick={() => changePage(page)}
-              className={`px-3 py-1 rounded-xl cursor-pointer transition-all ${currentPage === page ? "bg-sky-700 text-white" : "bg-white dark:bg-gray-500 hover:bg-sky-100 dark:hover:bg-gray-400 dark:text-gray-300 dark:hover:text-gray-800"}`}
-            >
-              {e2p(page)}
-            </button>
-          ),
-        )}
-      </div>
-      <button
-        disabled={currentPage === totalPages}
-        onClick={() => changePage(currentPage + 1)}
-        className="bg-sky-50 dark:bg-sky-800 text-sky-600 dark:text-sky-100 px-2.5 py-1 rounded-xl hover:bg-sky-100 dark:hover:bg-sky-700 transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-      >
-        بعدی
-      </button>
-    </div>
+    <PaginationRoot>
+      <PaginationContent className="gap-1 py-4">
+        <PaginationItem>
+          <PaginationPrevious
+            href={getPageHref(currentPage - 1)}
+            aria-disabled={isPreviousDisabled}
+            tabIndex={isPreviousDisabled ? -1 : undefined}
+            className={isPreviousDisabled ? "pointer-events-none opacity-50" : undefined}
+            onClick={(event) => {
+              if (isPreviousDisabled) event.preventDefault();
+              else changePage(event, currentPage - 1);
+            }}
+          />
+        </PaginationItem>
+
+        {visiblePages.map((page, index) => (
+          <PaginationItem key={page === "..." ? `ellipsis-${index}` : page}>
+            {page === "..." ? (
+              <PaginationEllipsis />
+            ) : (
+              <PaginationLink
+                href={getPageHref(page)}
+                isActive={currentPage === page}
+                aria-label={`رفتن به صفحهٔ ${e2p(page)}`}
+                onClick={(event) => changePage(event, page)}
+              >
+                {e2p(page)}
+              </PaginationLink>
+            )}
+          </PaginationItem>
+        ))}
+
+        <PaginationItem>
+          <PaginationNext
+            href={getPageHref(currentPage + 1)}
+            aria-disabled={isNextDisabled}
+            tabIndex={isNextDisabled ? -1 : undefined}
+            className={isNextDisabled ? "pointer-events-none opacity-50" : undefined}
+            onClick={(event) => {
+              if (isNextDisabled) event.preventDefault();
+              else changePage(event, currentPage + 1);
+            }}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </PaginationRoot>
   );
 }
 

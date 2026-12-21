@@ -15,6 +15,14 @@ import { updateOrderStatus } from "@/actions/orderActions";
 import { e2p } from "@/utils/replaceNumbers";
 import toast from "react-hot-toast";
 import { type OrderStatus } from "@/models/Order";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface IStatusHistory {
   status: string;
@@ -100,22 +108,24 @@ export default function OrderStatusStepper({
               key={step.key}
               className="flex min-w-0 flex-1 items-start sm:items-center last:flex-none"
             >
-              <button
+              <Button
                 type="button"
                 disabled={isCancelled || isPending}
                 onClick={() => handleSelect(step.key)}
-                className="group flex min-w-0 flex-col items-center gap-1.5 disabled:cursor-not-allowed sm:min-w-20 sm:gap-2"
+                variant="ghost"
+                aria-current={isCurrent ? "step" : undefined}
+                className="group h-auto min-h-11 min-w-0 flex-col gap-1.5 p-0 hover:bg-transparent dark:hover:bg-transparent aria-expanded:bg-transparent aria-expanded:text-foreground dark:aria-expanded:bg-transparent disabled:cursor-not-allowed sm:min-w-20 sm:gap-2"
               >
                 <div
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 transition-all sm:h-10 sm:w-10
                     ${
                       isCurrent
-                        ? "bg-sky-600 border-sky-600 text-white shadow-lg shadow-sky-200 dark:shadow-none"
+                        ? "border-primary bg-primary text-primary-foreground shadow-sm"
                         : isDone
-                          ? "bg-green-500 border-green-500 text-white"
-                          : "bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-400"
+                          ? "border-success bg-success text-success-foreground"
+                          : "border-border bg-muted text-muted-foreground"
                     }
-                    ${!isCancelled && !isPending ? "cursor-pointer group-hover:scale-110 group-hover:border-sky-400" : ""}
+                    ${!isCancelled && !isPending ? "cursor-pointer group-hover:scale-105 group-hover:border-primary" : ""}
                   `}
                 >
                   {isPending && pendingStatus === step.key ? (
@@ -127,27 +137,27 @@ export default function OrderStatusStepper({
                 <p
                   className={`px-0.5 text-center text-[10px] font-bold leading-tight sm:whitespace-nowrap sm:text-xs ${
                     isCurrent
-                      ? "text-sky-600 dark:text-sky-400"
+                      ? "text-primary"
                       : isDone
-                        ? "text-green-600 dark:text-green-400"
-                        : "text-gray-400 dark:text-gray-500"
+                        ? "text-success"
+                        : "text-muted-foreground"
                   }`}
                 >
                   {step.label}
                 </p>
                 {stepDate && (
-                  <p className="-mt-0.5 text-center text-[9px] leading-tight text-gray-400 dark:text-gray-500 sm:-mt-1 sm:whitespace-nowrap sm:text-[10px]">
+                  <p className="-mt-0.5 text-center text-[9px] leading-tight text-muted-foreground sm:-mt-1 sm:whitespace-nowrap sm:text-[10px]">
                     {e2p(new Date(stepDate).toLocaleDateString("fa-IR"))}
                   </p>
                 )}
-              </button>
+              </Button>
 
               {index < STEPS.length - 1 && (
                 <div
                   className={`mx-0.5 mt-4 h-1 min-w-1 flex-1 rounded-full transition-all sm:mx-1 sm:mt-0 ${
                     index < currentIndex && !isCancelled
-                      ? "bg-green-500"
-                      : "bg-gray-200 dark:bg-gray-700"
+                      ? "bg-success"
+                      : "bg-border"
                   }`}
                 />
               )}
@@ -157,7 +167,7 @@ export default function OrderStatusStepper({
       </div>
 
       {isCancelled && (
-        <p className="text-xs text-red-500 dark:text-red-400 mt-3 flex items-center gap-1">
+        <p className="mt-3 flex items-center gap-1 text-xs text-destructive">
           <X size={14} />
           این سفارش لغو شده و تغییر وضعیت برای آن ممکن نیست
         </p>
@@ -165,64 +175,66 @@ export default function OrderStatusStepper({
 
       {/* مودال تایید */}
       {pendingStatus && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => setPendingStatus(null)}
-          />
-          <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-sm p-6 animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center gap-3 mb-4">
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open && !isPending) setPendingStatus(null);
+          }}
+        >
+          <DialogContent
+            showCloseButton={!isPending}
+            className="gap-0 sm:max-w-sm"
+          >
+            <DialogHeader className="mb-4 flex-row items-center gap-3">
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                   isGoingBackward
-                    ? "bg-amber-100 dark:bg-amber-900/30"
-                    : "bg-sky-100 dark:bg-sky-900/30"
+                    ? "bg-warning/15 text-warning"
+                    : "bg-info/15 text-info"
                 }`}
               >
-                <AlertTriangle
-                  size={20}
-                  className={
-                    isGoingBackward
-                      ? "text-amber-600 dark:text-amber-400"
-                      : "text-sky-600 dark:text-sky-400"
-                  }
-                />
+                <AlertTriangle size={20} />
               </div>
-              <h3 className="text-base font-bold text-gray-800 dark:text-gray-200">
+              <DialogTitle className="text-base font-bold text-foreground">
                 تغییر وضعیت سفارش
-              </h3>
-            </div>
+              </DialogTitle>
+            </DialogHeader>
 
-            <p className="text-sm text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+            <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
               وضعیت سفارش به{" "}
-              <span className="font-bold text-gray-800 dark:text-gray-200">
+              <span className="font-bold text-foreground">
                 «{pendingStepLabel}»
               </span>{" "}
               تغییر خواهد کرد.
               {isGoingBackward && (
-                <span className="block mt-2 text-amber-600 dark:text-amber-400 text-xs">
+                <span className="mt-2 block text-xs text-warning">
                   توجه: این تغییر به عقب است و مراحل بعدی از تاریخچه حذف
                   می‌شوند.
                 </span>
               )}
             </p>
 
-            <div className="flex gap-3">
-              <button
+            <DialogFooter className="flex-row gap-3">
+              <Button
+                type="button"
                 onClick={confirmChange}
-                className="flex-1 bg-sky-700 hover:bg-sky-600 text-white font-bold py-2.5 rounded-xl transition active:scale-95 cursor-pointer"
+                disabled={isPending}
+                className="min-h-11 flex-1 font-bold"
               >
                 تایید تغییر
-              </button>
-              <button
+              </Button>
+              <Button
+                type="button"
                 onClick={() => setPendingStatus(null)}
-                className="flex-1 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold py-2.5 rounded-xl transition active:scale-95 cursor-pointer"
+                disabled={isPending}
+                variant="outline"
+                className="min-h-11 flex-1 font-bold"
               >
                 انصراف
-              </button>
-            </div>
-          </div>
-        </div>
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       )}
     </div>
   );

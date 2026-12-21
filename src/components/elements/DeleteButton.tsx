@@ -1,4 +1,5 @@
 import { Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface DeleteButtonProps {
   onClick: () => void;
@@ -7,14 +8,17 @@ interface DeleteButtonProps {
 
 function DeleteButton({ onClick, iconSize = 22 }: DeleteButtonProps) {
   return (
-    <button
+    <Button
       type="button"
       onClick={onClick}
-      className="p-1.5 text-red-400 dark:hover:text-red-200 hover:bg-red-100 dark:hover:bg-red-700/60 rounded-lg transition-colors cursor-pointer"
+      variant="ghost"
+      size="icon-sm"
+      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
       title="حذف"
+      aria-label="حذف"
     >
       <Trash2 size={iconSize} />
-    </button>
+    </Button>
   );
 }
 

@@ -22,6 +22,12 @@ import {
 import type { IShippingMethod } from "@/models/ShippingMethod";
 import type { IShippingAddress } from "@/models/Order";
 import type { IProduct } from "@/models/Product";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Textarea } from "@/components/ui/textarea";
 
 interface CheckoutCartItem {
   _id: string;
@@ -187,7 +193,7 @@ export default function CheckoutPage({
   return (
     <div className="min-h-screen p-4 md:p-4 container mx-auto">
       <div className="max-w-full mx-auto">
-        <h1 className="text-3xl dark:text-gray-300 md:text-4xl font-bold mb-4 text-center">
+        <h1 className="mb-4 text-center text-3xl font-bold text-foreground md:text-4xl">
           تکمیل سفارش
         </h1>
 
@@ -204,41 +210,46 @@ export default function CheckoutPage({
               className={`${isSubmitting ? "opacity-60 pointer-events-none" : ""} lg:col-span-2 space-y-6`}
             >
               {/* آدرس تحویل */}
-              <div className="bg-white dark:bg-gray-900 dark:text-gray-300 p-6 rounded-2xl shadow-lg">
-                <div className="flex justify-between items-baseline mb-6">
+              <Card className="gap-0 rounded-lg p-6 text-base text-card-foreground">
+                <div className="flex justify-between items-center mb-6">
                   <h2 className="text-2xl font-bold flex items-center gap-2">
-                    <MapPin className="text-sky-600 w-6 h-6" /> آدرس تحویل
+                    <MapPin className="size-6 text-primary" /> آدرس تحویل
                   </h2>
-                  <button
+                  <Button
                     type="button"
                     onClick={() => router.push("/dashboard/address")}
-                    className="flex items-center gap-2 px-4 py-2 bg-sky-700 hover:bg-sky-600 text-white rounded-lg text-sm font-medium transition cursor-pointer"
+                    className="min-h-10 gap-2 px-4"
                   >
                     افزودن آدرس جدید
                     <Plus className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </div>
 
-                <div className="space-y-3">
+                <RadioGroup
+                  name="address"
+                  value={selectedAddressId}
+                  onValueChange={setSelectedAddressId}
+                  disabled={isSubmitting}
+                  aria-label="انتخاب آدرس تحویل"
+                  className="gap-3"
+                >
                   {!userData?.addresses?.length ? (
-                    <div className="text-center py-6 font-bold italic text-gray-500">
+                    <div className="py-6 text-center font-bold italic text-muted-foreground">
                       <p>هنوز آدرسی ثبت نکرده‌اید</p>
                     </div>
                   ) : (
                     userData.addresses.map((address) => (
-                      <label
+                      <div
                         key={address._id}
-                        className={`relative flex items-center gap-4 p-4 border rounded-lg cursor-pointer transition 
-                        ${address._id === selectedAddressId ? "border-sky-600 bg-sky-50 dark:bg-gray-800" : "border-gray-300 dark:border-gray-700 hover:border-gray-400"} 
+                        onClick={() => setSelectedAddressId(address._id)}
+                        className={`relative flex items-center gap-4 rounded-lg border p-4 transition-colors
+                        ${address._id === selectedAddressId ? "border-primary bg-primary/10" : "border-border hover:border-primary/50"}
                         ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
                       >
-                        <input
-                          type="radio"
-                          name="address"
-                          checked={address._id === selectedAddressId}
-                          onChange={() => setSelectedAddressId(address._id)}
-                          className="w-4 h-4 cursor-pointer"
-                          disabled={isPending}
+                        <RadioGroupItem
+                          id={`checkout-address-${address._id}`}
+                          value={address._id}
+                          aria-label={address.title}
                         />
                         {address.isDefault && (
                           <span className="absolute left-2 top-2 flex items-center gap-1 text-xs text-amber-500 px-2 py-1 rounded-full">
@@ -247,166 +258,172 @@ export default function CheckoutPage({
                         )}
                         <div className="flex-1 space-y-1">
                           <p className="font-bold">{address.title}</p>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-muted-foreground">
                             {address.province}، {address.city}
                           </p>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-muted-foreground">
                             {address.fullAddress}
                           </p>
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-muted-foreground">
                             {e2p(address.phoneNumber)}
                           </p>
                         </div>
-                      </label>
+                      </div>
                     ))
                   )}
-                </div>
-              </div>
+                </RadioGroup>
+              </Card>
 
               {/* روش حمل‌ونقل */}
-              <div className="bg-white dark:bg-gray-900 dark:text-gray-300 p-6 rounded-2xl shadow-lg">
+              <Card className="gap-0 rounded-lg p-6 text-base text-card-foreground">
                 <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                  <Truck className="text-sky-600 w-6 h-6" /> روش حمل‌ونقل
+                  <Truck className="size-6 text-primary" /> روش حمل‌ونقل
                 </h2>
-                <div className="space-y-3">
+                <RadioGroup
+                  name="shippingMethod"
+                  value={shippingMethod}
+                  onValueChange={setShippingMethod}
+                  disabled={isSubmitting}
+                  aria-label="انتخاب روش حمل‌ونقل"
+                  className="gap-3"
+                >
                   {initialShippingMethods?.map((option) => (
-                    <label
+                    <div
                       key={option.value}
-                      className={`flex items-center gap-4 p-4 border rounded-lg cursor-pointer transition 
-                      ${shippingMethod === option.value ? "border-sky-600 bg-sky-50 dark:bg-gray-800" : "border-gray-300 dark:border-gray-700 hover:border-gray-400"} 
+                      onClick={() => setShippingMethod(option.value)}
+                      className={`flex items-center gap-4 rounded-lg border p-4 transition-colors
+                      ${shippingMethod === option.value ? "border-primary bg-primary/10" : "border-border hover:border-primary/50"}
                       ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
                     >
-                      <input
-                        type="radio"
-                        name="shippingMethod"
+                      <RadioGroupItem
+                        id={`checkout-shipping-${option.value}`}
                         value={option.value}
-                        checked={shippingMethod === option.value}
-                        onChange={() => setShippingMethod(option.value)}
-                        className="w-4 h-4 cursor-pointer"
-                        disabled={isPending}
+                        aria-label={option.label}
                       />
                       <div className="flex-1">
                         <p className="font-bold">{option.label}</p>
-                        <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted-foreground">
                           {e2p(option.time)}
                         </p>
                       </div>
-                      <span className="font-bold text-sky-600 dark:text-gray-300">
+                      <span className="font-bold text-primary">
                         {sp(option.price)} تومان
                       </span>
-                    </label>
+                    </div>
                   ))}
-                </div>
-              </div>
+                </RadioGroup>
+              </Card>
 
               {/* روش پرداخت */}
-              <div className="bg-white dark:bg-gray-900 dark:text-gray-300 p-6 rounded-2xl shadow-lg">
+              <Card className="gap-0 rounded-lg p-6 text-base text-card-foreground">
                 <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                  <CreditCard className="text-sky-600 w-6 h-6" /> روش پرداخت
+                  <CreditCard className="size-6 text-primary" /> روش پرداخت
                 </h2>
-                <div className="space-y-3">
-                  <label
+                <RadioGroup
+                  name="paymentMethod"
+                  value={paymentMethod}
+                  onValueChange={(value) => setPaymentMethod(value as PaymentMethod)}
+                  disabled={isSubmitting}
+                  aria-label="انتخاب روش پرداخت"
+                  className="gap-3"
+                >
+                  <div
+                    onClick={() => setPaymentMethod("card")}
                     className={`flex items-center gap-4 p-4 border rounded-lg cursor-pointer transition ${
                       paymentMethod === "card"
-                        ? "border-sky-600 bg-sky-50 dark:bg-gray-800"
-                        : "border-gray-300 dark:border-gray-700 hover:border-gray-400"
+                        ? "border-primary bg-primary/10"
+                        : "border-border hover:border-primary/50"
                     } ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
                   >
-                    <input
-                      type="radio"
-                      name="paymentMethod"
+                    <RadioGroupItem
+                      id="checkout-payment-card"
                       value="card"
-                      checked={paymentMethod === "card"}
-                      onChange={() => setPaymentMethod("card")}
-                      className="w-4 h-4"
-                      disabled={isPending}
+                      aria-label="درگاه پرداخت اینترنتی"
                     />
-                    <CreditCard className="w-6 h-6 text-gray-600 dark:text-gray-400" />
+                    <CreditCard className="size-6 text-muted-foreground" />
                     <span className="font-bold flex-1">
                       درگاه پرداخت اینترنتی
                     </span>
-                  </label>
+                  </div>
 
-                  <label
+                  <div
+                    onClick={() => {
+                      if (canPayWithWallet) setPaymentMethod("wallet");
+                    }}
                     className={`flex items-center gap-4 p-4 border rounded-lg transition ${
                       !canPayWithWallet
-                        ? "opacity-50 cursor-not-allowed border-gray-200 dark:border-gray-800"
+                        ? "cursor-not-allowed border-border opacity-50"
                         : paymentMethod === "wallet"
-                          ? "border-sky-600 bg-sky-50 dark:bg-gray-800 cursor-pointer"
-                          : "border-gray-300 dark:border-gray-700 hover:border-gray-400 cursor-pointer"
+                          ? "cursor-pointer border-primary bg-primary/10"
+                          : "cursor-pointer border-border hover:border-primary/50"
                     } ${isPending ? "opacity-50 cursor-not-allowed" : ""}`}
                   >
-                    <input
-                      type="radio"
-                      name="paymentMethod"
+                    <RadioGroupItem
+                      id="checkout-payment-wallet"
                       value="wallet"
-                      checked={paymentMethod === "wallet"}
-                      onChange={() => setPaymentMethod("wallet")}
-                      className="w-4 h-4"
-                      disabled={isPending || !canPayWithWallet}
+                      aria-label="پرداخت از کیف پول"
+                      disabled={!canPayWithWallet}
                     />
-                    <WalletIcon className="w-6 h-6 text-gray-600 dark:text-gray-400" />
+                    <WalletIcon className="size-6 text-muted-foreground" />
                     <div className="flex-1">
                       <span className="font-bold block">پرداخت از کیف پول</span>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-muted-foreground">
                         موجودی: {sp(walletBalance)} تومان
                         {!canPayWithWallet && " (موجودی کافی نیست)"}
                       </span>
                     </div>
-                  </label>
-                </div>
-              </div>
+                  </div>
+                </RadioGroup>
+              </Card>
 
               {/* کوپن و یادداشت */}
-              <div className="bg-white dark:bg-gray-900 dark:text-gray-300 p-6 rounded-2xl shadow-lg space-y-4">
-                <div className="flex items-end justify-between gap-3">
+              <Card className="gap-4 rounded-lg p-6 text-base text-card-foreground">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                   <div className="w-full">
-                    <label htmlFor="couponCode" className="block text-sm mb-1">
+                    <Label htmlFor="couponCode" className="mb-1 block">
                       کد تخفیف (اختیاری)
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="couponCode"
                       type="text"
                       name="couponCode"
                       placeholder="کد تخفیف"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
-                      className="w-full"
                     />
                   </div>
-                  <button
+                  <Button
                     type="button"
                     onClick={handleApplyCoupon}
                     disabled={isDiscountPending || !couponCode}
-                    className="min-w-fit p-4 rounded-lg bg-sky-700 hover:bg-sky-600 text-white transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="h-10 min-h-10 w-full px-4 sm:w-auto"
                   >
                     {isDiscountPending ? "در حال بررسی..." : "اعمال کد تخفیف"}
-                  </button>
+                  </Button>
                 </div>
 
                 <div className="w-full pt-4">
-                  <label htmlFor="notes" className="block text-sm mb-1">
+                  <Label htmlFor="notes" className="mb-1 block">
                     یادداشت سفارش (اختیاری)
-                  </label>
-                  <textarea
+                  </Label>
+                  <Textarea
                     id="notes"
                     name="notes"
                     placeholder="توضیحات بیشتر درباره سفارش..."
                     rows={3}
-                    className="w-full"
                   />
                 </div>
-              </div>
+              </Card>
             </fieldset>
           </form>
 
           {/* خلاصه سفارش */}
           <div className="lg:col-span-1">
-            <div className="bg-white dark:bg-gray-900 dark:text-gray-300 p-6 rounded-2xl shadow-lg sticky top-36">
+            <Card className="sticky top-36 gap-0 rounded-lg p-6 text-base text-card-foreground">
               <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                <ClipboardList className="text-sky-600 w-6 h-6" /> خلاصه سفارش
+                <ClipboardList className="size-6 text-primary" /> خلاصه سفارش
               </h2>
-              <div className="space-y-3 border-b pb-4 mb-4 border-gray-300 dark:border-gray-700">
+              <div className="mb-4 space-y-3 border-b border-border pb-4">
                 <div className="flex justify-between">
                   <span>مجموع تعداد محصولات</span>
                   <span className="font-bold">{sp(totalItemsCount)} محصول</span>
@@ -422,7 +439,7 @@ export default function CheckoutPage({
                   <span className="font-bold">{sp(shippingCost)} تومان</span>
                 </div>
                 {discount && (
-                  <div className="flex justify-between text-green-600">
+                  <div className="flex justify-between text-success">
                     <span>
                       {discount.type === "free_shipping"
                         ? "ارسال رایگان"
@@ -437,7 +454,7 @@ export default function CheckoutPage({
 
               <div className="flex justify-between text-xl font-bold">
                 <span>جمع کل</span>
-                <span className="text-green-600">
+                <span className="text-success">
                   {sp(finalPayableAmount)} تومان
                 </span>
               </div>
@@ -448,39 +465,37 @@ export default function CheckoutPage({
                   <p className="mt-1">
                     برای پرداخت مجدد سفارش قبلی، به صفحه سفارشات پنل کاربری بروید.
                   </p>
-                  <Link
-                    href="/dashboard/orders"
-                    className="mt-3 inline-flex rounded-lg bg-amber-700 px-4 py-2 font-medium text-white transition hover:bg-amber-800 dark:bg-amber-600 dark:hover:bg-amber-500"
-                  >
-                    مشاهده سفارشات و پرداخت مجدد
-                  </Link>
+                  <Button asChild variant="outline" className="mt-3 border-amber-700 text-amber-900 hover:bg-amber-100 dark:border-amber-500 dark:text-amber-200 dark:hover:bg-amber-950/50">
+                    <Link href="/dashboard/orders">مشاهده سفارشات و پرداخت مجدد</Link>
+                  </Button>
                 </div>
               )}
 
-              <button
+              <Button
                 type="submit"
                 form="checkout_form"
                 disabled={isSubmitting}
-                className="w-full mt-6 bg-sky-700 text-white py-4 rounded-lg hover:bg-sky-600 disabled:opacity-50 disabled:cursor-not-allowed transition cursor-pointer font-bold text-lg"
+                size="lg"
+                className="mt-6 w-full text-base font-bold"
               >
                 {isPending
                   ? "درحال پردازش..."
                   : isRedirecting && paymentMethod === "card"
                     ? "درحال انتقال به درگاه..."
                     : "تأیید و پرداخت"}
-              </button>
-            </div>
+              </Button>
+            </Card>
           </div>
         </div>
       </div>
       {isSubmitting && paymentMethod === "card" && (
         <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/30 backdrop-blur-sm">
-          <div className="bg-white dark:bg-gray-900 rounded-xl px-8 py-6 flex flex-col items-center gap-4 shadow-xl">
-            <div className="w-10 h-10 border-4 border-sky-600 border-t-transparent rounded-full animate-spin" />
-            <p className="font-bold text-gray-700 dark:text-gray-300">
+          <Card className="items-center gap-4 rounded-lg bg-popover px-8 py-6 text-popover-foreground">
+            <div className="size-10 animate-spin rounded-full border-4 border-primary border-t-transparent motion-reduce:animate-none" />
+            <p className="font-bold text-foreground">
               در حال انتقال به درگاه پرداخت...
             </p>
-          </div>
+          </Card>
         </div>
       )}
     </div>

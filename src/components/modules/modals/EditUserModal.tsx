@@ -1,12 +1,29 @@
 "use client";
 
-import { createPortal } from "react-dom";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
-import { editUser, type UserActionState } from "@/actions/userActions";
+import { useActionState, useEffect } from "react";
 import { X } from "lucide-react";
+import { editUser, type UserActionState } from "@/actions/userActions";
 import type { IUser } from "@/models/User";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import InputError from "@/components/elements/InputError";
 
 type EditUserModalProps = Pick<IUser, "name" | "email" | "role"> & {
   userId: string;
@@ -22,7 +39,6 @@ const EditUserModal = ({ userId, name, email, role }: EditUserModalProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [mounted, setMounted] = useState(false);
 
   const [state, formAction, isPending] = useActionState<
     UserActionState,
@@ -32,13 +48,7 @@ const EditUserModal = ({ userId, name, email, role }: EditUserModalProps) => {
   useActionToast(state, 1500);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (state.success === true && state.message) {
-      closeModal();
-    }
+    if (state.success === true && state.message) closeModal();
   }, [state]);
 
   const closeModal = () => {
@@ -47,98 +57,103 @@ const EditUserModal = ({ userId, name, email, role }: EditUserModalProps) => {
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
-  if (!userId || !mounted) return null;
+  if (!userId) return null;
 
-  return createPortal(
-    <div className="fixed inset-0 z-1000 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
-        onClick={closeModal}
-      ></div>
-
-      <div className="relative bg-white dark:bg-gray-800 rounded-2xl p-8 w-full max-w-md shadow-2xl animate-in fade-in zoom-in duration-200 border border-gray-100 dark:border-gray-700">
-        <button
-          onClick={closeModal}
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open && !isPending) closeModal();
+      }}
+    >
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[90dvh] gap-5 overflow-y-auto sm:p-6"
+      >
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
           disabled={isPending}
-          className="absolute top-4 left-4 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition cursor-pointer disabled:opacity-50"
+          onClick={closeModal}
+          aria-label="بستن پنجرهٔ ویرایش کاربر"
+          className="absolute inset-e-4 top-4"
         >
-          <X size={20} />
-        </button>
-        <div className="flex items-center gap-3 mb-6">
-          <span className="w-2 h-7 bg-sky-600 rounded-full"></span>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-300">
-            ویرایش اطلاعات کاربر
-          </h3>
-        </div>
+          <X />
+        </Button>
+        <DialogHeader className="pe-8">
+          <DialogTitle>ویرایش اطلاعات کاربر</DialogTitle>
+          <DialogDescription>
+            اطلاعات حساب و نقش کاربر را ویرایش کنید.
+          </DialogDescription>
+        </DialogHeader>
 
         <form action={formAction} className="space-y-5">
           <input type="hidden" name="id" value={userId} />
 
           <div className="space-y-2">
-            <label
-              htmlFor="name"
-              className={`text-sm font-semibold ${state?.errors ? "text-red-400" : "text-gray-600 dark:text-gray-300"} mr-1`}
-            >
-              {state?.errors ? state?.errors?.name : " نام و نام خانوادگی"}
+            <label htmlFor="edit-user-name" className="text-sm font-medium text-foreground">
+              نام و نام خانوادگی
             </label>
-            <input
+            <Input
               name="name"
-              id="name"
+              id="edit-user-name"
               type="text"
               defaultValue={name}
-              className="w-full"
-              placeholder="نام کاربر را وارد کنید..."
+              placeholder="نام کاربر را وارد کنید"
+              aria-invalid={Boolean(state.errors?.name)}
             />
+            <InputError error={state.errors?.name} />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-600 dark:text-gray-300 mr-1">
+            <label htmlFor="edit-user-email" className="text-sm font-medium text-foreground">
               ایمیل (غیرقابل تغییر)
             </label>
-            <input
+            <Input
               name="email"
+              id="edit-user-email"
               type="email"
-              disabled={true}
+              disabled
               value={email}
               readOnly
-              className="w-full cursor-not-allowed opacity-50"
+              dir="ltr"
+              className="text-left"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-600 dark:text-gray-300 mr-1">
+            <label htmlFor="edit-user-role" className="text-sm font-medium text-foreground">
               نقش کاربری
             </label>
-            <select name="role" defaultValue={role} className="w-full">
-              <option value="USER">کاربر عادی</option>
-              <option value="ADMIN">مدیر سیستم (ادمین)</option>
-            </select>
+            <Select name="role" defaultValue={role}>
+              <SelectTrigger id="edit-user-role" className="h-11">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="USER">کاربر عادی</SelectItem>
+                <SelectItem value="ADMIN">مدیر سیستم (ادمین)</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
-          <div className="flex gap-3 mt-4">
-            <button
-              type="submit"
-              disabled={isPending}
-              className="flex-1 bg-sky-700 hover:bg-sky-600 dark:hover:bg-sky-600/80 disabled:cursor-not-allowed text-white dark:text-gray-300 font-bold py-3 rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center cursor-pointer"
-            >
-              {isPending ? (
-                <span className="w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin"></span>
-              ) : (
-                "ثبت تغییرات"
-              )}
-            </button>
-            <button
+          <DialogFooter className="flex-row gap-2 pt-1">
+            <Button type="submit" disabled={isPending} className="flex-1">
+              {isPending ? "در حال ثبت…" : "ثبت تغییرات"}
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              disabled={isPending}
               onClick={closeModal}
-              className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-gray-300 dark:bg-gray-500 dark:hover:bg-gray-500/80 font-bold py-3 rounded-xl transition-all active:scale-95 cursor-pointer"
+              className="flex-1"
             >
               انصراف
-            </button>
-          </div>
+            </Button>
+          </DialogFooter>
         </form>
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 };
 

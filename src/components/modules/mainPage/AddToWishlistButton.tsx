@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { Heart } from "lucide-react";
 import { toggleWishlist } from "@/actions/wishlistActions";
 import toast from "react-hot-toast";
+import { Button } from "@/components/ui/button";
 
 interface AddToWishlistButtonProps {
   productId: string;
@@ -52,20 +53,19 @@ export default function AddToWishlistButton({
   };
 
   return (
-    <button
+    <Button
+      variant="outline"
+      size="icon"
       onClick={handleToggle}
       disabled={isPending}
-      className={`p-3 rounded-xl border transition-all duration-300 flex items-center justify-center gap-2 font-medium w-fit md:w-auto cursor-pointer shadow-sm ${
-        isFavorite
-          ? "bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400"
-          : "bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-800"
-      }`}
+      aria-label={isFavorite ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
+      aria-pressed={isFavorite}
+      className="group size-11 rounded-lg border-border text-muted-foreground shadow-sm hover:bg-accent hover:text-accent-foreground dark:hover:bg-muted dark:hover:text-foreground"
     >
       <Heart
-        className={`w-5 h-5 transition-transform active:scale-75 ${
-          isFavorite ? "fill-red-600 dark:fill-red-400" : ""
-        }`}
+        aria-hidden="true"
+        className={`size-5 transition-transform active:scale-75 ${isFavorite ? "fill-destructive text-destructive" : "fill-none text-muted-foreground group-hover:text-accent-foreground dark:group-hover:text-foreground"}`}
       />
-    </button>
+    </Button>
   );
 }

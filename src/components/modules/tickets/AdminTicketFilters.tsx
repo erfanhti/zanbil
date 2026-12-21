@@ -3,6 +3,16 @@
 import { Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface AdminUser {
   _id: string;
@@ -37,66 +47,98 @@ export default function AdminTicketFilters({
   }
 
   return (
-    <div className="mb-5 rounded-2xl border border-gray-100 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-700/40">
-      <div className="flex flex-col gap-3 lg:flex-row">
-        <div className="flex flex-1 gap-4">
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            onKeyDown={(event) => event.key === "Enter" && submitSearch()}
-            placeholder="جست‌وجو با شماره، موضوع یا دسته‌بندی"
-            className="w-full"
-          />
-          <button
+    <Card className="mb-4 gap-0 border-border bg-muted/30 p-3 shadow-sm sm:p-4">
+      <div className="space-y-2">
+        <div className="flex min-w-0 gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute inset-y-0 right-3 my-auto size-4 text-muted-foreground" />
+            <Input
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              onKeyDown={(event) => event.key === "Enter" && submitSearch()}
+              placeholder="جست‌وجو با شماره، موضوع یا دسته‌بندی"
+              aria-label="جست‌وجو با شماره، موضوع یا دسته‌بندی"
+              className="min-h-11 pe-10 pr-10"
+            />
+          </div>
+          <Button
+            type="button"
             onClick={submitSearch}
-            className="flex items-center gap-2 rounded-xl bg-sky-700 px-4 text-sm font-bold text-white hover:bg-sky-600 disabled:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition"
+            className="size-11 shrink-0 gap-2 px-3 text-sm font-bold sm:w-auto sm:px-4"
           >
             <Search size={16} />
-            جست‌وجو
-          </button>
+            <span className="hidden sm:inline">جست‌وجو</span>
+            <span className="sr-only sm:hidden">جست‌وجو</span>
+          </Button>
         </div>
-        <select
-          value={searchParams.get("status") ?? ""}
-          onChange={(event) => update("status", event.target.value)}
-        >
-          <option value="">همه وضعیت‌ها</option>
-          <option value="open">باز</option>
-          <option value="pending">در انتظار بررسی</option>
-          <option value="answered">پاسخ داده شده</option>
-          <option value="closed">بسته شده</option>
-        </select>
-        <select
-          value={searchParams.get("priority") ?? ""}
-          onChange={(event) => update("priority", event.target.value)}
-        >
-          <option value="">همه اولویت‌ها</option>
-          <option value="low">کم</option>
-          <option value="normal">عادی</option>
-          <option value="high">زیاد</option>
-          <option value="urgent">فوری</option>
-        </select>
-        <select
-          value={searchParams.get("assignedAdminId") ?? ""}
-          onChange={(event) => update("assignedAdminId", event.target.value)}
-        >
-          <option value="">همه مسئولان</option>
-          <option value="unassigned">بدون مسئول</option>
-          {admins.map((admin) => (
-            <option key={admin._id} value={admin._id}>
-              {admin.name}
-            </option>
-          ))}
-        </select>
-        {(search || searchParams.toString()) && (
-          <button
-            onClick={clear}
-            className="flex items-center justify-center gap-1 rounded-xl border border-red-200 px-3 text-sm text-red-500 hover:border-red-300 hover:text-red-600 dark:border-red-400  dark:hover:border-red-500 dark:text-red-400 dark:hover:text-red-500 cursor-pointer transition"
-          >
-            <X size={16} />
-            پاک کردن فیلترها
-          </button>
-        )}
+
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-3">
+          <div className="min-w-0">
+            <Select
+              value={searchParams.get("status") ?? "all"}
+              onValueChange={(value) => update("status", value === "all" ? "" : value)}
+            >
+              <SelectTrigger id="admin-ticket-status" aria-label="فیلتر وضعیت" className="min-h-11">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">همه وضعیت‌ها</SelectItem>
+                <SelectItem value="open">باز</SelectItem>
+                <SelectItem value="pending">در انتظار بررسی</SelectItem>
+                <SelectItem value="answered">پاسخ داده شده</SelectItem>
+                <SelectItem value="closed">بسته شده</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="min-w-0">
+            <Select
+              value={searchParams.get("priority") ?? "all"}
+              onValueChange={(value) => update("priority", value === "all" ? "" : value)}
+            >
+              <SelectTrigger id="admin-ticket-priority" aria-label="فیلتر اولویت" className="min-h-11">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">همه اولویت‌ها</SelectItem>
+                <SelectItem value="low">کم</SelectItem>
+                <SelectItem value="normal">عادی</SelectItem>
+                <SelectItem value="high">زیاد</SelectItem>
+                <SelectItem value="urgent">فوری</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="col-span-2 min-w-0 sm:col-span-2 xl:col-span-1">
+            <Select
+              value={searchParams.get("assignedAdminId") ?? "all"}
+              onValueChange={(value) => update("assignedAdminId", value === "all" ? "" : value)}
+            >
+              <SelectTrigger id="admin-ticket-assignee" aria-label="فیلتر مسئول" className="min-h-11">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">همه مسئولان</SelectItem>
+                <SelectItem value="unassigned">بدون مسئول</SelectItem>
+                {admins.map((admin) => (
+                  <SelectItem key={admin._id} value={admin._id}>
+                    {admin.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          {(search || searchParams.toString()) && (
+            <Button
+              type="button"
+              onClick={clear}
+              variant="outline"
+              className="col-span-2 min-h-11 gap-2 border-destructive/30 text-sm text-destructive hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive sm:col-span-1"
+            >
+              <X className="size-4" />
+              پاک کردن فیلترها
+            </Button>
+          )}
+        </div>
       </div>
-    </div>
+    </Card>
   );
 }

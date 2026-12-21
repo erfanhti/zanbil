@@ -5,6 +5,8 @@ import React, { useState } from "react";
 import { ChevronRight, ChevronLeft, ZoomIn, ImageIcon } from "lucide-react";
 import { e2p } from "@/utils/replaceNumbers";
 import DiscountCountdown from "@/components/modules/mainPage/DiscountCountdown";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 interface IImages {
   url: string;
@@ -50,7 +52,7 @@ export default function ProductImageGallery({
     <div className="flex flex-col gap-3">
       {/* Main Image */}
       <div
-        className="relative w-full aspect-4/3 rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 group cursor-zoom-in select-none"
+        className="group relative aspect-4/3 w-full cursor-zoom-in select-none overflow-hidden rounded-lg border border-border bg-card sm:rounded-xl"
         onMouseEnter={() => hasImages && setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
@@ -62,7 +64,7 @@ export default function ProductImageGallery({
               alt={`${productName} - تصویر ${activeIndex + 1}`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-fill transition-transform duration-300"
+              className="object-cover transition-transform duration-300 motion-reduce:transition-none"
               style={
                 isZoomed
                   ? {
@@ -74,52 +76,58 @@ export default function ProductImageGallery({
             />
             {/* Zoom indicator */}
             {!isZoomed && (
-              <div className="absolute bottom-3 left-3 bg-black/50 text-white text-xs px-2 py-1 rounded-lg flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                <ZoomIn size={12} />
+              <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded-lg border border-border bg-popover/95 px-2 py-1 text-xs text-popover-foreground opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none">
+                <ZoomIn aria-hidden="true" size={12} />
                 بزرگ‌نمایی
               </div>
             )}
           </>
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
+          <div className="flex h-full w-full items-center justify-center text-muted-foreground">
             <ImageIcon
               size={100}
-              className="text-gray-300 dark:text-gray-600"
+              aria-hidden="true"
             />
           </div>
         )}
 
         {/* Discount Badge */}
         {discount > 0 && (
-          <div className="absolute top-3 right-3 bg-red-600 dark:bg-red-400 text-white text-sm font-bold px-3 py-1 rounded-full shadow-lg">
+          <Badge variant="accent" className="absolute inset-s-3 top-3 h-7 rounded-full px-3 text-sm font-bold shadow-sm">
             {e2p(discount)}٪ تخفیف
-          </div>
+          </Badge>
         )}
         {discount > 0 && discountEndsAt && (
-          <DiscountCountdown endsAt={discountEndsAt} className="absolute top-3 left-3" />
+          <DiscountCountdown endsAt={discountEndsAt} variant="card" className="absolute top-3 left-3" />
         )}
 
         {/* Nav arrows */}
         {validImages.length > 1 && (
           <>
-            <button
+            <Button
+              variant="default"
+              size="icon"
               onClick={prev}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/80 dark:bg-gray-800/80 dark:text-gray-300 backdrop-blur rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all hover:bg-white dark:hover:bg-gray-700 cursor-pointer"
+              aria-label="تصویر قبلی"
+              className="absolute right-2 top-1/2 z-10 size-11 -translate-y-1/2 rounded-full border-transparent bg-white/80 text-gray-700 opacity-100 shadow-md transition-colors hover:bg-white focus-visible:ring-ring dark:bg-gray-800/80 dark:text-gray-300 dark:hover:bg-gray-700 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 motion-reduce:transition-none"
             >
-              <ChevronRight size={18}/>
-            </button>
-            <button
+              <ChevronRight aria-hidden="true" size={18} />
+            </Button>
+            <Button
+              variant="default"
+              size="icon"
               onClick={next}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-white/80 dark:bg-gray-800/80 dark:text-gray-300 backdrop-blur rounded-full flex items-center justify-center shadow-md opacity-0 group-hover:opacity-100 transition-all hover:bg-white dark:hover:bg-gray-700 cursor-pointer"
+              aria-label="تصویر بعدی"
+              className="absolute left-2 top-1/2 z-10 size-11 -translate-y-1/2 rounded-full border-transparent bg-white/80 text-gray-700 opacity-100 shadow-md transition-colors hover:bg-white focus-visible:ring-ring dark:bg-gray-800/80 dark:text-gray-300 dark:hover:bg-gray-700 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 motion-reduce:transition-none"
             >
-              <ChevronLeft size={18} />
-            </button>
+              <ChevronLeft aria-hidden="true" size={18} />
+            </Button>
           </>
         )}
 
         {/* Counter */}
         {validImages.length > 1 && (
-          <div className="absolute bottom-3 right-3 bg-black/50 text-white text-xs px-2 py-1 rounded-lg">
+          <div className="absolute bottom-3 right-3 rounded-lg border border-border bg-popover/95 px-2 py-1 text-xs text-popover-foreground shadow-sm">
             {activeIndex + 1}/{validImages.length}
           </div>
         )}
@@ -127,15 +135,17 @@ export default function ProductImageGallery({
 
       {/* Thumbnails */}
       {validImages?.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none" role="group" aria-label="تصاویر محصول">
           {validImages?.map((img, index) => (
             <button
               key={index}
               onClick={() => setActiveIndex(index)}
-              className={`relative shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+              aria-label={`انتخاب تصویر ${e2p(index + 1)}`}
+              aria-pressed={index === activeIndex}
+              className={`relative size-16 shrink-0 overflow-hidden rounded-lg border-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none ${
                 index === activeIndex
-                  ? "border-sky-500 shadow-md dark:shadow-sky-900"
-                  : "border-gray-200 dark:border-gray-700 hover:border-gray-400"
+                  ? "border-primary shadow-md"
+                  : "border-border hover:border-primary/60"
               }`}
             >
               {img.url ? (
@@ -144,12 +154,13 @@ export default function ProductImageGallery({
                   alt={`thumbnail ${index + 1}`}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="w-full h-full object-cover"
+                  className="h-full w-full object-cover"
                 />
               ) : (
                 <ImageIcon
                   size={45}
-                  className="text-gray-300 dark:text-gray-600"
+                  aria-hidden="true"
+                  className="text-muted-foreground"
                 />
               )}
             </button>

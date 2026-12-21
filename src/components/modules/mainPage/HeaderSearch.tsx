@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import type { ChangeEvent } from "react";
 import { useEffect, useState, useRef, useTransition } from "react";
@@ -10,6 +10,9 @@ import Link from "next/link";
 import DiscountCountdown from "@/components/modules/mainPage/DiscountCountdown";
 import { useDiscountClock } from "@/hooks/useDiscountClock";
 import { getProductPricing } from "@/utils/productPricing";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface SearchProduct {
   _id: string;
@@ -102,24 +105,31 @@ export default function HeaderSearch() {
   };
 
   return (
-    <div ref={searchRef} className="flex w-full flex-1 relative group z-50">
+    <div ref={searchRef} className="relative z-50 flex w-full flex-1">
       {/* آیکون سرچ */}
-      <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none dark:text-gray-300">
-        <Search size={24} strokeWidth={1.5} />
+      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground">
+        <Search size={20} strokeWidth={1.5} aria-hidden="true" />
       </div>
 
       {/* اینپوت سرچ */}
-      <input
+      <Input
         type="text"
         placeholder="دنبال چی میگردی؟"
         value={searchValue}
         onChange={handleSearchChange}
         onFocus={() => searchValue.trim() && setIsOpen(true)}
-        className="block w-full px-11! dark:bg-gray-800! shadow-lg"
+        aria-label="جست‌وجوی محصولات"
+        aria-expanded={isOpen}
+        aria-controls="header-search-results"
+        className="h-12 rounded-lg! border-border/80 bg-background/90 pr-11! ps-12 shadow-sm placeholder:text-muted-foreground/80 focus-visible:shadow-md"
       />
       {searchValue.length > 0 && (
-        <div
-          className="absolute inset-y-0 left-3 flex items-center  cursor-pointer text-gray-600 dark:text-gray-300 font-bold transition-colors duration-200 hover:text-gray-800 dark:hover:text-gray-200 text-2xl"
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          aria-label="پاک کردن جست‌وجو"
+          className="absolute inset-y-0 left-2 my-auto size-11 rounded-lg text-muted-foreground hover:text-foreground"
           onClick={() => {
             setSearchValue("");
             setResults([]);
@@ -127,26 +137,29 @@ export default function HeaderSearch() {
             if (timerRef.current) clearTimeout(timerRef.current);
           }}
         >
-          <X />
-        </div>
+          <X aria-hidden="true" />
+        </Button>
       )}
 
       {/* باکس نمایش نتایج */}
       {isOpen && (
         <div
-          className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-xl max-h-80 overflow-y-auto p-2 flex flex-col gap-1 text-right"
+          id="header-search-results"
+          role="listbox"
+          aria-label="نتایج جست‌وجو"
+          className="absolute inset-x-0 top-full mt-2 flex max-h-[min(24rem,calc(100dvh-9rem))] flex-col gap-1 overflow-y-auto rounded-lg border border-border bg-popover p-2 text-right text-popover-foreground shadow-lg md:max-h-96"
           dir="rtl"
         >
           {/* نمایش حالت در حال جستجو با isPending */}
           {isPending && timerRef.current && (
-            <div className="p-4 text-center text-sm text-gray-500 animate-pulse">
+            <div role="status" className="p-4 text-center text-sm text-muted-foreground animate-pulse">
               در حال جستجو...
             </div>
           )}
 
           {/* اگر لودینگ تمام شده بود و آرایه خالی بود */}
           {!isPending && results.length === 0 && (
-            <div className="p-4 text-center text-sm text-gray-500">
+            <div className="p-4 text-center text-sm text-muted-foreground">
               محصولی پیدا نشد.
             </div>
           )}
@@ -158,9 +171,11 @@ export default function HeaderSearch() {
                 key={product._id}
                 href={`/product/${product._id}`}
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 p-3 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-xl transition-colors duration-200"
+                role="option"
+                aria-selected="false"
+                className="flex items-center gap-3 rounded-lg p-3 transition-colors duration-200 hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:outline-none motion-reduce:transition-none"
               >
-                <div className="relative grid place-content-center w-12 h-12 bg-gray-200 dark:bg-gray-800 rounded-lg overflow-hidden shrink-0">
+                <div className="relative grid size-12 shrink-0 place-content-center overflow-hidden rounded-lg bg-muted text-muted-foreground">
                   {product.images?.[0]?.url ? (
                     <Image
                       src={product.images[0].url}
@@ -175,7 +190,7 @@ export default function HeaderSearch() {
                 </div>
                 {product.stock < 1 ? (
                   <div className="flex flex-col">
-                    <span className="text-sm font-medium text-gray-800 dark:text-gray-200 truncate">
+                    <span className="truncate text-sm font-medium text-foreground">
                       {product.name}
                     </span>
                     <span className="mx-auto text-gray-400">---ناموجود---</span>
@@ -184,11 +199,11 @@ export default function HeaderSearch() {
                   <div className="flex flex-col flex-1 min-w-0 gap-1">
                     <div className="flex items-center gap-2">
                       <div className="flex flex-col gap-1">
-                        <span className="text-sm font-medium text-gray-800 dark:text-gray-200 truncate">
+                        <span className="truncate text-sm font-medium text-foreground">
                           {product.name}
                         </span>
                         <span
-                          className="text-xs text-emerald-600 dark:text-emerald-400"
+                          className="text-xs font-semibold text-success"
                           dir="ltr"
                         >
                           {sp(
@@ -210,13 +225,13 @@ export default function HeaderSearch() {
 
                     {product.discount > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="line-through text-xs dark:text-gray-300">
+                        <span className="text-xs text-muted-foreground line-through">
                           {sp(product.price)}
                         </span>
                         {product.discount > 0 && (
-                          <span className="text-xs text-white bg-red-400 rounded-md py-0.5 px-1.5">
+                          <Badge variant="destructive" className="h-5 px-1.5 text-[10px]">
                             {sp(product.discount)}% تخفیف
-                          </span>
+                          </Badge>
                         )}
                       </div>
                     )}

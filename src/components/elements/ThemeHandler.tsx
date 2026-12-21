@@ -3,6 +3,7 @@
 import { ThemeContext } from "@/context/ThemeContext";
 import { CircleQuestionMark, Moon, Sun } from "lucide-react";
 import  { use, useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 function ThemeHandler() {
   const [mount, setMount] = useState(false);
@@ -20,25 +21,33 @@ function ThemeHandler() {
 
   if (!mount) {
     return (
-      <div className="p-2.5 flex items-center justify-center rounded-2xl text-sky-600 dark:text-sky-400 shadow-md bg-sky-50 dark:bg-sky-950/60 cursor-not-allowed">
-        <CircleQuestionMark />
-      </div>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        disabled
+        aria-label="در حال بارگذاری تنظیم تم"
+        className="size-11 rounded-lg border-border text-foreground shadow-sm hover:bg-muted hover:text-foreground"
+      >
+        <CircleQuestionMark aria-hidden="true" className="size-5" strokeWidth={1.5} />
+      </Button>
     );
   }
   return (
-    <div
-      className={`p-2.5 flex items-center justify-center rounded-2xl cursor-pointer transition transform active:scale-95 text-sky-600 dark:text-sky-400 hover:text-white hover:bg-sky-600 shadow-md 
-         ${theme === "dark" ? " bg-sky-950/60" : " bg-sky-50"}`}
+    <Button
+      type="button"
+      variant="outline"
+      size="icon"
+      aria-label={theme === "dark" ? "تغییر به حالت روشن" : "تغییر به حالت تاریک"}
       onClick={toggleTheme}
+      className="size-11 rounded-lg border-border text-foreground shadow-sm hover:bg-muted hover:text-foreground"
     >
-      <div className="flex items-center justify-center text-2xl">
-        {theme === "dark" ? (
-          <Sun strokeWidth={1.5} className="transition-colors" />
-        ) : (
-          <Moon strokeWidth={1.5} className="transition-colors" />
-        )}
-      </div>
-    </div>
+      {theme === "dark" ? (
+        <Sun aria-hidden="true" className="size-5" strokeWidth={1.5} />
+      ) : (
+        <Moon aria-hidden="true" className="size-5" strokeWidth={1.5} />
+      )}
+    </Button>
   );
 }
 

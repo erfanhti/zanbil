@@ -1,4 +1,5 @@
 "use client";
+
 import {
   ImageIcon,
   Star,
@@ -7,9 +8,12 @@ import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
-import { sp, e2p } from "@/utils/replaceNumbers";
 import Link from "next/link";
 import Image from "next/image";
+
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { sp, e2p } from "@/utils/replaceNumbers";
 import type { IProduct } from "@/models/Product";
 import { getProductPricing } from "@/utils/productPricing";
 import { useDiscountClock } from "@/hooks/useDiscountClock";
@@ -29,114 +33,114 @@ function ProductListItem({ product }: ProductListItemProps) {
   const isOutOfStock = product.stock === 0;
 
   return (
-    <Link href={`/product/${product._id}`}>
-      <div className="group flex flex-col sm:flex-row bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100 dark:border-gray-700">
-        {/* تصویر */}
-        <div className="relative w-full sm:w-52 shrink-0 aspect-4/3 sm:aspect-square bg-linear-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center overflow-hidden">
+    <Link
+      href={`/product/${product._id}`}
+      className="block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <Card className="group/card gap-0 p-0 transition-shadow duration-300 hover:shadow-[0_8px_24px_rgba(15,23,42,0.16)] motion-reduce:transition-none dark:hover:shadow-none sm:flex-row">
+        <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-muted sm:w-52">
           {product.images?.length > 0 ? (
             <Image
               src={product.images[0].url}
               alt={product.name}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover group-hover:scale-105 transition-transform duration-500"
+              sizes="(max-width: 640px) 100vw, 208px"
+              className="object-cover transition-transform duration-300 group-hover/card:scale-[1.03] motion-reduce:transition-none"
             />
           ) : (
-            <ImageIcon className="text-gray-300 dark:text-gray-600 transform group-hover:scale-105 transition-transform duration-500" />
+            <div className="flex h-full items-center justify-center text-muted-foreground">
+              <ImageIcon aria-hidden="true" className="size-10" />
+            </div>
           )}
 
-          <div className="absolute w-full top-3 flex justify-between items-center px-3">
-            {hasDiscount && (
-              <div className="flex items-center gap-1 bg-red-400 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-lg">
-                <span>{e2p(product.discount)}% تخفیف</span>
-              </div>
+          <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+            {hasDiscount ? (
+              <Badge variant="accent" className="h-7 border-0">
+                {e2p(product.discount)}٪ تخفیف
+              </Badge>
+            ) : (
+              <span />
             )}
             {isNew && (
-              <div className="flex items-center gap-1 bg-sky-500 text-white text-xs font-black px-3 py-1.5 rounded-full shadow-lg mr-auto">
-                <TrendingUp className="w-3 h-3" />
-                <span>جدید</span>
-              </div>
+              <Badge variant="info" className="h-7">
+                <TrendingUp aria-hidden="true" />
+                جدید
+              </Badge>
             )}
           </div>
         </div>
 
-        {/* محتوا */}
-        <div className="flex flex-col grow p-5 gap-3">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex flex-col gap-1.5">
-              <h2 className="font-bold text-gray-800 dark:text-gray-100 text-lg line-clamp-1">
-                {product.name}
-              </h2>
+        <div className="flex min-w-0 grow flex-col gap-3 p-4 sm:p-5">
+          <div className="flex flex-col gap-2">
+            <h2 className="line-clamp-2 text-base font-semibold leading-6 text-foreground sm:text-lg">
+              {product.name}
+            </h2>
 
-              <div className="flex flex-wrap items-center gap-3 text-sm">
-                <div className="flex items-center gap-1 bg-gray-50 dark:bg-gray-700/60 px-2 py-1 rounded-lg">
-                  <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                  <span className="text-sm font-bold text-gray-800 dark:text-white">
-                    {e2p(product.rating)}
-                  </span>
-                </div>
-                <span className="text-xs text-gray-500 dark:text-gray-400">
-                  (از مجموع {e2p(product.numReviews)} رأی)
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+              <Badge variant="muted" className="gap-1">
+                <Star
+                  aria-hidden="true"
+                  className="size-4 fill-warning-soft text-warning-soft"
+                />
+                {e2p(product.rating)}
+              </Badge>
+              <span className="text-xs text-muted-foreground">
+                (از مجموع {e2p(product.numReviews)} رأی)
+              </span>
+
+              {product.brand && (
+                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  <Tag aria-hidden="true" className="size-3.5" />
+                  {product.brand}
                 </span>
-
-                {product.brand && (
-                  <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
-                    <Tag className="w-3.5 h-3.5" />
-                    {product.brand}
-                  </span>
-                )}
-              </div>
+              )}
             </div>
           </div>
 
           {product.description && (
-            <p className="hidden sm:block text-sm text-gray-500 dark:text-gray-400 line-clamp-2 leading-6">
+            <p className="hidden line-clamp-2 text-sm leading-6 text-muted-foreground sm:block">
               {product.description}
             </p>
           )}
 
-          <div className="mt-auto flex items-center justify-between gap-3 pt-2 border-t border-gray-100 dark:border-gray-700">
-            {/* وضعیت موجودی */}
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
             <div>
               {isOutOfStock ? (
-                <span className="inline-flex items-center gap-1.5 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 px-2.5 py-1 rounded-full text-xs font-medium">
-                  <XCircle className="w-3.5 h-3.5" />
+                <Badge variant="destructive">
+                  <XCircle aria-hidden="true" />
                   ناموجود
-                </span>
+                </Badge>
               ) : product.stock < 5 ? (
-                <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-2.5 py-1 rounded-full text-xs font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <Badge variant="warning">
+                  <CheckCircle2 aria-hidden="true" />
                   تنها {e2p(product.stock)} عدد مانده
-                </span>
+                </Badge>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-2.5 py-1 rounded-full text-xs font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
+                <Badge variant="success">
+                  <CheckCircle2 aria-hidden="true" />
                   موجود در انبار
-                </span>
+                </Badge>
               )}
             </div>
 
-            {/* قیمت */}
             <div className="flex flex-col items-end gap-0.5">
               {hasDiscount && (
-                <span className="text-xs text-gray-400 dark:text-gray-500 line-through">
+                <span className="text-xs text-muted-foreground line-through">
                   {sp(product.price)}
                 </span>
               )}
               <div className="flex items-baseline gap-1">
-                <span
-                  className={`font-black text-lg ${hasDiscount ? "text-green-600" : "text-sky-600 dark:text-sky-400"}`}
-                >
+                <span className="text-lg font-bold text-foreground">
                   {sp(pricing.finalPrice)}
                 </span>
-                <span className="text-[10px] text-gray-400 dark:text-gray-500 font-bold">
+                <span className="text-xs font-medium text-muted-foreground">
                   تومان
                 </span>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </Card>
     </Link>
   );
 }

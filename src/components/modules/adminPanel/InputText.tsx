@@ -1,5 +1,15 @@
 import type { ICategory } from "@/models/Category";
 import CategoryCombobox from "@/components/elements/CategoryCombobox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type InputType = "text" | "textarea" | "number" | "select";
 
@@ -14,32 +24,13 @@ interface InputTextProps {
   defaultValue?: string | number;
 }
 
-function getHierarchicalCategories(
-  categories: ICategory[],
-): Array<{ category: ICategory; level: number }> {
-  const childrenByParent = new Map<string, ICategory[]>();
-  const roots: ICategory[] = [];
-
-  categories.forEach((category) => {
-    if (category.parentId) {
-      const children = childrenByParent.get(category.parentId) ?? [];
-      children.push(category);
-      childrenByParent.set(category.parentId, children);
-    } else {
-      roots.push(category);
-    }
-  });
-
-  const result: Array<{ category: ICategory; level: number }> = [];
-  const visit = (category: ICategory, level: number) => {
-    result.push({ category, level });
-    (childrenByParent.get(category._id) ?? []).forEach((child) =>
-      visit(child, level + 1),
-    );
-  };
-  roots.forEach((root) => visit(root, 0));
-  return result;
-}
+const discountDurationOptions = [
+  { value: "0", label: "بدون محدودیت زمانی" },
+  { value: "12", label: "۱۲ ساعت" },
+  { value: "24", label: "۲۴ ساعت" },
+  { value: "48", label: "۴۸ ساعت" },
+  { value: "168", label: "۷ روز" },
+] as const;
 
 function InputText({
   type,
@@ -51,127 +42,86 @@ function InputText({
   categoryList,
   defaultValue,
 }: InputTextProps) {
+  const resolvedDefaultValue = defaultValue?.toString() ?? "";
+
+  if (type === "select" && name === "category") {
+    return (
+      <div className="flex min-w-0 flex-col gap-2">
+        <Label htmlFor={id}>{label}</Label>
+        <CategoryCombobox
+          id={id}
+          name={name}
+          categories={categoryList ?? []}
+          defaultValue={resolvedDefaultValue}
+          className="[&>button]:min-h-11"
+        />
+      </div>
+    );
+  }
+
+  if (type === "select") {
+    const isStatus = name === "isActive";
+    const options = isStatus
+      ? [
+          { value: "true", label: "فعال" },
+          { value: "false", label: "غیرفعال" },
+        ]
+      : discountDurationOptions;
+
+    return (
+      <div className="flex min-w-0 flex-col gap-2">
+        <Label htmlFor={id}>{label}</Label>
+        <Select name={name} defaultValue={resolvedDefaultValue}>
+          <SelectTrigger id={id} className="min-h-11">
+            <SelectValue
+              placeholder={isStatus ? "انتخاب وضعیت" : "انتخاب مدت اعتبار"}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    );
+  }
+
+  if (type === "textarea") {
+    return (
+      <div className="flex flex-col gap-2">
+        <Label htmlFor={id}>{label}</Label>
+        <Textarea
+          id={id}
+          name={name}
+          rows={rows ?? 3}
+          placeholder={placeholder}
+          defaultValue={resolvedDefaultValue}
+        />
+      </div>
+    );
+  }
+
+  const isNumber = type === "number";
+  const maxLimit = name === "discount" ? 100 : name === "rating" ? 5 : undefined;
+
   return (
-    <>
-      {["text", "textarea"].includes(type) && (
-        <div className="flex flex-col gap-1">
-          {name !== "category" && (
-            <label
-              htmlFor={id}
-              className="text-sm font-medium dark:text-gray-300"
-            >
-              {label}
-            </label>
-          )}
-
-          {type === "textarea" ? (
-            <textarea
-              id={id}
-              name={name}
-              rows={rows ?? 3}
-              placeholder={placeholder}
-              defaultValue={defaultValue ?? ""}
-            />
-          ) : (
-            <input
-              id={id}
-              type="text"
-              name={name}
-              placeholder={placeholder}
-              defaultValue={defaultValue ?? ""}
-            />
-          )}
-        </div>
-      )}
-
-      {/* فیلدهای عددی با مدیریت سقف مجاز */}
-      {type === "number" &&
-        (() => {
-          let maxLimit: number | undefined;
-          if (name === "discount") maxLimit = 100;
-          if (name === "rating") maxLimit = 5;
-
-          return (
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor={id}
-                className="text-sm font-medium dark:text-gray-300"
-              >
-                {label}
-              </label>
-              <input
-                id={id}
-                type="number"
-                inputMode="numeric"
-                name={name}
-                min={0}
-                max={maxLimit}
-                placeholder={placeholder}
-                defaultValue={defaultValue ?? ""}
-              />
-            </div>
-          );
-        })()}
-
-      {/* فیلدهای انتخابی (تک گزینه‌ای) */}
-      {type === "select" && (
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor={id}
-            className="text-sm font-medium dark:text-gray-300"
-          >
-            {label}
-          </label>
-
-          {name === "category" ? (
-            <CategoryCombobox
-              id={id}
-              name={name}
-              categories={categoryList ?? []}
-              defaultValue={
-                typeof defaultValue === "string" ? defaultValue : ""
-              }
-              // label={label}
-            />
-          ) : (
-            <select id={id} name={name} defaultValue={defaultValue ?? ""}>
-              {name === "category" && (
-                <>
-                  <option value="">انتخاب دسته‌بندی</option>
-                  {categoryList &&
-                    getHierarchicalCategories(categoryList).map(
-                      ({ category, level }) => (
-                        <option key={category._id} value={category._id}>
-                          {"— ".repeat(level)}
-                          {category.name}
-                        </option>
-                      ),
-                    )}
-                </>
-              )}
-
-              {name === "isActive" && (
-                <>
-                  <option value="">انتخاب وضعیت</option>
-                  <option value="true">فعال</option>
-                  <option value="false">غیر فعال</option>
-                </>
-              )}
-
-              {name === "discountDurationHours" && (
-                <>
-                  <option value="0">بدون محدودیت زمانی</option>
-                  <option value="12">۱۲ ساعت</option>
-                  <option value="24">۲۴ ساعت</option>
-                  <option value="48">۴۸ ساعت</option>
-                  <option value="168">۷ روز</option>
-                </>
-              )}
-            </select>
-          )}
-        </div>
-      )}
-    </>
+    <div className="flex flex-col gap-2">
+      <Label htmlFor={id}>{label}</Label>
+      <Input
+        id={id}
+        type={isNumber ? "number" : "text"}
+        inputMode={isNumber ? "numeric" : undefined}
+        name={name}
+        min={isNumber ? 0 : undefined}
+        max={maxLimit}
+        placeholder={placeholder}
+        defaultValue={resolvedDefaultValue}
+        className="min-h-11"
+      />
+    </div>
   );
 }
 

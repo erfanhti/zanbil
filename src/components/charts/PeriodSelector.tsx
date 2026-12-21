@@ -1,6 +1,8 @@
 "use client";
 
 import { PERIOD_OPTIONS } from "./chartConstants";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface PeriodSelectorProps {
   period: string;
@@ -17,37 +19,43 @@ export default function PeriodSelector({
   onCustomChange,
 }: PeriodSelectorProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         {PERIOD_OPTIONS.map((opt) => (
-          <button
+          <Button
+            type="button"
             key={opt.key}
             onClick={() => onChange(opt.key)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+            size="sm"
+            variant={period === opt.key ? "default" : "outline"}
+            aria-pressed={period === opt.key}
+            className={`min-h-10 text-sm font-medium ${
               period === opt.key
-                ? "bg-sky-700 text-white border-sky-700 shadow-sm"
-                : "bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-sky-500"
+                ? "shadow-sm"
+                : "text-muted-foreground"
             }`}
           >
             {opt.label}
-          </button>
+          </Button>
         ))}
       </div>
 
       {period === "custom" && (
-        <div className="flex items-center gap-2">
-          <input
+        <div className="flex flex-wrap items-center gap-2">
+          <Input
             type="date"
             value={customStart}
             onChange={(e) => onCustomChange("start", e.target.value)}
-            className="text-xs p-2 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 outline-none focus:ring-1 focus:ring-sky-500"
+            aria-label="از تاریخ"
+            className="h-10 w-auto min-w-0 text-sm"
           />
-          <span className="text-gray-400 text-xs">تا</span>
-          <input
+          <span className="text-xs text-muted-foreground">تا</span>
+          <Input
             type="date"
             value={customEnd}
             onChange={(e) => onCustomChange("end", e.target.value)}
-            className="text-xs p-2 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 outline-none focus:ring-1 focus:ring-sky-500"
+            aria-label="تا تاریخ"
+            className="h-10 w-auto min-w-0 text-sm"
           />
         </div>
       )}

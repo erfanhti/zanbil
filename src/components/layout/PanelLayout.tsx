@@ -25,8 +25,12 @@ import {
   UserStar,
   UserRoundCog,
   ChevronDown,
+  PanelRightClose,
+  PanelRightOpen,
 } from "lucide-react";
 import NotificationBell from "@/components/modules/notifications/NotificationBell";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 interface NavItem {
   href: string;
@@ -38,6 +42,7 @@ interface NavItem {
 interface NavGroup {
   id: string;
   label: string;
+  icon: LucideIcon;
   items: NavItem[];
 }
 
@@ -49,6 +54,7 @@ const navGroups: NavGroup[] = [
   {
     id: "overview",
     label: "نمای کلی",
+    icon: Home,
     items: [
       { href: "/panel", label: "داشبورد", icon: Home, exact: true },
       { href: "/panel/notifications", label: "اعلان‌ها", icon: Bell },
@@ -57,6 +63,7 @@ const navGroups: NavGroup[] = [
   {
     id: "sales",
     label: "فروش و سفارش‌ها",
+    icon: ShoppingBag,
     items: [
       { href: "/panel/orders", label: "مدیریت سفارشات", icon: ShoppingBag },
       { href: "/panel/coupons", label: "مدیریت کد های تخفیف", icon: Percent },
@@ -70,6 +77,7 @@ const navGroups: NavGroup[] = [
   {
     id: "catalog",
     label: "محصولات و دسته‌بندی‌ها",
+    icon: Layers,
     items: [
       { href: "/panel/products", label: "لیست محصولات", icon: Layers },
       { href: "/panel/products/add", label: "افزودن محصول", icon: PlusCircle },
@@ -88,6 +96,7 @@ const standaloneNavItems: NavItem[] = [
 function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
   const pathname = usePathname();
   const [isOpenMenu, setIsOpenMenu] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [openGroupIds, setOpenGroupIds] = useState<string[]>([]);
 
   useEffect(() => {
@@ -106,6 +115,14 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
   }, [isOpenMenu]);
 
   const isActive = (item: NavItem): boolean => {
+    if (item.href === "/panel/products") {
+      return (
+        pathname === item.href ||
+        (pathname.startsWith(`${item.href}/`) &&
+          pathname !== "/panel/products/add" &&
+          !pathname.startsWith("/panel/products/add/"))
+      );
+    }
     if (item.exact) return pathname === item.href;
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   };
@@ -120,77 +137,101 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
 
   const activeClass = (item: NavItem): string =>
     isActive(item)
-      ? "bg-sky-700 dark:bg-sky-700 text-white shadow-md shadow-sky-100 dark:shadow-sky-950"
-      : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white";
+      ? "bg-primary text-primary-foreground shadow-sm"
+      : "text-muted-foreground hover:bg-accent hover:text-accent-foreground";
 
   const closeMenu = () => setIsOpenMenu(false);
 
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative flex min-h-screen flex-col bg-background text-foreground">
       {/* Header */}
-      <header className="sticky md:fixed top-0 z-50 w-full h-20 bg-white/40 dark:bg-gray-900 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 flex items-center justify-between px-6 shadow-sm">
+      <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-border bg-background/95 px-4 shadow-sm backdrop-blur-md sm:px-6 md:fixed md:h-20">
         <div>
           <Link
             href="/panel"
-            className="flex items-center gap-2 text-sky-700 dark:text-sky-500 font-bold text-2xl md:text-3xl tracking-tight"
+            className="flex items-center gap-2 text-primary font-bold text-xl tracking-tight sm:text-2xl"
           >
             <UserStar
-              className="text-sky-700 dark:text-sky-500"
-              size={28}
-              strokeWidth={2.8}
+              className="size-6 text-primary sm:size-7"
+              strokeWidth={2.5}
             />
             پنل ادمین
           </Link>
         </div>
 
-        <div className="hidden md:flex gap-4 items-center">
+        <div className="hidden items-center gap-3 md:flex">
           <NotificationBell isAdmin />
           <ThemeHandler />
           <SignOutButton />
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 md:hidden">
           <NotificationBell isAdmin />
-          <button
-            className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-xl transition-colors"
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
             onClick={() => setIsOpenMenu(!isOpenMenu)}
-            aria-label="Toggle menu"
+            aria-label={isOpenMenu ? "بستن منوی پنل" : "باز کردن منوی پنل"}
+            aria-expanded={isOpenMenu}
+            aria-controls="admin-panel-navigation"
           >
-            <Menu size={26} strokeWidth={1.5} />
-          </button>
+            {isOpenMenu ? <X /> : <Menu />}
+          </Button>
         </div>
       </header>
 
-      <div className="md:flex md:pt-20 md:h-screen md:overflow-hidden">
+      <div className="md:flex md:h-screen md:overflow-hidden md:pt-20">
         {/* Mobile Overlay */}
         {isOpenMenu && (
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 md:hidden"
+            className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm md:hidden"
             onClick={closeMenu}
           />
         )}
         {/* Sidebar - Desktop + Mobile Drawer */}
         <aside
-          className={`
-            fixed md:static overflow-y-scroll z-60 h-full inset-y-0 right-0 w-72 bg-white dark:bg-gray-800 
-            border-l border-gray-200 dark:border-gray-700 p-4 
-            flex flex-col gap-2 shadow-xl 
-            md:z-auto
-            transition-transform duration-300 ease-in-out
-            ${isOpenMenu ? "translate-x-0" : "translate-x-full md:translate-x-0"}`}
+          id="admin-panel-navigation"
+          className={`fixed inset-y-0 right-0 z-60 flex h-full w-[min(18rem,calc(100vw-2.5rem))] flex-col gap-2 overflow-y-auto border-s border-border bg-card p-3 shadow-xl transition-[transform,width] duration-300 ease-in-out md:static md:z-auto md:translate-x-0 md:shadow-none ${isSidebarCollapsed ? "md:w-20" : "md:w-72"} ${isOpenMenu ? "translate-x-0" : "translate-x-full"}`}
         >
           {/* Close Button - Mobile */}
-          <div className="px-4 pt-4 mb-2 text-sm tracking-widest text-gray-400 dark:text-gray-400 font-bold flex justify-between items-center">
-            <span>منوی ادمین</span>
-            <button
-              className="md:hidden text-gray-500 dark:text-gray-400"
-              onClick={closeMenu}
+          <div
+            className={`mb-2 flex items-center justify-between px-3 pt-3 text-sm font-bold text-muted-foreground ${isSidebarCollapsed ? "md:justify-center md:px-0" : ""}`}
+          >
+            <span className={isSidebarCollapsed ? "md:sr-only" : ""}>
+              منوی ادمین
+            </span>
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              className="hidden size-11 rounded-lg border-border bg-muted/40 text-muted-foreground shadow-none transition-colors hover:bg-accent hover:text-accent-foreground md:inline-flex"
+              onClick={() => setIsSidebarCollapsed((collapsed) => !collapsed)}
+              aria-label={
+                isSidebarCollapsed
+                  ? "باز کردن سایدبار پنل ادمین"
+                  : "جمع کردن سایدبار پنل ادمین"
+              }
+              aria-expanded={!isSidebarCollapsed}
+              title={
+                isSidebarCollapsed ? "باز کردن سایدبار" : "جمع کردن سایدبار"
+              }
             >
-              <X className="w-6 h-6" />
-            </button>
+              {isSidebarCollapsed ? <PanelRightOpen /> : <PanelRightClose />}
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className="md:hidden"
+              onClick={closeMenu}
+              aria-label="بستن منوی پنل"
+            >
+              <X />
+            </Button>
           </div>
           <nav
-            className="flex flex-col gap-1.5 font-medium text-sm"
+            className="flex flex-col gap-1.5 text-sm font-medium"
             aria-label="دسترسی‌های پنل"
           >
             {navGroups.map((group) => {
@@ -210,16 +251,24 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
                           : [...current, group.id],
                       )
                     }
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-3 text-right transition-colors ${
+                    className={`mb-1 flex gap-3 min-h-11 w-full items-center justify-start rounded-lg px-3 py-2.5 text-right transition-colors ${isSidebarCollapsed ? "md:justify-center md:px-0" : ""} ${
                       hasActiveItem
-                        ? "text-sky-700 dark:text-sky-400"
-                        : "text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                        ? "bg-primary/10 text-primary"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     }`}
+                    aria-label={group.label}
+                    title={group.label}
                   >
-                    <span>{group.label}</span>
+                    <group.icon
+                      className="size-5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className={`flex-1 text-right ${isSidebarCollapsed ? "md:sr-only" : ""}`}>
+                      {group.label}
+                    </span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                      className={`ms-auto size-4 transition-transform ${isOpen ? "rotate-180" : ""} ${isSidebarCollapsed ? "md:hidden" : ""}`}
                     />
                   </button>
                   {isOpen && (
@@ -233,10 +282,16 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
                           href={item.href}
                           onClick={closeMenu}
                           aria-current={isActive(item) ? "page" : undefined}
-                          className={`flex items-center gap-3 rounded-xl p-3 transition-all duration-200 ${activeClass(item)}`}
+                          title={item.label}
+                          aria-label={item.label}
+                          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${activeClass(item)} ${isSidebarCollapsed ? "md:justify-center md:gap-0 md:px-0" : ""}`}
                         >
-                          <item.icon className="h-5 w-5 shrink-0" />
-                          {item.label}
+                          <item.icon className="size-5 shrink-0" />
+                          <span
+                            className={isSidebarCollapsed ? "md:sr-only" : ""}
+                          >
+                            {item.label}
+                          </span>
                         </Link>
                       ))}
                     </div>
@@ -244,67 +299,88 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
                 </section>
               );
             })}
-            <div
-              aria-hidden="true"
-              className="my-2 border-t border-gray-200 dark:border-gray-700"
-            />
+            <div aria-hidden="true" className="my-2 border-t border-border" />
             {standaloneNavItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
                 aria-current={isActive(item) ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl p-3 transition-all duration-200 ${activeClass(item)}`}
+                title={item.label}
+                aria-label={item.label}
+                className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${activeClass(item)} ${isSidebarCollapsed ? "md:justify-center md:gap-0 md:px-0" : ""}`}
               >
-                <item.icon className="h-5 w-5 shrink-0" />
-                {item.label}
+                <item.icon className="size-5 shrink-0" />
+                <span className={isSidebarCollapsed ? "md:sr-only" : ""}>
+                  {item.label}
+                </span>
               </Link>
             ))}
           </nav>
 
-          <div className="mt-4 border-t border-gray-200 pt-4 dark:border-gray-700">
-            <p className="mb-2 px-3 text-xs font-bold text-gray-400 dark:text-gray-500">
+          <div className="mt-4 border-t border-border pt-4">
+            <p
+              className={`mb-2 px-3 text-xs font-bold text-muted-foreground ${isSidebarCollapsed ? "md:sr-only" : ""}`}
+            >
               دسترسی سریع
             </p>
             <nav className="flex flex-col gap-1.5 font-medium text-sm">
               <Link
                 href="/"
                 onClick={closeMenu}
-                className="flex items-center gap-3 rounded-xl p-3 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white"
+                title="فروشگاه"
+                aria-label="فروشگاه"
+                className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${isSidebarCollapsed ? "md:justify-center md:gap-0 md:px-0" : ""}`}
               >
-                <Store className="h-5 w-5" />
-                فروشگاه
+                <Store className="size-5 shrink-0" />
+                <span className={isSidebarCollapsed ? "md:sr-only" : ""}>
+                  فروشگاه
+                </span>
               </Link>
               <Link
                 href="/dashboard"
                 onClick={closeMenu}
-                className="flex items-center gap-3 rounded-xl p-3 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white"
+                title="پنل کاربری"
+                aria-label="پنل کاربری"
+                className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground ${isSidebarCollapsed ? "md:justify-center md:gap-0 md:px-0" : ""}`}
               >
-                <UserIcon className="h-5 w-5" />
-                پنل کاربری
+                <UserIcon className="size-5 shrink-0" />
+                <span className={isSidebarCollapsed ? "md:sr-only" : ""}>
+                  پنل کاربری
+                </span>
               </Link>
             </nav>
           </div>
 
           {/* Footer Section */}
           <div className="mt-auto">
-            <div className="mb-4 md:hidden flex justify-between">
+            <div className="mb-4 flex justify-between gap-2 md:hidden">
               <SignOutButton />
               <ThemeHandler />
             </div>
-            <div className="p-4 max-md:hidden bg-gray-50 dark:bg-gray-700/50 rounded-2xl border border-dashed border-gray-200 dark:border-gray-600">
-              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed text-center">
+            <Card
+              className={`hidden gap-0 border-dashed border-border bg-muted/40 shadow-none md:block ${isSidebarCollapsed ? "md:p-2" : "md:p-4"}`}
+              title={isSidebarCollapsed ? "خوش آمدید! مدیر کل" : undefined}
+            >
+              {isSidebarCollapsed && (
+                <UserStar
+                  className="mx-auto hidden size-5 text-primary md:block"
+                  aria-hidden="true"
+                />
+              )}
+              <p
+                className={`text-center text-sm leading-relaxed text-muted-foreground ${isSidebarCollapsed ? "md:sr-only" : ""}`}
+              >
                 خوش آمدید! شما با سطح دسترسی{" "}
-                <b className="text-sky-600 dark:text-sky-500">مدیر کل</b> وارد
-                شده‌اید.
+                <b className="text-primary">مدیر کل</b> وارد شده‌اید.
               </p>
-            </div>
+            </Card>
           </div>
         </aside>
 
         {/* Main Content */}
-        <main className="p-4 md:flex-1 md:overflow-y-auto md:p-6">
-          <div className="max-w-full mx-auto">{children}</div>
+        <main className="min-w-0 p-4 md:flex-1 md:overflow-y-auto md:p-6">
+          <div className="mx-auto max-w-full">{children}</div>
         </main>
       </div>
     </div>

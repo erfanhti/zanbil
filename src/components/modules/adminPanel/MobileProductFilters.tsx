@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { Check, GripHorizontal, SlidersHorizontal, X } from "lucide-react";
+import { Check, Filter, GripHorizontal, X } from "lucide-react";
 import CategoryCombobox from "@/components/elements/CategoryCombobox";
 import PriceFilter from "@/components/elements/PriceFilter";
 import StyledSelect from "@/components/elements/StyledSelect";
@@ -15,6 +15,7 @@ import {
   stockOptions,
 } from "./productFilterOptions";
 import { e2p } from "@/utils/replaceNumbers";
+import { Button } from "@/components/ui/button";
 
 interface Category {
   name: string;
@@ -34,7 +35,7 @@ function MobileProductFilters({
   const [sheetSize, setSheetSize] = useState(2);
   const dragStartY = useRef<number | null>(null);
   const fieldClass = "flex min-w-0 flex-col gap-2";
-  const labelClass = "text-xs font-bold text-gray-500 dark:text-gray-300";
+  const labelClass = "text-sm font-medium text-foreground";
   const sheetHeights = ["68dvh", "84dvh", "100dvh"];
 
   const openSheet = () => {
@@ -56,25 +57,23 @@ function MobileProductFilters({
   };
 
   return (
-    <div className="sticky top-20 z-40 -mx-4 bg-transparent px-4 py-2 backdrop-blur-lg md:hidden">
-      <button
+    <div className="sticky top-16 z-40 -mx-4 mb-3 bg-background/90 px-4 py-2 backdrop-blur-lg md:hidden">
+      <Button
         type="button"
         onClick={openSheet}
-        className="flex min-h-12 w-full items-center justify-between rounded-2xl border border-gray-200 bg-gray-100 px-4 py-3 text-sm font-bold text-gray-800 shadow-sm dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
+        variant="outline"
+        className="flex min-h-12 w-full items-center justify-between rounded-lg border-border bg-card px-4 py-3 text-sm font-semibold text-foreground shadow-sm"
       >
         <span className="flex items-center gap-2">
-          <SlidersHorizontal
-            size={18}
-            className="text-sky-600 dark:text-sky-400"
-          />
+          <Filter aria-hidden="true" className="size-5 text-primary" />
           فیلتر و مرتب‌سازی
         </span>
         {filters.activeFilterCount > 0 && (
-          <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-sky-600 px-1.5 text-xs text-white">
+          <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs text-primary-foreground">
             {e2p(filters.activeFilterCount)}
           </span>
         )}
-      </button>
+      </Button>
 
       {filters.mobileOpen &&
         typeof document !== "undefined" &&
@@ -92,7 +91,7 @@ function MobileProductFilters({
               aria-labelledby="mobile-filter-title"
               dir="rtl"
               style={{ height: sheetHeights[sheetSize] }}
-              className="flex w-full flex-col rounded-t-[1.75rem] border border-b-0 border-gray-200 bg-white shadow-[0_-16px_60px_rgba(0,0,0,0.2)] transition-[height] duration-300 ease-out dark:border-gray-700 dark:bg-gray-900"
+              className="flex w-full flex-col rounded-t-2xl border border-b-0 border-border bg-background shadow-[0_-16px_60px_rgba(0,0,0,0.2)] transition-[height] duration-300 ease-out"
             >
               <button
                 type="button"
@@ -110,29 +109,31 @@ function MobileProductFilters({
                 />
               </button>
 
-              <header className="flex shrink-0 items-center justify-between border-b border-gray-200 px-5 pb-4 dark:border-gray-700">
+              <header className="flex shrink-0 items-center justify-between border-b border-border px-5 pb-3 pt-0">
                 <div>
                   <h2
                     id="mobile-filter-title"
-                    className="font-bold text-gray-900 dark:text-white"
+                    className="font-semibold text-foreground"
                   >
                     فیلتر و مرتب‌سازی
                   </h2>
-                  <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     انتخاب‌ها پس از زدن دکمه اعمال می‌شوند
                   </p>
                 </div>
-                <button
+                <Button
                   type="button"
+                  variant="outline"
+                  size="icon"
                   aria-label="بستن فیلترها"
                   onClick={filters.closeMobileFilters}
-                  className="rounded-full bg-gray-100 p-2 text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+                  className="size-11 rounded-lg"
                 >
-                  <X size={20} />
-                </button>
+                  <X className="size-5" />
+                </Button>
               </header>
 
-              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5">
+              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-5">
                 <label className={fieldClass}>
                   <span className={labelClass}>ترتیب نمایش</span>
                   <StyledSelect
@@ -140,6 +141,7 @@ function MobileProductFilters({
                     options={sortOptions}
                     value={filters.draft.sort}
                     onChange={(value) => filters.updateDraft("sort", value)}
+                    contentClassName="z-[110]"
                   />
                 </label>
                 <div className={fieldClass}>
@@ -155,10 +157,10 @@ function MobileProductFilters({
                     value={filters.draft.category}
                     emptyLabel="همه محصولات"
                     onChange={(value) => filters.updateDraft("category", value)}
-                    className="h-11 rounded-xl [&>button]:h-11"
+                    className="h-11 rounded-lg [&>button]:h-11 [&>button]:rounded-lg"
                   />
                 </div>
-                <div className="rounded-2xl border border-gray-200 p-4 dark:border-gray-700">
+                <div className="rounded-lg border border-border bg-muted/30 p-4">
                   <PriceFilter
                     value={filters.draft.price}
                     onValueChange={(value) =>
@@ -166,7 +168,7 @@ function MobileProductFilters({
                     }
                   />
                 </div>
-                <div className="grid grid-cols-1 gap-5 border-t border-gray-200 pt-5 dark:border-gray-700">
+                <div className="grid grid-cols-1 gap-5 border-t border-border pt-5">
                   <label className={fieldClass}>
                     <span className={labelClass}>وضعیت نمایش</span>
                     <StyledSelect
@@ -176,6 +178,7 @@ function MobileProductFilters({
                       onChange={(value) =>
                         filters.updateDraft("isActive", value)
                       }
+                    contentClassName="z-[110]"
                     />
                   </label>
                   <label className={fieldClass}>
@@ -185,6 +188,7 @@ function MobileProductFilters({
                       options={stockOptions}
                       value={filters.draft.stock}
                       onChange={(value) => filters.updateDraft("stock", value)}
+                    contentClassName="z-[110]"
                     />
                   </label>
                   <label className={fieldClass}>
@@ -196,27 +200,29 @@ function MobileProductFilters({
                       onChange={(value) =>
                         filters.updateDraft("discountType", value)
                       }
+                    contentClassName="z-[110]"
                     />
                   </label>
                 </div>
               </div>
 
-              <footer className="flex shrink-0 gap-3 border-t border-gray-200 bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 dark:border-gray-700 dark:bg-gray-900">
-                <button
+              <footer className="flex shrink-0 gap-3 border-t border-border bg-popover px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
+                <Button
                   type="button"
                   onClick={filters.applyDraft}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-sky-600 text-sm font-bold text-white transition hover:bg-sky-700"
+                  className="h-12 flex-1 gap-2 font-semibold"
                 >
                   <Check size={17} />
                   اعمال فیلترها
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="outline"
                   onClick={filters.clearDraft}
-                  className="h-12 rounded-xl border border-gray-200 px-4 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+                  className="h-12 px-4 font-semibold"
                 >
                   پاک‌کردن
-                </button>
+                </Button>
               </footer>
             </section>
           </div>,

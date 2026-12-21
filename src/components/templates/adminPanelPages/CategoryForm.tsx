@@ -12,6 +12,16 @@ import {
 
 import { flattenCategoryOptions } from "@/utils/categoryTree";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface CategoryFormProps {
   allCategories: ICategory[];
@@ -48,59 +58,60 @@ export default function CategoryForm({
   return (
     <form action={formAction} className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <label
+        <Label
           htmlFor="name"
-          className="text-sm font-medium text-gray-700 dark:text-gray-300"
+          className="text-muted-foreground"
         >
           نام دسته‌بندی
-        </label>
+        </Label>
 
-        <input
+        <Input
           id="name"
           name="name"
           type="text"
           placeholder="مثلاً: لوازم دیجیتال"
-          className="w-full"
+          className="min-h-11"
         />
 
         <InputError error={state.errors?.name} />
       </div>
 
       <div className="flex flex-col gap-2">
-        <label
+        <Label
           htmlFor="parentId"
-          className="text-sm font-medium text-gray-700 dark:text-gray-300"
+          className="text-muted-foreground"
         >
-          دسته والد <span className="text-xs text-gray-400">(اختیاری)</span>
-        </label>
+          دسته والد <span className="text-xs text-muted-foreground">(اختیاری)</span>
+        </Label>
 
-        <select
-          id="parentId"
+        <Select
           name="parentId"
-          defaultValue=""
-          className="w-full"
+          defaultValue={undefined}
         >
-          <option value="">بدون دسته والد (دسته اصلی)</option>
-
-          {flattenCategoryOptions(allCategories).map(({ category, level }) => (
-            <option key={category._id} value={category._id}>
-              {"— ".repeat(level)}
-              {category.name}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id="parentId" className="min-h-11">
+            <SelectValue placeholder="بدون دسته والد (دسته اصلی)" />
+          </SelectTrigger>
+          <SelectContent>
+            {flattenCategoryOptions(allCategories).map(({ category, level }) => (
+              <SelectItem key={category._id} value={category._id}>
+                {"— ".repeat(level)}
+                {category.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
-      <button
+      <Button
         type="submit"
         disabled={isPending}
-        className="w-full mt-2 rounded-xl bg-sky-700 py-3 font-bold text-white transition hover:bg-sky-600 disabled:bg-gray-500 cursor-pointer disabled:cursor-not-allowed"
+        className="mt-2 min-h-11 w-full font-bold"
       >
         {isPending ? "در حال ارسال اطلاعات" : "ثبت دسته‌بندی"}
-      </button>
+      </Button>
 
       {state.existCategory && (
-        <p className="rounded-lg border border-red-100 bg-red-50 p-2 text-center text-red-500">
+        <p className="rounded-lg border border-destructive/30 bg-destructive/10 p-2 text-center text-destructive">
           {state.message}
         </p>
       )}

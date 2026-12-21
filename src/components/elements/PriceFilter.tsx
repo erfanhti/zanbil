@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { sp } from "@/utils/replaceNumbers";
 import Slider from "rc-slider";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import "rc-slider/assets/index.css";
 
 interface PriceFilterProps {
@@ -11,6 +13,7 @@ interface PriceFilterProps {
   maxLimit?: number;
   value?: PriceRange;
   onValueChange?: (value: PriceRange) => void;
+  compact?: boolean;
 }
 
 type PriceRange = [number, number];
@@ -20,6 +23,7 @@ const PriceFilter = ({
   maxLimit = 1000000000,
   value,
   onValueChange,
+  compact = false,
 }: PriceFilterProps) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -57,21 +61,27 @@ const PriceFilter = ({
   };
 
   return (
-    <div className="flex flex-col gap-3 w-full">
-      <div className="flex justify-between items-end">
-        <label className="text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-          محدوده قیمت (تومان)
-        </label>
-        <div className="flex gap-2 text-xs font-bold text-sky-700 dark:text-gray-300 px-2 py-0.5 rounded">
+    <div className={cn("flex w-full flex-col", compact ? "gap-0" : "gap-3")}>
+      <div className={cn("flex flex-wrap items-center justify-between gap-2", compact && "min-h-11") }>
+        <span className="text-sm font-medium text-foreground">
+          محدودهٔ قیمت (تومان)
+        </span>
+        <div className="flex items-center gap-1.5 text-xs">
           <span>از</span>
-          <span>{sp(range[0])}</span>
+          <Badge variant="outline">{sp(range[0])}</Badge>
           <span>تا</span>
-          <span>{sp(range[1])}</span>
+          <Badge variant="outline">{sp(range[1])}</Badge>
         </div>
       </div>
 
-      <div className="relative pt-2 pb-1 px-2">
+      <div
+        className={cn(
+          "relative px-3 [&_.rc-slider-handle]:after:absolute [&_.rc-slider-handle]:after:-inset-3 [&_.rc-slider-handle]:after:content-[''] [&_.rc-slider-handle:focus-visible]:shadow-[0_0_0_3px_var(--ds-ring)] [&_.rc-slider-handle-dragging]:shadow-[0_0_0_4px_var(--ds-ring)]",
+          compact ? "py-2" : "py-4",
+        )}
+      >
         <Slider
+          ariaLabelForHandle={["حداقل قیمت", "حداکثر قیمت"]}
           range
           min={minLimit}
           max={maxLimit}
@@ -79,25 +89,23 @@ const PriceFilter = ({
           value={range}
           onChange={handleChange}
           onChangeComplete={handleChangeComplete}
-          trackStyle={[{ backgroundColor: "#0284c7", height: 5 }]}
-          railStyle={{ backgroundColor: "#f1f5f9", height: 5 }}
+          trackStyle={[{ backgroundColor: "var(--ds-brand)", height: 5 }]}
+          railStyle={{ backgroundColor: "var(--ds-border)", height: 5 }}
           handleStyle={[
             {
-              borderColor: "#0284c7",
-              height: 16,
-              width: 16,
-              marginTop: -6,
-              backgroundColor: "#fff",
-              boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+              borderColor: "var(--ds-brand)",
+              height: 20,
+              width: 20,
+              marginTop: -8,
+              backgroundColor: "var(--ds-card)",
               opacity: 1,
             },
             {
-              borderColor: "#0284c7",
-              height: 16,
-              width: 16,
-              marginTop: -6,
-              backgroundColor: "#fff",
-              boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+              borderColor: "var(--ds-brand)",
+              height: 20,
+              width: 20,
+              marginTop: -8,
+              backgroundColor: "var(--ds-card)",
               opacity: 1,
             },
           ]}

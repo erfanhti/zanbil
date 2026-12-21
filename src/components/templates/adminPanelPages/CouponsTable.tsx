@@ -12,6 +12,7 @@ import {
 import { getCouponsForDashboard } from "@/actions/dashboardActions";
 import { e2p } from "@/utils/replaceNumbers";
 import type { ICoupon } from "@/models/Coupon";
+import { Button } from "@/components/ui/button";
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 function isExpired(c: SerializedCoupon) {
@@ -24,21 +25,21 @@ function getStatus(c: SerializedCoupon) {
   if (!c.isActive)
     return {
       label: "غیرفعال",
-      cls: "bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400",
+      cls: "bg-muted text-muted-foreground",
     };
   if (isExpired(c))
     return {
       label: "منقضی",
-      cls: "bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400",
+      cls: "bg-[#DC2626] text-white",
     };
   if (isExhausted(c))
     return {
       label: "تمام‌شده",
-      cls: "bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-400",
+      cls: "bg-[#B45309] text-white",
     };
   return {
     label: "فعال",
-    cls: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400",
+    cls: "bg-[#15803D] text-white",
   };
 }
 
@@ -71,7 +72,7 @@ function UsageBar({ used, maxUse }: UsageBarProps) {
   if (!maxUse) return null;
   const pct = Math.round((used / maxUse) * 100);
   return (
-    <div className="w-20 h-1.5 bg-gray-200 dark:bg-gray-600 rounded-full overflow-hidden">
+    <div className="h-1.5 w-20 overflow-hidden rounded-full bg-muted">
       <div
         className={`h-full rounded-full ${
           pct >= 90
@@ -141,13 +142,13 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
   const { coupons, total, totalPages } = data;
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+    <section className="rounded-lg border border-border bg-card p-4 text-card-foreground shadow-[0_4px_12px_rgb(15_23_42_/_0.12)] dark:shadow-none sm:p-6">
       {/* Header */}
-      <div className=" mb-5">
-        <h2 className="text-base font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-          <span className="w-1.5 h-5 bg-sky-500 rounded-full"></span>
+      <div className="mb-4 border-b border-border pb-4">
+        <h2 className="flex items-center gap-2 text-xl leading-tight font-semibold text-foreground">
+          <span className="h-6 w-1.5 rounded-full bg-[var(--ds-brand-accent)]" aria-hidden="true" />
           کدهای تخفیف
-          <span className="text-xs font-normal text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded-full">
+          <span className="rounded-full bg-muted px-2 py-1 text-sm font-normal text-muted-foreground">
             {e2p(total)} کد
           </span>
         </h2>
@@ -155,21 +156,21 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
 
       {/* Loading indicator */}
       {isPending && (
-        <div className="flex items-center gap-2 text-xs text-sky-600 mb-3">
+        <div role="status" className="mb-3 flex items-center gap-2 text-xs text-primary">
           <RefreshCw size={12} className="animate-spin" />
           در حال بارگذاری...
         </div>
       )}
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
-        <table className="w-full text-sm text-right">
-          <thead className="bg-gray-50 dark:bg-gray-700/50 text-gray-600 dark:text-gray-400">
-            <tr className="[&_th]:px-4 [&_th]:py-3 [&_th]:font-semibold [&_th]:text-xs [&_th]:whitespace-nowrap">
+      <div className="overflow-x-auto rounded-lg border border-border">
+        <table className="w-full text-right text-sm">
+          <thead className="bg-muted/60 text-muted-foreground">
+              <tr className="[&_th]:whitespace-nowrap [&_th]:px-4 [&_th]:py-4 [&_th]:text-sm [&_th]:font-semibold">
               <th>
                 <button
                   onClick={() => handleSort("code")}
-                  className="flex items-center gap-1 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200"
+                  className="flex min-h-11 items-center gap-1 rounded-lg px-1 text-right transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   کد تخفیف
                   <SortIcon col="code" sortBy={sortBy} sortDir={sortDir} />
@@ -178,7 +179,7 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
               <th>
                 <button
                   onClick={() => handleSort("percent")}
-                  className="flex items-center gap-1 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200"
+                  className="flex min-h-11 items-center gap-1 rounded-lg px-1 text-right transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   درصد
                   <SortIcon col="percent" sortBy={sortBy} sortDir={sortDir} />
@@ -189,7 +190,7 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
               <th>
                 <button
                   onClick={() => handleSort("expiresAt")}
-                  className="flex items-center gap-1 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200"
+                  className="flex min-h-11 items-center gap-1 rounded-lg px-1 text-right transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   انقضا
                   <SortIcon col="expiresAt" sortBy={sortBy} sortDir={sortDir} />
@@ -199,7 +200,7 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
               <th>
                 <button
                   onClick={() => handleSort("createdAt")}
-                  className="flex items-center gap-1 cursor-pointer hover:text-gray-800 dark:hover:text-gray-200"
+                  className="flex min-h-11 items-center gap-1 rounded-lg px-1 text-right transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   تاریخ ساخت
                   <SortIcon col="createdAt" sortBy={sortBy} sortDir={sortDir} />
@@ -207,12 +208,12 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+          <tbody className="divide-y divide-border">
             {coupons.length === 0 ? (
               <tr>
                 <td
                   colSpan={7}
-                  className="py-12 text-center text-gray-400 text-sm"
+                  className="py-12 text-center text-sm text-muted-foreground"
                 >
                   کدی یافت نشد
                 </td>
@@ -223,30 +224,30 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
                 return (
                   <tr
                     key={c._id}
-                    className="hover:bg-gray-50 dark:hover:bg-gray-700/40 transition-colors [&_td]:px-4 [&_td]:py-3 [&_td]:whitespace-nowrap"
+                    className="transition-colors hover:bg-muted/50 [&_td]:whitespace-nowrap [&_td]:px-4 [&_td]:py-4"
                   >
                     <td>
-                      <span className="font-mono font-bold text-gray-800 dark:text-gray-200 bg-gray-100 dark:bg-gray-700 px-2 py-1 rounded-lg text-xs tracking-wider">
+                      <span className="rounded-lg bg-muted px-2 py-1 font-mono text-xs font-bold tracking-wider text-foreground">
                         {c.code}
                       </span>
                     </td>
                     <td>
-                      <span className="font-bold text-sky-600 dark:text-sky-400">
+                      <span className="font-bold text-primary">
                         {e2p(c.percent)}٪
                       </span>
                     </td>
                     <td>
                       <div className="flex flex-col gap-1">
-                        <span className="text-gray-700 dark:text-gray-300 text-xs font-bold">
+                        <span className="text-xs font-bold text-foreground">
                           {e2p(c.used)} بار
                         </span>
                         <UsageBar used={c.used} maxUse={c.maxUse} />
                       </div>
                     </td>
-                    <td className="text-gray-500 dark:text-gray-400 text-xs">
+                    <td className="text-xs text-muted-foreground">
                       {c.maxUse ? e2p(c.maxUse) + " بار" : "نامحدود"}
                     </td>
-                    <td className="text-gray-500 dark:text-gray-400 text-xs">
+                    <td className="text-xs text-muted-foreground">
                       {c.expiresAt
                         ? e2p(new Date(c.expiresAt).toLocaleDateString("fa-IR"))
                         : "—"}
@@ -258,7 +259,7 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
                         {status.label}
                       </span>
                     </td>
-                    <td className="text-gray-400 text-xs">
+                    <td className="text-xs text-muted-foreground">
                       {c.createdAt
                         ? e2p(new Date(c.createdAt).toLocaleDateString("fa-IR"))
                         : "—"}
@@ -273,28 +274,36 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between mt-4">
-          <p className="text-xs text-gray-400">
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <p className="text-xs text-muted-foreground">
             صفحه {e2p(page)} از {e2p(totalPages)}
           </p>
           <div className="flex items-center gap-2">
-            <button
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
               disabled={page <= 1 || isPending}
               onClick={() => handlePage(page - 1)}
-              className="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+              aria-label="صفحهٔ قبل"
+              className="size-11"
             >
               <ChevronRight size={14} />
-            </button>
-            <button
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
               disabled={page >= totalPages || isPending}
               onClick={() => handlePage(page + 1)}
-              className="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+              aria-label="صفحهٔ بعد"
+              className="size-11"
             >
               <ChevronLeft size={14} />
-            </button>
+            </Button>
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }

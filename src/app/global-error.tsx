@@ -1,7 +1,11 @@
 "use client";
 
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import "./globals.css";
+import vazir from "@/utils/fonts";
+import { CircleAlert, RotateCcw } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export default function GlobalError({
   error,
@@ -12,36 +16,34 @@ export default function GlobalError({
 }) {
   return (
     <html lang="fa" dir="rtl">
-      <body>
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-800 px-4">
-          <div className="max-w-md w-full bg-white dark:bg-gray-700 rounded-2xl shadow-lg p-8 text-center">
-            <div className="mb-6 flex justify-center">
-              <AlertTriangle className="h-16 w-16 text-red-500" />
+      <body className={`${vazir.className} antialiased`}>
+        <main className="flex min-h-screen items-center justify-center bg-background px-4 py-12 text-foreground">
+          <Card className="w-full max-w-md items-center gap-0 rounded-lg p-6 text-center sm:p-8">
+            <div className="mb-5 flex size-14 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
+              <CircleAlert
+                aria-hidden="true"
+                className="size-7"
+                strokeWidth={1.8}
+              />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-200 mb-4">
+            <h1 className="mb-3 text-xl font-semibold text-foreground sm:text-2xl">
               مشکلی در کل برنامه پیش آمد
             </h1>
-            <p className="text-gray-600 dark:text-gray-300 mb-8">
+            <p className="mb-6 text-sm leading-7 text-muted-foreground">
               متاسفانه مشکلی در پردازش درخواست شما پیش آمد. لطفاً دوباره تلاش
               کنید.
             </p>
-            <div className="flex gap-3 justify-center">
-              <button
-                onClick={reset}
-                className="flex items-center gap-2 bg-sky-700 hover:bg-sky-600 text-white px-5 py-2.5 rounded-xl transition cursor-pointer"
-              >
-                <RotateCcw size={16} />
+            <div className="flex w-full flex-col justify-center gap-3 sm:flex-row">
+              <Button onClick={reset} className="min-h-11 gap-2">
+                <RotateCcw aria-hidden="true" className="size-4" />
                 تلاش مجدد
-              </button>
-              <Link
-                href="/"
-                className="bg-gray-100 dark:bg-gray-600 text-gray-700 dark:text-gray-200 px-5 py-2.5 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-500 transition"
-              >
-                بازگشت به خانه
-              </Link>
+              </Button>
+              <Button asChild variant="outline" className="min-h-11">
+                <Link href="/">بازگشت به خانه</Link>
+              </Button>
             </div>
-          </div>
-        </div>
+          </Card>
+        </main>
       </body>
     </html>
   );

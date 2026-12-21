@@ -5,11 +5,21 @@ import InputText from "@/components/modules/adminPanel/InputText";
 import SpecList from "@/components/modules/adminPanel/SpecList";
 import InputError from "@/components/elements/InputError";
 import { addProduct, type ProductActionState } from "@/actions/productActions";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { v4 as uuidv4 } from "uuid";
 import type { ICategory } from "@/models/Category";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Loader2, PackagePlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 interface AddProductPageProps {
   categoryList: ICategory[];
@@ -38,11 +48,12 @@ function AddProductPage({ categoryList }: AddProductPageProps) {
     FormData
   >(addProduct, initialState);
   const router = useRouter();
+  const initialRowsId = useId();
   const [specRows, setSpecRows] = useState<SpecRow[]>([
-    { id: uuidv4(), key: "", value: "" },
+    { id: `${initialRowsId}-spec`, key: "", value: "" },
   ]);
   const [imageLinks, setImageLinks] = useState<ImageLink[]>([
-    { id: uuidv4(), url: "" },
+    { id: `${initialRowsId}-image`, url: "" },
   ]);
 
   useActionToast(state, 1500);
@@ -54,26 +65,28 @@ function AddProductPage({ categoryList }: AddProductPageProps) {
   }, [state, router]);
 
   return (
-    <div className="max-w-5xl mx-auto min-h-screen">
-      <div className="bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden">
-        {/* Header */}
-        <div className="bg-gray-50/50 dark:bg-gray-800 p-6 border-b border-gray-100 dark:border-gray-700">
-          <h2 className="text-2xl font-black text-gray-800 dark:text-gray-300 flex items-center gap-3">
-            <span className="w-2 h-8 bg-sky-600 rounded-full"></span>
+    <div className="mx-auto w-full max-w-6xl" dir="rtl">
+      <Card className="gap-0 overflow-hidden border-border p-0 shadow-sm">
+        <CardHeader className="border-b border-border bg-muted/30 p-4 sm:p-6">
+          <CardTitle className="flex items-center gap-3 text-xl font-bold text-foreground sm:text-2xl">
+            <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <PackagePlus className="size-5" />
+            </span>
             افزودن محصول جدید
-          </h2>
-          <p className="text-gray-500 dark:text-gray-300  text-sm mt-1">
-            اطلاعات محصول را با دقت وارد نمایید.
-          </p>
-        </div>
+          </CardTitle>
+          <CardDescription>
+            اطلاعات محصول، قیمت، تصاویر و مشخصات فنی را وارد کنید.
+          </CardDescription>
+        </CardHeader>
 
-        <form action={formAction} className="p-8 space-y-10">
-          {/* بخش اول: اطلاعات اصلی */}
-          <section className="space-y-6">
-            <h3 className="text-lg font-bold text-sky-700 dark:text-sky-500 flex items-center gap-2">
+        <CardContent className="gap-0 p-0">
+        <form action={formAction} className="space-y-7 p-4 sm:space-y-9 sm:p-6 lg:p-8">
+          <section className="space-y-4">
+            <h3 className="flex items-center gap-2 text-base font-bold text-foreground">
+              <span className="h-5 w-1 rounded-full bg-primary" />
               مشخصات کلی
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
               <div className="space-y-2">
                 <InputText
                   name="name"
@@ -97,7 +110,7 @@ function AddProductPage({ categoryList }: AddProductPageProps) {
                 <InputError error={state?.errors?.category} />
               </div>
 
-              <div className="md:col-span-2 space-y-2">
+              <div className="space-y-2 md:col-span-2">
                 <InputText
                   type="textarea"
                   name="description"
@@ -111,14 +124,15 @@ function AddProductPage({ categoryList }: AddProductPageProps) {
             </div>
           </section>
 
-          <hr className="border-gray-100 dark:border-gray-700" />
+          <Separator />
 
           {/* بخش دوم: قیمت و انبار */}
-          <section className="space-y-6">
-            <h3 className="text-lg font-bold text-sky-700 dark:text-sky-500  flex items-center gap-2">
+          <section className="space-y-4">
+            <h3 className="flex items-center gap-2 text-base font-bold text-foreground">
+              <span className="h-5 w-1 rounded-full bg-primary" />
               قیمت و موجودی
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <div>
                 <InputText
                   type="number"
@@ -182,39 +196,40 @@ function AddProductPage({ categoryList }: AddProductPageProps) {
             </div>
           </section>
 
-          <hr className="border-gray-100 dark:border-gray-700" />
+          <Separator />
 
           {/* بخش سوم: رسانه و ویژگی‌ها */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-2xl border border-gray-100 dark:border-gray-700">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <section className="min-w-0 rounded-lg border border-border bg-muted/20 p-3 sm:p-4">
               <InputList
                 imageLinks={imageLinks}
                 setImageLinks={setImageLinks}
               />
               <InputError error={state?.errors?.images} />
-            </div>
-            <div className="bg-gray-50 dark:bg-gray-700 p-6 rounded-2xl border border-gray-100 dark:border-gray-700">
+            </section>
+            <section className="min-w-0 rounded-lg border border-border bg-muted/20 p-3 sm:p-4">
               <SpecList specRows={specRows} setSpecRows={setSpecRows} />
               <InputError error={state?.errors?.specs} />
-            </div>
+            </section>
           </div>
 
-          <button
+          <Button
             type="submit"
             disabled={isPending}
-            className="w-full bg-sky-600 hover:bg-sky-700 disabled:bg-gray-500 text-white font-bold py-4 rounded-xl transition-all shadow-lg  active:scale-95 flex items-center justify-center cursor-pointer"
+            className="min-h-12 w-full font-bold"
           >
             {isPending ? (
               <>
-                <span>در حال ارسال اطلاعات</span>
-                <span className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin mr-2"></span>
+                <Loader2 className="size-4 animate-spin" />
+                در حال ارسال اطلاعات
               </>
             ) : (
               "ثبت و انتشار محصول"
             )}
-          </button>
+          </Button>
         </form>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

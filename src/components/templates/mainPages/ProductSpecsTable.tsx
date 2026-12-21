@@ -34,7 +34,7 @@ export default function ProductSpecsTable({
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700">
+    <div className="overflow-hidden rounded-lg border border-border">
       <table className="w-full text-sm">
         <tbody>
           {allSpecs.map((spec, i) => (
@@ -42,14 +42,14 @@ export default function ProductSpecsTable({
               key={i}
               className={`flex ${
                 i % 2 === 0
-                  ? "bg-gray-50 dark:bg-gray-800/50"
-                  : "bg-white dark:bg-gray-800"
+                  ? "bg-muted/50"
+                  : "bg-card"
               }`}
             >
-              <td className="w-2/5 px-4 py-3 font-semibold text-gray-500 dark:text-gray-400 border-l border-gray-200 dark:border-gray-700">
+              <td className="w-2/5 border-l border-border px-4 py-3 font-semibold text-muted-foreground">
                 {spec.key}
               </td>
-              <td className="flex-1 px-4 py-3 text-gray-800 dark:text-gray-200 font-medium">
+              <td className="flex-1 px-4 py-3 font-medium text-foreground">
                 {e2p(spec.value)}
               </td>
             </tr>

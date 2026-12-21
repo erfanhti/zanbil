@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import { useState, type ChangeEvent } from "react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface PhoneNumberInputProps {
   name?: string;
@@ -36,21 +38,21 @@ export default function PhoneNumberInput({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label
+      <Label
         htmlFor={id}
-        className={`text-sm font-medium ${error ? "text-red-500" : "text-gray-600 dark:text-gray-400"}`}
+        className={`text-sm font-medium ${error ? "text-destructive" : "text-muted-foreground"}`}
       >
         {error || label}
-      </label>
+      </Label>
       <div
         dir="ltr"
-        className={`flex min-h-11 w-full items-stretch overflow-hidden rounded-xl border bg-white transition focus-within:ring-2 dark:bg-gray-800 ${
+        className={`flex h-11 min-h-11 w-full items-stretch overflow-hidden rounded-lg border bg-background transition focus-within:ring-2 ${
           error
-            ? "border-red-400 focus-within:ring-red-400/20"
-            : "border-gray-200 focus-within:border-sky-500 focus-within:ring-sky-500/20 dark:border-gray-600"
+            ? "border-destructive focus-within:ring-destructive/20"
+            : "border-input focus-within:border-ring focus-within:ring-ring/20"
         } ${disabled ? "opacity-60" : ""}`}
       >
-        <input
+        <Input
           id={id}
           type="tel"
           inputMode="numeric"
@@ -63,7 +65,7 @@ export default function PhoneNumberInput({
           placeholder="0912 345 6789"
           aria-invalid={Boolean(error)}
           required={required}
-          className="min-w-0 flex-1 rounded-none! border-0 bg-transparent px-3 py-2 text-left tracking-[0.08em] text-gray-800 outline-none placeholder:tracking-normal placeholder:text-gray-400 focus:ring-0 dark:text-gray-100 dark:placeholder:text-gray-500"
+          className="h-full min-w-0 flex-1 rounded-none! border-0 bg-transparent px-3 py-0 text-left tracking-[0.08em] text-foreground shadow-none placeholder:tracking-normal placeholder:text-muted-foreground focus-visible:ring-0"
         />
       </div>
       <input type="hidden" name={name} value={normalizedValue} />

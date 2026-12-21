@@ -1,10 +1,18 @@
 "use client";
 
 import toast from "react-hot-toast";
-import { createPortal } from "react-dom";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useTransition } from "react";
 import { actionConfig, type ActionType } from "@/configs/confirmActions";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface ConfirmModalProps {
   actionType: ActionType;
@@ -47,42 +55,41 @@ const ConfirmModal = ({ actionType }: ConfirmModalProps) => {
     });
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-999 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
-        onClick={closeModal}
-      ></div>
-      <div className="relative bg-white dark:bg-gray-700 rounded-2xl p-6 w-full max-w-md shadow-2xl animate-in fade-in zoom-in duration-200">
-        <h3 className="text-xl font-bold text-gray-800 dark:text-gray-300 mb-2">
+  return (
+    <Dialog open onOpenChange={(open) => !open && closeModal()}>
+      <DialogContent className="gap-0 p-5 sm:max-w-md sm:p-6">
+        <DialogTitle className="mb-2 text-xl font-bold">
           {config.title}
-        </h3>
-        <p className="text-gray-500 dark:text-gray-300 mb-6">
+        </DialogTitle>
+        <DialogDescription className="mb-6">
           {config.message}
-        </p>
+        </DialogDescription>
 
-        <div className="flex gap-3">
-          <button
+        <DialogFooter className="flex-row">
+          <Button
             onClick={handleConfirm}
             disabled={isPending}
-            className="flex-1 bg-red-600 dark:bg-red-600/60 hover:bg-red-500 dark:hover:bg-red-600/50 disabled:cursor-not-allowed text-white dark:text-gray-300 font-bold py-3 rounded-xl transition-all shadow-lg shadow-red-200 dark:shadow-none active:scale-95 flex items-center justify-center cursor-pointer"
+            type="button"
+            variant="destructive"
+            className="min-h-11 flex-1 gap-2 font-bold"
           >
             {isPending ? (
-              <span className="w-5 h-5 border-3 border-white/30 border-t-white rounded-full animate-spin"></span>
+              <Loader2 className="size-4 animate-spin" />
             ) : (
               "بله، حذف کن"
             )}
-          </button>
-          <button
+          </Button>
+          <Button
             onClick={closeModal}
-            className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-gray-700 dark:bg-gray-400 dark:hover:bg-gray-400/80 font-bold py-3 rounded-xl transition-all active:scale-95 cursor-pointer"
+            type="button"
+            variant="outline"
+            className="min-h-11 flex-1 font-bold"
           >
             انصراف
-          </button>
-        </div>
-      </div>
-    </div>,
-    document.body,
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 };
 

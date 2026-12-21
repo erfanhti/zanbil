@@ -2,6 +2,7 @@ import { Store, Users, ShieldCheck } from "lucide-react";
 import PublicInfoPage from "@/components/templates/mainPages/PublicInfoPage";
 import { createPageMetadata } from "@/utils/metadata";
 import type { Metadata } from "next";
+import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = createPageMetadata(
   "درباره ما",
@@ -15,6 +16,7 @@ export default function AboutPage() {
       title="درباره ما"
       description="نکست شاپ با هدف ساختن تجربه‌ای ساده، مطمئن و دوست‌داشتنی برای خرید آنلاین شکل گرفته است."
       icon={Store}
+      designSystem
     >
       <div className="grid gap-6 sm:grid-cols-3">
         {[
@@ -34,18 +36,20 @@ export default function AboutPage() {
             text: "همه‌چیز را ساده کرده‌ایم تا خریدی لذت‌بخش داشته باشید.",
           },
         ].map(({ icon: Icon, title, text }) => (
-          <div
+          <Card
             key={title}
-            className="rounded-2xl bg-gray-50 p-5 dark:bg-gray-800"
+            className="gap-0 rounded-lg border-border bg-muted/30 p-5 shadow-none transition-colors hover:border-primary/40 hover:bg-muted/50 motion-reduce:transition-none"
           >
-            <Icon className="mb-4 text-sky-600" size={26} />
-            <h2 className="mb-2 font-bold text-gray-900 dark:text-white">
+            <div className="mb-4 flex size-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Icon aria-hidden="true" size={24} />
+            </div>
+            <h2 className="mb-2 text-base font-semibold text-foreground">
               {title}
             </h2>
-            <p className="text-sm leading-7 text-gray-600 dark:text-gray-300">
+            <p className="text-sm leading-7 text-muted-foreground">
               {text}
             </p>
-          </div>
+          </Card>
         ))}
       </div>
     </PublicInfoPage>

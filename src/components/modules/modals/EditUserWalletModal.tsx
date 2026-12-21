@@ -2,16 +2,25 @@
 
 import InputError from "@/components/elements/InputError";
 import { sp } from "@/utils/replaceNumbers";
-import { Loader2, Wallet as WalletIcon, X, Plus, Minus } from "lucide-react";
+import { Loader2, Minus, Plus, Wallet as WalletIcon, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useState, useTransition } from "react";
-import { createPortal } from "react-dom";
 import {
   type AdminWalletActionState,
   adminAdjustWallet,
   getUserWallet,
 } from "@/actions/walletActions";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 
 interface EditUserWalletModalProps {
   userId: string;
@@ -20,18 +29,20 @@ interface EditUserWalletModalProps {
 
 type WalletActionType = "add" | "deduct";
 
-const initialState: AdminWalletActionState = { success: false, message: "", actionId: null };
+const initialState: AdminWalletActionState = {
+  success: false,
+  message: "",
+  actionId: null,
+};
 
 function EditUserWalletModal({ userId, userName }: EditUserWalletModalProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [mounted, setMounted] = useState(false);
   const [balance, setBalance] = useState<number | null>(null);
   const [isBalancePending, startTransition] = useTransition();
   const [actionType, setActionType] = useState<WalletActionType>("add");
-
   const [state, formAction, isPending] = useActionState<
     AdminWalletActionState,
     FormData
@@ -40,27 +51,23 @@ function EditUserWalletModal({ userId, userName }: EditUserWalletModalProps) {
   useActionToast(state, 1500);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
     if (!userId) {
       setBalance(null);
       return;
     }
 
     setBalance(null);
-
     startTransition(async () => {
-      const res = await getUserWallet(userId);
-      if (res.success && typeof res.balance === "number")
-        setBalance(res.balance);
+      const result = await getUserWallet(userId);
+      if (result.success && typeof result.balance === "number") {
+        setBalance(result.balance);
+      }
     });
   }, [userId]);
 
   useEffect(() => {
-    if (state.success === true && state.message) {
-      if (typeof state.newBalance === "number") setBalance(state.newBalance);
+    if (state.success === true && typeof state.newBalance === "number") {
+      setBalance(state.newBalance);
     }
   }, [state]);
 
@@ -70,44 +77,47 @@ function EditUserWalletModal({ userId, userName }: EditUserWalletModalProps) {
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
-  if (!userId || !mounted) return null;
+  if (!userId) return null;
 
-  return createPortal(
-    <div className="fixed inset-0 z-1000 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
-        onClick={closeModal}
-      ></div>
-
-      <div className="relative bg-white dark:bg-gray-800 rounded-2xl p-8 w-full max-w-md shadow-2xl animate-in fade-in zoom-in duration-200 border border-gray-100 dark:border-gray-700">
-        <button
-          onClick={closeModal}
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open && !isPending) closeModal();
+      }}
+    >
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[90dvh] gap-5 overflow-y-auto sm:p-6"
+      >
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
           disabled={isPending}
-          className="absolute top-4 left-4 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition cursor-pointer disabled:opacity-50"
+          onClick={closeModal}
+          aria-label="بستن پنجرهٔ مدیریت کیف پول"
+          className="absolute inset-e-4 top-4"
         >
-          <X size={20} />
-        </button>
+          <X />
+        </Button>
+        <DialogHeader className="pe-8">
+          <DialogTitle>مدیریت کیف پول</DialogTitle>
+          <DialogDescription>
+            {userName ? `کاربر: ${userName}` : "کاربر ناشناس"}
+          </DialogDescription>
+        </DialogHeader>
 
-        <div className="flex items-center gap-3 mb-2">
-          <span className="w-2 h-7 bg-sky-600 rounded-full"></span>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-300">
-            مدیریت کیف پول
-          </h3>
-        </div>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-          {userName ? `کاربر: ${userName}` : "کاربر ناشناس"}
-        </p>
-
-        <div className="flex items-center gap-3 p-4 bg-sky-50 dark:bg-sky-900/20 rounded-xl mb-6">
-          <div className="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 flex items-center justify-center shrink-0">
-            <WalletIcon size={20} className="text-sky-600 dark:text-sky-400" />
-          </div>
-          <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              موجودی فعلی
-            </p>
-            <p className="text-lg font-black text-sky-700 dark:text-sky-400">
-              {isBalancePending ? "در حال دریافت ..." : `${sp(balance)} تومان`}
+        <div className="flex items-center gap-3 rounded-lg border border-info/20 bg-info/5 p-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-info/10 text-info">
+            <WalletIcon className="size-5" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs text-muted-foreground">موجودی فعلی</p>
+            <p className="font-bold text-info">
+              {isBalancePending
+                ? "در حال دریافت…"
+                : `${sp(balance) ?? "۰"} تومان`}
             </p>
           </div>
         </div>
@@ -116,90 +126,88 @@ function EditUserWalletModal({ userId, userName }: EditUserWalletModalProps) {
           <input type="hidden" name="userId" value={userId} />
           <input type="hidden" name="action" value={actionType} />
 
-          <div className="grid grid-cols-2 gap-3">
-            <button
+          <div className="grid grid-cols-2 gap-2">
+            <Button
               type="button"
+              variant={actionType === "add" ? "default" : "outline"}
+              aria-pressed={actionType === "add"}
               onClick={() => setActionType("add")}
-              className={`flex items-center justify-center gap-2 p-3 rounded-xl text-sm font-bold border transition cursor-pointer ${
-                actionType === "add"
-                  ? "bg-green-50 dark:bg-green-900/20 border-green-400 text-green-700 dark:text-green-400"
-                  : "border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400"
-              }`}
+              className={`min-h-11 gap-2 ${actionType === "add" ? "bg-success text-success-foreground hover:bg-success/90" : ""}`}
             >
-              <Plus size={16} />
+              <Plus className="size-4" />
               افزایش موجودی
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant={actionType === "deduct" ? "destructive" : "outline"}
+              aria-pressed={actionType === "deduct"}
               onClick={() => setActionType("deduct")}
-              className={`flex items-center justify-center gap-2 p-3 rounded-xl text-sm font-bold border transition cursor-pointer ${
-                actionType === "deduct"
-                  ? "bg-red-50 dark:bg-red-900/20 border-red-400 text-red-700 dark:text-red-400"
-                  : "border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400"
-              }`}
+              className="min-h-11 gap-2"
             >
-              <Minus size={16} />
+              <Minus className="size-4" />
               کاهش موجودی
-            </button>
+            </Button>
           </div>
 
-          <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <div className="space-y-2">
+            <label htmlFor="wallet-adjustment-amount" className="text-sm font-medium text-foreground">
               مبلغ (تومان)
             </label>
-            <input
+            <Input
+              id="wallet-adjustment-amount"
               type="number"
               name="amount"
               min="1"
-              placeholder="مثلا: 100000"
-              className="w-full"
+              inputMode="numeric"
+              placeholder="مثلاً ۱۰۰٬۰۰۰"
+              aria-invalid={Boolean(state.errors?.amount)}
             />
-            <InputError error={state?.errors?.amount} />
+            <InputError error={state.errors?.amount} />
           </div>
 
-          <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <div className="space-y-2">
+            <label htmlFor="wallet-adjustment-description" className="text-sm font-medium text-foreground">
               یادداشت (اختیاری)
             </label>
-            <input
+            <Input
+              id="wallet-adjustment-description"
               type="text"
               name="description"
-              placeholder="مثلا: جبران خسارت مرجوعی"
-              className="w-full"
+              placeholder="دلیل تغییر موجودی"
             />
           </div>
 
-          <div className="flex gap-3 mt-2">
-            <button
+          <DialogFooter className="flex-row gap-2 pt-1">
+            <Button
               type="submit"
+              variant={actionType === "add" ? "default" : "destructive"}
               disabled={isPending}
-              className={`flex-1 flex items-center justify-center gap-2 py-3 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold rounded-xl transition active:scale-95 cursor-pointer shadow-lg dark:shadow-none ${
-                actionType === "add"
-                  ? "bg-green-600 hover:bg-green-500"
-                  : "bg-red-600 hover:bg-red-500"
-              }`}
+              className={`flex-1 ${actionType === "add" ? "bg-success text-success-foreground hover:bg-success/90" : ""}`}
             >
               {isPending ? (
-                <Loader2 size={16} className="animate-spin" />
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  در حال ثبت…
+                </>
               ) : actionType === "add" ? (
                 "افزایش موجودی"
               ) : (
                 "کاهش موجودی"
               )}
-            </button>
-            <button
-              onClick={closeModal}
+            </Button>
+            <Button
               type="button"
+              variant="outline"
               disabled={isPending}
-              className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50"
+              onClick={closeModal}
+              className="flex-1"
             >
               انصراف
-            </button>
-          </div>
+            </Button>
+          </DialogFooter>
         </form>
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 }
 

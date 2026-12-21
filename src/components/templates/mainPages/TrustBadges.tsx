@@ -21,37 +21,36 @@ const badges: TrustBadge[] = [
     icon: ShieldCheck,
     title: "پرداخت امن",
     desc: "درگاه معتبر و مطمئن",
-    color: "text-green-500",
-    bg: "bg-green-50 dark:bg-green-900/20",
+    color: "text-success",
+    bg: "bg-success/10",
   },
   {
     icon: RotateCcw,
     title: "۷ روز بازگشت",
     desc: "ضمانت بازگشت کالا",
-    color: "text-blue-500",
-    bg: "bg-blue-50 dark:bg-blue-900/20",
+    color: "text-info",
+    bg: "bg-info/10",
   },
   {
     icon: Truck,
     title: "ارسال سریع",
     desc: "۱ تا ۳ روز کاری",
-    color: "text-purple-500",
-
-    bg: "bg-purple-50 dark:bg-purple-900/20",
+    color: "text-primary",
+    bg: "bg-primary/10",
   },
   {
     icon: HeadphonesIcon,
     title: "پشتیبانی ۲۴/۷",
     desc: "همیشه در کنار شما",
-    color: "text-amber-500",
-    bg: "bg-amber-50 dark:bg-amber-900/20",
+    color: "text-warning",
+    bg: "bg-warning/10",
   },
   {
     icon: BadgeCheck,
     title: "کالای اصل",
     desc: "تضمین سلامت فیزیکی",
-    color: "text-sky-500",
-    bg: "bg-sky-50 dark:bg-sky-900/20",
+    color: "text-brand-accent",
+    bg: "bg-brand-accent/10",
   },
 ];
 
@@ -61,14 +60,14 @@ export default function TrustBadges() {
       {badges.map((b) => (
         <div
           key={b.title}
-          className={`flex flex-col items-center gap-2 p-3 rounded-xl ${b.bg} text-center`}
+          className={`flex flex-col items-center gap-2 rounded-lg border border-border/70 p-3 ${b.bg} text-center`}
         >
-          <b.icon size={22} className={`${b.color}`} />
+          <b.icon aria-hidden="true" size={22} className={b.color} />
           <div>
-            <p className="text-xs font-bold text-gray-700 dark:text-gray-200">
+            <p className="text-xs font-bold text-foreground">
               {b.title}
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {b.desc}
             </p>
           </div>

@@ -9,6 +9,8 @@ import DeleteButton from "@/components/elements/DeleteButton";
 import { usePathname, useRouter } from "next/navigation";
 import ConfirmModal from "@/components/modules/modals/ConfirmModal";
 import type { IAddress } from "@/models/User";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 interface AddressCardProps {
   address: IAddress;
@@ -37,54 +39,58 @@ export default function AddressCard({ address, onEdit }: AddressCardProps) {
 
   return (
     <div
-      className={`rounded-xl border p-4 flex flex-col gap-3 transition ${
+      className={`flex flex-col gap-3 rounded-lg border p-4 transition-colors ${
         address.isDefault
-          ? "border-sky-400 bg-sky-50 dark:bg-sky-950/30 dark:border-sky-700"
-          : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"
+          ? "border-primary/40 bg-primary/5"
+          : "border-border bg-card"
       }`}
     >
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-2">
-          <MapPin className="w-4 h-4 text-sky-600" />
-          <span className="font-semibold dark:text-gray-200">
+          <MapPin className="size-4 text-primary" />
+          <span className="font-semibold text-foreground">
             {address.title}
           </span>
         </div>
         {!address.isDefault && (
-          <button
+          <Button
+            type="button"
             onClick={handleSetDefault}
             disabled={isPending}
-            className="flex items-center gap-1 text-xs text-gray-500 hover:text-amber-600 dark:hover:text-amber-400 disabled:opacity-50 cursor-pointer mr-auto"
+            variant="ghost"
+            className="mr-auto h-8 min-h-8 gap-1 px-2 text-xs text-muted-foreground hover:text-warning"
           >
             <Star className="w-3.5 h-3.5" />
             {isPending ? "در حال تنظیم..." : "تنظیم به‌عنوان پیش‌فرض"}
-          </button>
+          </Button>
         )}
         {address.isDefault && (
-          <span className="flex items-center gap-1 text-xs bg-sky-600 text-white px-2 py-1 rounded-full">
+          <Badge variant="info" className="h-8 gap-1 px-2">
             <Star className="w-3 h-3 fill-white" />
             پیش‌فرض
-          </span>
+          </Badge>
         )}
       </div>
 
-      <p className="text-sm text-gray-600 dark:text-gray-400 leading-6">
+      <p className="text-sm leading-6 text-muted-foreground">
         {address.province}، {address.city} - {e2p(address.fullAddress)}
       </p>
-      <div className="text-xs text-gray-400 flex gap-4">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span>کد پستی: {e2p(address.postalCode)}</span>
         <span>تلفن: {e2p(address.phoneNumber)}</span>
       </div>
 
-      <div className="flex items-center gap-2 pt-2 border-t border-gray-200 dark:border-gray-700">
-        <button
+      <div className="flex items-center gap-2 border-t border-border pt-2">
+        <Button
+          type="button"
           onClick={onEdit}
           disabled={isPending}
-          className="flex items-center gap-1 text-sm text-sky-600 hover:text-sky-700 disabled:opacity-50 cursor-pointer"
+          variant="ghost"
+          className="min-h-11 gap-1 px-3 text-sm text-primary"
         >
           <Pencil size={20} />
           ویرایش
-        </button>
+        </Button>
         <DeleteButton
           onClick={() => deleteAddressHandler(address._id)}
           iconSize={20}

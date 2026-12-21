@@ -6,6 +6,8 @@ import AddressCard from "./AddressCard";
 import AddressFormModal from "./AddressFormModal";
 import type { IAddress } from "@/models/User";
 import Pagination from "@/components/modules/Pagination";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 interface AddressSectionProps {
   addresses: IAddress[];
@@ -31,25 +33,26 @@ export default function AddressSection({
   });
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6 lg:col-span-2">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold dark:text-gray-200 flex items-center gap-2">
-          <MapPin className="w-6 h-6 text-emerald-600" />
+    <Card className="gap-0 border-border p-4 shadow-sm sm:p-6 lg:col-span-2">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-xl font-bold text-foreground">
+          <MapPin className="size-6 text-primary" />
           آدرس‌های من
         </h2>
-        <button
+        <Button
+          type="button"
           onClick={() =>
             setModalState({ open: true, mode: "add", address: null })
           }
-          className="flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-medium transition cursor-pointer"
+          className="min-h-11 gap-2 px-4 text-sm font-medium"
         >
           <Plus className="w-4 h-4" />
           افزودن آدرس
-        </button>
+        </Button>
       </div>
 
       {addresses?.length === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-8">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           هنوز هیچ آدرسی ثبت نکرده‌اید.
         </p>
       ) : (
@@ -76,6 +79,6 @@ export default function AddressSection({
       {totalPages > 1 && (
         <Pagination currentPage={currentPage} totalPages={totalPages} />
       )}
-    </div>
+    </Card>
   );
 }

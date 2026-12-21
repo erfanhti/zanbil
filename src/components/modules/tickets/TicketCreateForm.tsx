@@ -5,6 +5,17 @@ import { Loader2, MessageSquarePlus } from "lucide-react";
 import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function TicketCreateForm() {
   const router = useRouter();
@@ -26,98 +37,100 @@ export default function TicketCreateForm() {
     }
   }, [router, state.success, state.ticketId]);
 
-  const inputClass =
-    "w-full";
   return (
     <form
       action={formAction}
-      className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md dark:border-gray-700 dark:bg-gray-800"
+      className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm"
     >
-      <div className="border-b border-gray-100 px-6 py-5 dark:border-gray-700">
-        <h2 className="flex items-center gap-3 font-bold text-gray-800 dark:text-gray-200">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">
+      <div className="border-b border-border px-4 py-5 sm:px-6">
+        <h2 className="flex items-center gap-3 font-bold text-foreground">
+          <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <MessageSquarePlus size={20} />
           </span>
           ثبت تیکت جدید
         </h2>
-        <p className="mt-2 text-sm text-gray-400">
+        <p className="mt-2 text-sm text-muted-foreground">
           موضوع و توضیحات درخواست خود را برای پشتیبانی ارسال کنید.
         </p>
       </div>
-      <div className="space-y-5 p-6">
+      <div className="space-y-5 p-4 sm:p-6">
         <div>
-          <label
+          <Label
             htmlFor="ticket-subject"
-            className="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-300"
+            className="mb-2 text-muted-foreground"
           >
             موضوع تیکت
-          </label>
-          <input
+          </Label>
+          <Input
             id="ticket-subject"
             name="subject"
             required
             maxLength={160}
             placeholder="مثلاً مشکل در پرداخت سفارش"
-            className={inputClass}
+            className="h-11"
           />
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           <div>
-            <label
+            <Label
               htmlFor="ticket-category"
-              className="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-300"
+              className="mb-2 text-muted-foreground"
             >
               دسته‌بندی
-            </label>
-            <input
+            </Label>
+            <Input
               id="ticket-category"
               name="category"
               required
               maxLength={80}
               placeholder="پرداخت، ارسال، محصول..."
-              className={inputClass}
+              className="h-11"
             />
           </div>
           <div>
-            <label
+            <Label
               htmlFor="ticket-priority"
-              className="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-300"
+              className="mb-2 text-muted-foreground"
             >
               اولویت
-            </label>
-            <select
-              id="ticket-priority"
+            </Label>
+            <Select
               name="priority"
               defaultValue="normal"
-              className={inputClass}
             >
-              <option value="low">کم</option>
-              <option value="normal">عادی</option>
-              <option value="high">زیاد</option>
-              <option value="urgent">فوری</option>
-            </select>
+              <SelectTrigger id="ticket-priority" className="mt-0 min-h-11">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="low">کم</SelectItem>
+                <SelectItem value="normal">عادی</SelectItem>
+                <SelectItem value="high">زیاد</SelectItem>
+                <SelectItem value="urgent">فوری</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
         <div>
-          <label
+          <Label
             htmlFor="ticket-body"
-            className="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-300"
+            className="mb-2 text-muted-foreground"
           >
             توضیحات
-          </label>
-          <textarea
+          </Label>
+          <Textarea
             id="ticket-body"
             name="body"
             required
             maxLength={5000}
             rows={6}
             placeholder="جزئیات درخواست خود را بنویسید..."
-            className={`${inputClass} resize-y`}
+            className="min-h-36"
           />
         </div>
-        <button
+        <Button
+          type="submit"
           disabled={isPending}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-700 px-5 py-3.5 font-bold text-white shadow-lg hover:bg-sky-600 disabled:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition"
+          className="min-h-11 w-full gap-2 font-bold"
         >
           {isPending ? (
             <>
@@ -127,7 +140,7 @@ export default function TicketCreateForm() {
           ) : (
             "ثبت تیکت"
           )}
-        </button>
+        </Button>
       </div>
     </form>
   );

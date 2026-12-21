@@ -4,26 +4,35 @@ import { CartContext } from "@/context/CartContext";
 import { sp } from "@/utils/replaceNumbers";
 import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 function CartIcon() {
   const { cartCount } = use(CartContext);
   return (
     <>
-      <Link
-        href="/cart"
-        className="relative p-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 hover:bg-sky-600 hover:text-white transition-all duration-300 group shadow-md"
+      <Button
+        asChild
+        variant="outline"
+        size="icon"
+        aria-label={
+          cartCount > 0 ? `سبد خرید، ${sp(cartCount)} کالا` : "سبد خرید"
+        }
+        className="relative size-11 rounded-lg border-border text-foreground shadow-sm hover:bg-muted hover:text-foreground"
       >
-        <ShoppingCart
-          strokeWidth={1.5}
-          className="transition-colors"
-        />
+        <Link href="/cart">
+          <ShoppingCart aria-hidden="true" className="size-5" strokeWidth={1.5} />
 
-        {cartCount > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 w-fit h-fit py-0.5 px-2  flex items-center justify-center bg-amber-600 text-white dark:text-gray-100 text-sm rounded-full dark:border-gray-950 shadow-sm animate-bounce">
-            {sp(cartCount)}
-          </span>
-        )}
-      </Link>
+          {cartCount > 0 && (
+            <Badge
+              variant="accent"
+              className="absolute -top-1.5 -right-1.5 h-6 min-w-6 rounded-full px-1.5 text-xs shadow-sm"
+            >
+              {sp(cartCount)}
+            </Badge>
+          )}
+        </Link>
+      </Button>
     </>
   );
 }

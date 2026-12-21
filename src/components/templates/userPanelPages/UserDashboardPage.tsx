@@ -8,6 +8,9 @@ import {
   CheckCircle,
   Package,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 interface DashboardUser {
   _id: string;
@@ -42,35 +45,32 @@ const STATUS_MAP: Record<
   OrderStatus,
   {
     label: string;
-    color: string;
+    variant: "warning" | "info" | "secondary" | "success" | "destructive";
   }
 > = {
   pending: {
     label: "در انتظار",
-    color:
-      "text-yellow-600 bg-yellow-50 dark:bg-yellow-900/30 dark:text-yellow-400",
+    variant: "warning",
   },
   confirmed: {
     label: "تایید شده",
-    color: "text-blue-600 bg-blue-50 dark:bg-blue-900/30 dark:text-blue-400",
+    variant: "info",
   },
   processing: {
     label: "در حال پردازش",
-    color:
-      "text-purple-600 bg-purple-50 dark:bg-purple-900/30 dark:text-purple-400",
+    variant: "secondary",
   },
   shipped: {
     label: "ارسال شده",
-    color: "text-sky-600 bg-sky-50 dark:bg-sky-900/30 dark:text-sky-400",
+    variant: "info",
   },
   delivered: {
     label: "تحویل داده شده",
-    color:
-      "text-green-600 bg-green-50 dark:bg-green-900/30 dark:text-green-400",
+    variant: "success",
   },
   cancelled: {
     label: "لغو شده",
-    color: "text-red-600 bg-red-50 dark:bg-red-900/30 dark:text-red-400",
+    variant: "destructive",
   },
 };
 
@@ -98,9 +98,9 @@ export default function UserDashboardPage({
   return (
     <div className="space-y-6">
       {/* خوش‌آمدگویی */}
-      <div className="bg-linear-to-l from-sky-600 to-sky-800 rounded-2xl p-6 text-white">
-        <h1 className="text-2xl font-bold mb-1">خوش آمدید، {user.name} 👋</h1>
-        <p className="text-sky-100 text-sm">
+      <div className="rounded-xl bg-linear-to-l from-brand-secondary to-primary p-6 text-primary-foreground shadow-sm">
+        <h1 className="mb-1 text-2xl font-bold">خوش آمدید، {user.name} 👋</h1>
+        <p className="text-sm text-primary-foreground/80">
           خلاصه‌ای از فعالیت‌های شما در فروشگاه
         </p>
       </div>
@@ -110,54 +110,54 @@ export default function UserDashboardPage({
         <StatCard
           title="کل سفارشات"
           value={e2p(totalOrders)}
-          icon={<ShoppingBag className="w-6 h-6 text-sky-600" />}
-          bg="bg-sky-300 dark:bg-sky-900/50"
+          icon={<ShoppingBag className="size-6 text-primary" />}
+          bg="bg-primary/10"
           href="/dashboard/orders"
         />
         <StatCard
           title="تحویل‌شده"
           value={e2p(deliveredOrders)}
-          icon={<CheckCircle className="w-6 h-6 text-green-600" />}
-          bg="bg-green-300 dark:bg-green-900/50"
+          icon={<CheckCircle className="size-6 text-success" />}
+          bg="bg-success/10"
         />
         <StatCard
           title="در جریان"
           value={e2p(pendingOrders)}
-          icon={<Clock className="w-6 h-6 text-yellow-600" />}
-          bg="bg-yellow-300 dark:bg-yellow-900/50"
+          icon={<Clock className="size-6 text-warning" />}
+          bg="bg-warning/10"
         />
         <StatCard
           title="علاقه‌مندی‌ها"
           value={e2p(favoritesCount)}
-          icon={<Heart className="w-6 h-6 text-red-500" />}
-          bg="bg-red-300 dark:bg-red-900/50"
+          icon={<Heart className="size-6 text-destructive" />}
+          bg="bg-destructive/10"
           href="/dashboard/favorites"
         />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* آخرین سفارشات */}
-        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6">
+        <Card className="gap-0 border-border p-6 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-              <span className="w-1.5 h-6 bg-sky-500 rounded-full"></span>
+            <h2 className="flex items-center gap-2 font-bold text-foreground">
+              <span className="h-6 w-1.5 rounded-full bg-brand-accent"></span>
               آخرین سفارشات
             </h2>
             <Link
               href="/dashboard/orders"
-              className="text-sm text-sky-600 hover:text-sky-700 dark:text-sky-400 transition"
+              className="min-h-11 rounded-lg px-3 text-sm text-primary transition-colors hover:bg-muted hover:text-foreground"
             >
               مشاهده همه ←
             </Link>
           </div>
 
           {recentOrders.length === 0 ? (
-            <div className="text-center py-10 text-gray-400">
+            <div className="py-10 text-center text-muted-foreground">
               <Package className="w-10 h-10 mx-auto mb-3 opacity-50" />
               <p>هنوز سفارشی ثبت نکرده‌اید</p>
               <Link
                 href="/"
-                className="text-sky-600 text-sm mt-2 inline-block hover:underline"
+                className="mt-2 inline-flex min-h-11 items-center rounded-lg px-3 text-sm text-primary hover:bg-muted hover:text-foreground"
               >
                 رفتن به فروشگاه
               </Link>
@@ -167,23 +167,21 @@ export default function UserDashboardPage({
               {recentOrders.map((order) => (
                 <div
                   key={order._id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 p-3 transition-colors hover:bg-muted motion-reduce:transition-none"
                 >
                   <div>
-                    <p className="font-mono text-xs text-gray-500 dark:text-gray-400 mb-1">
+                    <p className="mb-1 font-mono text-xs text-muted-foreground">
                       {order.orderNumber}
                     </p>
-                    <p className="font-bold text-gray-800 dark:text-gray-200 text-sm">
+                    <p className="text-sm font-bold text-foreground">
                       {sp(order.totalPrice)} تومان
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span
-                      className={`text-xs px-2.5 py-1 rounded-full font-medium ${STATUS_MAP[order.status]?.color}`}
-                    >
+                    <Badge variant={STATUS_MAP[order.status].variant}>
                       {STATUS_MAP[order.status]?.label}
-                    </span>
-                    <p className="text-xs text-gray-400 hidden sm:block">
+                    </Badge>
+                    <p className="hidden text-xs text-muted-foreground sm:block">
                       {e2p(
                         new Date(order.createdAt).toLocaleDateString("fa-IR"),
                       )}
@@ -193,46 +191,43 @@ export default function UserDashboardPage({
               ))}
             </div>
           )}
-        </div>
+        </Card>
 
         {/* اطلاعات کاربر + میانبرها */}
         <div className="flex flex-col gap-4">
           {/* پروفایل */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-sky-100 dark:bg-sky-900/40 flex items-center justify-center">
-                <User className="w-6 h-6 text-sky-600" />
+          <Card className="gap-0 border-border p-6 shadow-sm">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="flex size-12 items-center justify-center rounded-full bg-primary/10">
+                <User className="size-6 text-primary" />
               </div>
               <div>
-                <p className="font-bold text-gray-800 dark:text-gray-200">
+                <p className="font-bold text-foreground">
                   {user.name}
                 </p>
-                <p className="text-xs text-gray-400 truncate">{user.email}</p>
+                <p className="truncate text-xs text-muted-foreground">{user.email}</p>
               </div>
             </div>
-            <div className="text-xs text-gray-400 mb-4">
+            <div className="mb-4 text-xs text-muted-foreground">
               عضو از {e2p(new Date(user.createdAt).toLocaleDateString("fa-IR"))}
             </div>
-            <Link
-              href="/dashboard/profile"
-              className="block w-full text-center py-2 rounded-xl border border-sky-600 text-sky-600 hover:bg-sky-600 hover:text-white transition text-sm font-medium"
-            >
-              ویرایش پروفایل
-            </Link>
-          </div>
+            <Button asChild variant="outline" className="h-11 w-full border-border">
+              <Link href="/dashboard/profile">ویرایش پروفایل</Link>
+            </Button>
+          </Card>
 
           {/* مجموع خرید */}
-          <div className="bg-linear-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl border border-green-100 dark:border-green-800 p-5">
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+          <Card className="gap-0 border-success/30 bg-success/5 p-5 shadow-none">
+            <p className="mb-1 text-sm text-muted-foreground">
               مجموع خرید شما
             </p>
-            <p className="text-2xl font-bold text-green-700 dark:text-green-400">
+            <p className="text-2xl font-bold text-success">
               {sp(totalSpent)} تومان
             </p>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="mt-1 text-xs text-muted-foreground">
               از {e2p(deliveredOrders)} سفارش تحویل‌شده
             </p>
-          </div>
+          </Card>
         </div>
       </div>
     </div>
@@ -250,20 +245,28 @@ interface StatCardProps {
 function StatCard({ title, value, icon, bg, href }: StatCardProps) {
   const content = (
     <div
-      className={`${bg} rounded-2xl p-5 flex items-center gap-4 border border-transparent hover:border-gray-200 dark:hover:border-gray-600 transition`}
+      className={`${bg} flex items-center gap-4 rounded-xl border border-border p-5 text-card-foreground transition-colors hover:border-primary/40 motion-reduce:transition-none`}
     >
-      <div className="p-2 bg-white/70 dark:bg-gray-800/70 rounded-xl shadow-sm">
+      <div className="rounded-lg bg-card p-2 shadow-sm">
         {icon}
       </div>
       <div>
-        <p className="text-2xl font-bold text-gray-700 dark:text-gray-200">
+        <p className="text-2xl font-bold text-foreground">
           {value}
         </p>
-        <p className="text-xs text-gray-600 dark:text-gray-400">{title}</p>
+        <p className="text-xs text-muted-foreground">{title}</p>
       </div>
     </div>
   );
 
-  if (href) return <Link href={href}>{content}</Link>;
+  if (href)
+    return (
+      <Link
+        href={href}
+        className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        {content}
+      </Link>
+    );
   return content;
 }

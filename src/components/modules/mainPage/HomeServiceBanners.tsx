@@ -11,7 +11,7 @@ export default function HomeServiceBanners() {
   return (
     <section aria-label="خدمات و مزایای خرید" className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
       {services.map((service) => (
-        <div key={service.src} className="relative aspect-[1.79] overflow-hidden rounded-xl bg-sky-50 ring-1 ring-black/5 sm:rounded-2xl">
+        <div key={service.src} className="relative aspect-[1.79] overflow-hidden rounded-lg border border-border bg-muted sm:rounded-xl">
           <Image
             src={service.src}
             alt={service.alt}

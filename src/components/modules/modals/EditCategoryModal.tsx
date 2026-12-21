@@ -1,10 +1,9 @@
 "use client";
 
 import InputError from "@/components/elements/InputError";
-import { Loader2, X } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useActionState, useEffect } from "react";
 import {
   type CategoryActionState,
   editCategory,
@@ -12,6 +11,22 @@ import {
 import type { ICategory } from "@/models/Category";
 import { flattenCategoryOptions } from "@/utils/categoryTree";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface EditCategoryModalProps {
   categoryList: ICategory[];
@@ -32,8 +47,6 @@ function EditCategoryModal({
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [mounted, setMounted] = useState(false);
-
   const [state, formAction, isPending] = useActionState<
     CategoryActionState,
     FormData
@@ -44,10 +57,6 @@ function EditCategoryModal({
   const category = categoryList?.find((i) => i._id === categoryId);
 
   useActionToast(state, 1500);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (state.success === true && state.message) {
@@ -61,74 +70,69 @@ function EditCategoryModal({
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
-  if (!categoryId || !mounted) return null;
+  if (!categoryId) return null;
 
-  return createPortal(
-    <div className="fixed inset-0 z-1000 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
-        onClick={closeModal}
-      ></div>
-
-      <div className="relative bg-white dark:bg-gray-800 rounded-2xl p-8 w-full max-w-md shadow-2xl animate-in fade-in zoom-in duration-200 border border-gray-100 dark:border-gray-700">
-        <button
-          onClick={closeModal}
-          disabled={isPending}
-          className="absolute top-4 left-4 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition cursor-pointer disabled:opacity-50"
-        >
-          <X size={20} />
-        </button>
-        <div className="flex items-center gap-3 mb-6">
-          <span className="w-2 h-7 bg-sky-600 rounded-full"></span>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-300">
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open && !isPending) closeModal();
+      }}
+    >
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-5 sm:max-w-md sm:p-8">
+        <div className="mb-6 flex items-center gap-3 pe-10">
+          <span className="h-7 w-2 rounded-full bg-brand-accent"></span>
+          <DialogTitle className="text-xl font-bold">
             ویرایش اطلاعات دسته بندی
-          </h3>
+          </DialogTitle>
         </div>
 
         <form action={formAction} className="space-y-5">
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300 ">
+            <Label className="text-muted-foreground">
               نام دسته‌بندی
-            </label>
-            <input
+            </Label>
+            <Input
               type="text"
               name="name"
               id="name"
               defaultValue={category?.name}
               placeholder="مثلاً: لوازم دیجیتال"
-              className="w-full"
+              className="min-h-11"
             />
             <InputError error={state?.errors?.name} />
           </div>
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              دسته والد <span className="text-xs text-gray-400">(اختیاری)</span>
-            </label>
-            <select
+            <Label className="text-muted-foreground">
+              دسته والد <span className="text-xs text-muted-foreground">(اختیاری)</span>
+            </Label>
+            <Select
               name="parentId"
-              id="parentId"
-              defaultValue={category?.parentId ?? ""}
-              className="w-full"
+              defaultValue={category?.parentId || undefined}
             >
-              <option value="">بدون دسته والد (دسته اصلی)</option>
+              <SelectTrigger id="parentId" className="min-h-11">
+                <SelectValue placeholder="بدون دسته والد (دسته اصلی)" />
+              </SelectTrigger>
+              <SelectContent>
               {flattenCategoryOptions(
                 allCategories,
                 categoryId ?? undefined,
               ).map(({ category: item, level }) => (
-                <option key={item._id} value={item._id}>
+                <SelectItem key={item._id} value={item._id}>
                   {"— ".repeat(level)}
                   {item.name}
-                </option>
+                </SelectItem>
               ))}
-            </select>
+              </SelectContent>
+            </Select>
           </div>
           <input type="hidden" name="id" value={categoryId} />
 
-          <div className="flex gap-3 mt-6">
-            <button
+          <DialogFooter className="mt-6 flex-row">
+            <Button
               type="submit"
               disabled={isPending}
-              className="flex-1 flex items-center justify-center gap-2 py-3 bg-sky-700 hover:bg-sky-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold rounded-xl transition active:scale-95 cursor-pointer shadow-lg  dark:shadow-none"
+              className="min-h-11 flex-1 gap-2 font-bold"
             >
               {isPending ? (
                 <>
@@ -138,20 +142,20 @@ function EditCategoryModal({
               ) : (
                 "ویرایش دسته بندی"
               )}
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={closeModal}
               type="button"
               disabled={isPending}
-              className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50"
+              variant="outline"
+              className="min-h-11 flex-1 font-bold"
             >
               انصراف
-            </button>
-          </div>
+            </Button>
+          </DialogFooter>
         </form>
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 }
 

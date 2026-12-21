@@ -8,6 +8,8 @@ import { deleteCartItem } from "@/actions/cartActions";
 import { e2p } from "@/utils/replaceNumbers";
 import type { IProduct } from "@/models/Product";
 import toast from "react-hot-toast";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 interface HomeProduct extends Omit<IProduct, "category"> {
   category: {
@@ -45,20 +47,20 @@ export default function ProductPurchaseActions({
       {/* Availability */}
       <div className="flex items-center gap-2">
         {outOfStock ? (
-          <span className="inline-flex items-center gap-1.5 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 px-3 py-1.5 rounded-full text-sm font-medium">
-            <span className="w-2 h-2 rounded-full bg-red-500"></span>
+          <Badge variant="destructive" className="h-auto gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium">
+            <span aria-hidden="true" className="size-2 rounded-full bg-destructive-foreground" />
             ناموجود
-          </span>
+          </Badge>
         ) : product.stock < 5 ? (
-          <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 px-3 py-1.5 rounded-full text-sm font-medium">
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <Badge variant="warning" className="h-auto gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium">
+            <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-warning-foreground motion-reduce:animate-none" />
             تنها {e2p(product.stock)} عدد باقی مانده
-          </span>
+          </Badge>
         ) : (
-          <span className="inline-flex items-center gap-1.5 text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/20 px-3 py-1.5 rounded-full text-sm font-medium">
-            <span className="w-2 h-2 rounded-full bg-green-500"></span>
+          <Badge variant="success" className="h-auto gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium">
+            <span aria-hidden="true" className="size-2 rounded-full bg-success-foreground" />
             موجود در انبار
-          </span>
+          </Badge>
         )}
       </div>
 
@@ -71,31 +73,32 @@ export default function ProductPurchaseActions({
           setIsInCart={setIsInCart}
         />
       ) : (
-        <div className="grid grid-cols-3 gap-4 animate-in fade-in zoom-in duration-300">
+        <div className="grid grid-cols-3 gap-4 animate-in fade-in zoom-in duration-300 motion-reduce:animate-none">
           {/* دکمه مشاهده سبد خرید */}
           <div className="col-span-2 order-2">
-            <Link href="/cart">
-              <button className="w-full flex items-center justify-center gap-2 bg-sky-700 hover:bg-sky-600 border border-transparent hover:border-transparent text-white p-4 rounded-xl font-medium active:scale-95 transition-all duration-300 cursor-pointer shadow-sm">
-                <Eye size={20} />
+            <Button asChild className="h-auto w-full gap-2 rounded-lg p-4 font-medium shadow-sm">
+              <Link href="/cart">
+                <Eye size={20} aria-hidden="true" />
                 مشاهده سبد خرید
-              </button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           {/* دکمه حذف از سبد خرید */}
           <div className="col-span-1 order-1">
-            <button
+            <Button
+              variant="destructive"
               onClick={handleRemoveFromCart}
               disabled={isCartPending}
-              className="w-full flex items-center justify-center gap-2 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 p-4 rounded-xl font-medium disabled:opacity-70 shadow-sm active:scale-95 transition-all duration-300 cursor-pointer"
+              className="h-auto w-full gap-2 rounded-lg p-4 font-medium shadow-sm"
             >
               {isCartPending ? (
-                <Loader2 size={20} className="animate-spin" />
+                <Loader2 size={20} className="animate-spin motion-reduce:animate-none" />
               ) : (
-                <Trash2 size={20} />
+                <Trash2 size={20} aria-hidden="true" />
               )}
               حذف
-            </button>
+            </Button>
           </div>
         </div>
       )}

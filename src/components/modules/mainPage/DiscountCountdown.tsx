@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {  Timer } from "lucide-react";
+import { Timer } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 import { e2p } from "@/utils/replaceNumbers";
 
 interface DiscountCountdownProps {
   endsAt: string | Date;
   className?: string;
+  variant?: "default" | "card";
 }
 
 function formatRemaining(milliseconds: number): string {
@@ -22,6 +25,7 @@ function formatRemaining(milliseconds: number): string {
 export default function DiscountCountdown({
   endsAt,
   className = "",
+  variant = "default",
 }: DiscountCountdownProps) {
   const [remaining, setRemaining] = useState<number | null>(null);
   const endTimestamp = new Date(endsAt).getTime();
@@ -37,23 +41,34 @@ export default function DiscountCountdown({
     return null;
   }
 
+  const countdownClassName =
+    variant === "card"
+      ? cn(
+          "box-border inline-flex items-center justify-between gap-3 rounded-[8px] bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground tabular-nums shadow-sm transition-transform duration-300 motion-reduce:transition-none",
+          className,
+        )
+      : cn(
+          "box-border inline-flex items-center justify-between gap-4 rounded-[8px] bg-primary px-3 py-1.5 text-sm font-bold text-primary-foreground tabular-nums shadow-sm transition-transform duration-300 motion-reduce:transition-none",
+          className,
+        );
+
   return (
     <div
-      className={`box-border inline-flex items-center justify-between gap-4 bg-sky-600 dark:bg-sky-700 px-3 py-1.5 text-sm font-bold text-white rounded-2xl tabular-nums shadow-lg transition-transform duration-500 ${className}`}
+      className={countdownClassName}
       dir="rtl"
       aria-label={`زمان باقی‌مانده تخفیف: ${formatRemaining(remaining)}`}
     >
-      <div>
-        <div className="flex items-center gap-1.5">
-          <Timer
-          className="h-4 w-4 shrink-0"
+      <div className="flex items-center gap-1.5">
+        <Timer
+          className="size-4 shrink-0"
           aria-hidden="true"
           strokeWidth={3}
         />
         <span>پایان تخفیف</span>
-        </div>
       </div>
-      <span className="inline-block min-w-20 max-w-fit text-center">{formatRemaining(remaining)}</span>
+      <span className="inline-block min-w-20 max-w-fit text-center">
+        {formatRemaining(remaining)}
+      </span>
     </div>
   );
 }

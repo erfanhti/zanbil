@@ -10,8 +10,6 @@ interface Stat {
   value: number;
   suffix: string;
   label: string;
-  color: string;
-  bg: string;
 }
 
 const STATS: Stat[] = [
@@ -20,32 +18,24 @@ const STATS: Stat[] = [
     value: 10000,
     suffix: "+",
     label: "مشتری راضی",
-    color: "text-sky-600 dark:text-sky-400",
-    bg: "bg-sky-50 dark:bg-sky-900/20",
   },
   {
     icon: Package,
     value: 5000,
     suffix: "+",
     label: "محصول متنوع",
-    color: "text-emerald-600 dark:text-emerald-400",
-    bg: "bg-emerald-50 dark:bg-emerald-900/20",
   },
   {
     icon: Truck,
     value: 25000,
     suffix: "+",
     label: "سفارش ارسال‌شده",
-    color: "text-amber-600 dark:text-amber-400",
-    bg: "bg-amber-50 dark:bg-amber-900/20",
   },
   {
     icon: ThumbsUp,
     value: 98,
     suffix: "٪",
     label: "رضایت مشتریان",
-    color: "text-rose-600 dark:text-rose-400",
-    bg: "bg-rose-50 dark:bg-rose-900/20",
   },
 ];
 
@@ -89,16 +79,14 @@ function StatItem({ stat, start }: StatItemProps) {
 
   return (
     <div className="flex flex-col items-center gap-3 text-center p-5">
-      <div
-        className={`w-14 h-14 rounded-2xl flex items-center justify-center ${stat.bg}`}
-      >
-        <Icon className={`w-7 h-7 ${stat.color}`} />
+      <div className="flex size-14 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+        <Icon aria-hidden="true" className="size-7" />
       </div>
-      <p className={`text-3xl md:text-4xl font-black ${stat.color}`}>
+      <p className="text-3xl font-black text-primary md:text-4xl">
         {e2p(count)}
         {stat.suffix}
       </p>
-      <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">
+      <p className="text-sm font-medium text-muted-foreground">
         {stat.label}
       </p>
     </div>
@@ -130,10 +118,10 @@ export default function StatsCounterSection() {
   return (
     <section
       ref={ref}
-      className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700"
+      className="rounded-xl border border-border bg-card text-card-foreground shadow-sm"
     >
-      <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-gray-100 dark:divide-gray-700">
-        {STATS.map((stat, i) => (
+      <div className="grid grid-cols-2 divide-x divide-y divide-border md:grid-cols-4 md:divide-y-0">
+        {STATS.map((stat) => (
           <StatItem key={stat.label} stat={stat} start={start} />
         ))}
       </div>

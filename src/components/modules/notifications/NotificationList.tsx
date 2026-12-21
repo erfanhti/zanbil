@@ -10,6 +10,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { useEffect, useState, type MouseEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 interface NotificationListProps {
   notifications: NotificationItem[];
@@ -129,55 +131,57 @@ export default function NotificationList({
   }
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-md dark:border-gray-700 dark:bg-gray-800">
-        <h1 className="flex items-center gap-3 text-xl font-bold text-gray-800 dark:text-gray-200">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300">
+      <Card className="flex-row flex-wrap items-center justify-between gap-3 border-border p-4 shadow-sm sm:p-6">
+        <h1 className="flex items-center gap-3 text-xl font-bold text-foreground">
+          <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <Bell size={20} />
           </span>
           اعلان‌ها
         </h1>
-        <button
+        <Button
+          type="button"
           onClick={markAll}
-          className="flex items-center gap-2 rounded-xl border border-sky-200 px-4 py-2 text-sm text-sky-400 hover:border-sky-300 hover:text-sky-500 dark:border-sky-300 dark:text-sky-300 dark:hover:border-sky-400 dark:hover:text-sky-400 cursor-pointer transition"
+          variant="outline"
+          className="min-h-11 gap-2 px-4 text-sm"
         >
           <CheckCheck size={16} />
           خواندن همه
-        </button>
-      </div>
+        </Button>
+      </Card>
       <div className="space-y-3">
         {items.length === 0 ? (
-          <div className="rounded-2xl border border-gray-100 bg-white py-16 text-center shadow-md dark:border-gray-700 dark:bg-gray-800">
-            <Bell className="mx-auto mb-3 text-gray-300" size={34} />
-            <p className="text-sm text-gray-400">اعلانی وجود ندارد.</p>
-          </div>
+          <Card className="items-center gap-0 border-border py-16 text-center shadow-sm">
+            <Bell className="mx-auto mb-3 text-muted-foreground" size={34} />
+            <p className="text-sm text-muted-foreground">اعلانی وجود ندارد.</p>
+          </Card>
         ) : (
           items.map((notification) => (
             <Link
               key={notification._id}
               href={notification.href}
               onClick={(event) => void openNotification(event, notification)}
-              className={`block rounded-2xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${notification.isRead ? "border-gray-100 bg-white dark:border-gray-700 dark:bg-gray-800" : "border-sky-200 bg-sky-50 dark:border-sky-800 dark:bg-sky-950/30"}`}
+              className={`block rounded-xl border p-4 shadow-sm transition-colors hover:border-primary/40 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${notification.isRead ? "border-border bg-card" : "border-primary/30 bg-primary/5"}`}
             >
               <div className="flex gap-3">
                 <span
-                  className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${notification.isRead ? "bg-gray-100 text-gray-400 dark:bg-gray-700" : "bg-sky-600 text-white"}`}
+                  className={`mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg ${notification.isRead ? "bg-muted text-muted-foreground" : "bg-primary text-primary-foreground"}`}
                 >
                   <Bell size={17} />
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="min-w-0 wrap-anywhere font-bold text-gray-800 dark:text-gray-200">
+                    <p className="min-w-0 wrap-anywhere font-bold text-foreground">
                       {notification.title}
                     </p>
                     {!notification.isRead && (
-                      <span className="h-2 w-2 rounded-full bg-sky-600" />
+                      <span className="size-2 rounded-full bg-primary" />
                     )}
                   </div>
-                  <p className="mt-1 wrap-anywhere text-sm leading-6 text-gray-600 dark:text-gray-300">
+                  <p className="mt-1 wrap-anywhere text-sm leading-6 text-muted-foreground">
                     {notification.message}
                   </p>
                   {notification.createdAt && (
-                    <p className="mt-2 text-xs text-gray-400">
+                    <p className="mt-2 text-xs text-muted-foreground">
                       {new Date(notification.createdAt).toLocaleString("fa-IR")}
                     </p>
                   )}
@@ -188,14 +192,15 @@ export default function NotificationList({
         )}
       </div>
       {hasMore && (
-        <button
+        <Button
           type="button"
           onClick={loadMore}
           disabled={isLoadingMore}
-          className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-sky-700 transition hover:bg-sky-50 disabled:cursor-wait disabled:opacity-60 dark:border-gray-700 dark:bg-gray-800 dark:text-sky-300 dark:hover:bg-gray-700"
+          variant="outline"
+          className="min-h-11 w-full text-sm font-medium"
         >
           {isLoadingMore ? "در حال دریافت..." : "نمایش اعلان‌های قدیمی‌تر"}
-        </button>
+        </Button>
       )}
     </div>
   );

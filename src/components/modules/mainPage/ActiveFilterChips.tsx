@@ -3,6 +3,8 @@
 import { X } from "lucide-react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { sp } from "@/utils/replaceNumbers";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 interface Category {
   name: string;
@@ -15,12 +17,19 @@ interface ActiveFilterChipsProps {
 
 type FilterLabelFunction = (value: string, categoryList: Category[]) => string;
 
-type FilterKey = "category" | "hasDiscount" | "stock" | "minPrice" | "maxPrice";
+type FilterKey =
+  | "category"
+  | "isActive"
+  | "hasDiscount"
+  | "stock"
+  | "minPrice"
+  | "maxPrice";
 
 // نگاشت پارامترهای URL به برچسب‌های خوانا برای نمایش در چیپ‌ها
 const FILTER_LABELS: Partial<Record<FilterKey, FilterLabelFunction>> = {
   category: (value, categoryList) =>
     categoryList?.find((c) => c._id === value)?.name || "دسته‌بندی",
+  isActive: (value) => (value === "true" ? "فعال" : "غیرفعال"),
   hasDiscount: (value) => (value === "true" ? "دارای تخفیف" : "بدون تخفیف"),
   stock: (value) => (value === "true" ? "موجود" : "ناموجود"),
   minPrice: (value) => `از ${sp(value)} تومان`,
@@ -58,39 +67,42 @@ export default function ActiveFilterChips({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2 mb-4 animate-in fade-in duration-300">
+    <div className="mb-2 flex flex-wrap items-center gap-2">
       {activeEntries.map(([key, value]) => {
         const labelFn = FILTER_LABELS[key];
-        const label = labelFn
-          ? labelFn(value, categoryList)
-          : `${key}: ${value}`;
+        const label = labelFn ? labelFn(value, categoryList) : "فیلتر فعال";
 
         return (
-          <span
+          <Badge
             key={key}
-            className="flex items-center gap-1.5 bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400 text-xs font-medium pl-1.5 pr-3 py-1.5 rounded-full border border-sky-100 dark:border-sky-800/50"
+            variant="muted"
+            className="h-8 rounded-full ps-3 pe-1 text-xs"
           >
             {label}
-            <button
+            <Button
               type="button"
               onClick={() => removeFilter(key)}
-              className="p-0.5 rounded-full hover:bg-sky-200 dark:hover:bg-sky-800 transition-colors cursor-pointer"
+              variant="ghost"
+              size="icon-sm"
+              className="size-6 rounded-full hover:bg-transparent dark:hover:bg-transparent"
               aria-label={`حذف فیلتر ${label}`}
             >
-              <X size={12} />
-            </button>
-          </span>
+              <X aria-hidden="true" />
+            </Button>
+          </Badge>
         );
       })}
 
-      {activeEntries.length > 1 && (
-        <button
+      {activeEntries.length > 0 && (
+        <Button
           type="button"
           onClick={clearAll}
-          className="text-xs text-red-500 hover:text-red-600 dark:text-red-400 font-medium underline underline-offset-2 cursor-pointer mr-1"
+          variant="link"
+          size="sm"
+          className="min-h-11 text-destructive"
         >
           پاک کردن همه
-        </button>
+        </Button>
       )}
     </div>
   );

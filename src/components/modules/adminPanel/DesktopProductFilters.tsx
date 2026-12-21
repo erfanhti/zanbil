@@ -74,8 +74,8 @@ function DesktopProductFilters({
             className="h-11 rounded-xl shadow-none [&>button]:h-11"
           />
         </div>
-        <div className="flex h-11 items-center">
-          <PriceFilter />
+        <div className="flex h-11 min-w-0 items-center">
+          <PriceFilter compact />
         </div>
         <button
           type="button"

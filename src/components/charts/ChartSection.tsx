@@ -19,10 +19,10 @@ export default function ChartSection({
   extra,
 }: ChartSectionProps) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-        <h2 className="text-base font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2">
-          <span className="w-1.5 h-5 bg-sky-500 rounded-full"></span>
+    <section className="rounded-lg border border-border bg-card p-4 text-card-foreground shadow-[0_4px_12px_rgb(15_23_42_/_0.12)] dark:shadow-none sm:p-6">
+      <div className="mb-4 flex flex-col gap-4 border-b border-border pb-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
+        <h2 className="flex items-center gap-2 text-xl leading-tight font-semibold text-foreground">
+          <span className="h-6 w-1.5 rounded-full bg-[var(--ds-brand-accent)]" aria-hidden="true" />
           {title}
         </h2>
         {extra}
@@ -30,15 +30,15 @@ export default function ChartSection({
       {loading ? (
         <ChartSkeleton />
       ) : error ? (
-        <div className="flex min-h-48 flex-col items-center justify-center gap-3 rounded-xl border border-red-100 bg-red-50 p-6 text-center dark:border-red-900/40 dark:bg-red-900/10">
-          <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+        <div className="flex min-h-48 flex-col items-center justify-center gap-4 rounded-lg border border-destructive/30 bg-destructive/5 p-6 text-center">
+          <p className="text-sm text-destructive">{error}</p>
+          <p className="text-xs text-muted-foreground">
             برای دریافت دوباره، بازهٔ زمانی را تغییر دهید.
           </p>
         </div>
       ) : (
         children
       )}
-    </div>
+    </section>
   );
 }

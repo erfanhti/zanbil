@@ -9,6 +9,16 @@ import CancelOrderModal from "@/components/modules/modals/CancelOrderModal";
 import OrderStatusStepper from "@/components/modules/adminPanel/OrderStatusStepper";
 
 import type { IOrder } from "@/models/Order";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 // ─────────────────────────────────────────────
 // Types
@@ -31,7 +41,7 @@ interface OrderDetailPageProps {
 
 interface StatusConfig {
   label: string;
-  color: string;
+  variant: "warning" | "info" | "secondary" | "success" | "destructive";
 }
 
 type PaymentStatus = IOrder["paymentStatus"];
@@ -44,35 +54,32 @@ type PaymentStatusMap = Record<PaymentStatus, StatusConfig>;
 const PAYMENT_STATUS_MAP: PaymentStatusMap = {
   pending: {
     label: "در انتظار پرداخت",
-    color:
-      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300",
+    variant: "warning",
   },
 
   verifying: {
     label: "در حال تایید شدن",
-    color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+    variant: "info",
   },
 
   paid: {
     label: "پرداخت شده",
-    color:
-      "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
+    variant: "success",
   },
 
   failed: {
     label: "ناموفق",
-    color: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
+    variant: "destructive",
   },
 
   refunded: {
     label: "عودت به کیف پول کاربر",
-    color: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300",
+    variant: "secondary",
   },
 
   needs_review: {
     label: "نیاز به بررسی",
-    color:
-      "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
+    variant: "warning",
   },
 };
 
@@ -103,106 +110,118 @@ export default function OrderDetailPage({ order }: OrderDetailPageProps) {
       )}
 
       {/* Header */}
-      <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 shadow-lg dark:border-gray-800 dark:bg-gray-800">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <Card className="gap-0 border-border p-0 shadow-sm">
+        <CardHeader className="flex-row flex-wrap items-center justify-between gap-4 p-4 sm:p-6">
           <div>
-            <h2 className="flex items-center gap-2 text-lg font-bold text-gray-800 dark:text-gray-300">
-              <span className="h-7 w-2 rounded-full bg-sky-500" />
+            <CardTitle className="flex items-center gap-2 text-lg font-bold text-foreground">
+              <span className="h-7 w-2 rounded-full bg-brand-accent" />
               جزئیات سفارش
-            </h2>
+            </CardTitle>
 
-            <p className="mt-1 font-mono text-xs text-gray-500 dark:text-gray-400">
+            <CardDescription className="mt-1 font-mono text-xs">
               {order.orderNumber}
-            </p>
+            </CardDescription>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
+            <Button
               type="button"
               onClick={() => setShowCancelModal(true)}
               disabled={!canCancel}
-              className="cursor-pointer rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-600 shadow-md transition active:scale-95 enabled:hover:bg-red-600 enabled:hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-red-900/20 dark:text-red-400 dark:enabled:hover:bg-red-700"
+              variant="destructive"
+              className="min-h-11 font-medium"
             >
               لغو سفارش
-            </button>
+            </Button>
 
-            <Link
-              href="/panel/orders"
-              className="flex cursor-pointer gap-2 rounded-2xl px-4 py-3 text-sm text-sky-600 shadow-md transition active:scale-95 hover:bg-sky-600 hover:text-white dark:bg-gray-700 dark:text-sky-400 dark:shadow-none"
-            >
-              بازگشت
-              <ArrowLeft size={18} />
-            </Link>
+            <Button variant="outline" className="min-h-11" asChild>
+              <Link href="/panel/orders">
+                بازگشت
+                <ArrowLeft size={18} />
+              </Link>
+            </Button>
           </div>
-        </div>
-      </div>
+        </CardHeader>
+      </Card>
 
       {/* Status */}
-      <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 shadow-lg dark:border-gray-800 dark:bg-gray-800">
-        <h3 className="mb-5 flex items-center gap-2 font-bold text-gray-800 dark:text-gray-300">
-          <span className="h-5 w-2 rounded-full bg-sky-500" />
-          تغییر وضعیت سفارش
-        </h3>
+      <Card className="gap-0 border-border p-0 shadow-sm">
+        <CardHeader className="border-b border-border bg-muted/30 p-4 sm:p-5">
+          <CardTitle className="flex items-center gap-2 text-base font-bold text-foreground">
+            <span className="h-5 w-2 rounded-full bg-brand-accent" />
+            تغییر وضعیت سفارش
+          </CardTitle>
+        </CardHeader>
 
-        <OrderStatusStepper
-          orderId={order._id}
-          status={order.status}
-          statusHistory={order.statusHistory}
-          createdAt={order.createdAt}
-        />
-      </div>
+        <CardContent className="p-4 sm:p-5">
+          <OrderStatusStepper
+            orderId={order._id}
+            status={order.status}
+            statusHistory={order.statusHistory}
+            createdAt={order.createdAt}
+          />
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Products */}
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-lg lg:col-span-2 dark:border-gray-800 dark:bg-gray-800">
-          <div className="border-b border-gray-100 p-5 dark:border-gray-700">
-            <h3 className="flex items-center gap-2 font-bold text-gray-800 dark:text-gray-300">
-              <span className="h-5 w-2 rounded-full bg-sky-500" />
+        <Card className="gap-0 overflow-hidden border-border p-0 shadow-sm lg:col-span-2">
+          <CardHeader className="border-b border-border bg-muted/30 p-4 sm:p-5">
+            <CardTitle className="flex items-center gap-2 text-base font-bold text-foreground">
+              <span className="h-5 w-2 rounded-full bg-brand-accent" />
               محصولات سفارش
-            </h3>
-          </div>
+            </CardTitle>
+          </CardHeader>
 
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <CardContent className="gap-0 divide-y divide-border p-0">
             {order.products.map((item, index) => (
               <div
                 key={item.productId.toString()}
-                className="flex items-center justify-between p-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/70"
+                className="flex items-center justify-between gap-3 p-3 transition-colors hover:bg-muted/60 sm:p-4"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 text-sm font-bold text-sky-600 dark:bg-gray-700 dark:text-gray-300">
+                  <Badge
+                    variant="secondary"
+                    className="size-8 rounded-lg p-0 text-sm font-bold"
+                  >
                     {e2p(index + 1)}
-                  </div>
+                  </Badge>
 
                   <div>
-                    <Link
-                      href={`/panel/products/${item.productId.toString()}`}
-                      className="font-medium text-sky-600"
+                    <Button
+                      variant="link"
+                      className="h-auto p-0 font-medium"
+                      asChild
                     >
-                      {item.name}
-                    </Link>
+                      <Link
+                        href={`/panel/products/${item.productId.toString()}`}
+                      >
+                        {item.name}
+                      </Link>
+                    </Button>
 
-                    <p className="mt-0.5 text-xs text-gray-400">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {e2p(item.quantity)} عدد × {sp(item.price)} تومان
                     </p>
                   </div>
                 </div>
 
-                <span className="font-bold text-gray-700 dark:text-gray-300">
+                <span className="shrink-0 font-bold text-foreground">
                   {sp(item.price * item.quantity)} تومان
                 </span>
               </div>
             ))}
-          </div>
+          </CardContent>
 
           {/* Financial Summary */}
-          <div className="space-y-2 border-t border-gray-100 p-5 dark:border-gray-700">
+          <CardContent className="gap-2 border-t border-border p-4 sm:p-5">
             <Row label="جمع محصولات" value={`${sp(order.subtotal)} تومان`} />
 
             {order.discountAmount > 0 && (
               <Row
                 label={`تخفیف (${order.couponCode ?? "-"})`}
                 value={`- ${sp(order.discountAmount)} تومان`}
-                color="text-green-600"
+                color="text-success"
               />
             )}
 
@@ -211,29 +230,35 @@ export default function OrderDetailPage({ order }: OrderDetailPageProps) {
               value={`${sp(order.shippingCost)} تومان`}
             />
 
-            <div className="flex justify-between border-t border-gray-100 pt-2 font-bold text-gray-800 dark:border-gray-700 dark:text-gray-200">
+            <div className="flex justify-between gap-4 border-t border-border pt-3 font-bold text-foreground">
               <span>مبلغ نهایی</span>
 
-              <span className="text-green-600">
+              <span className="text-success">
                 {sp(order.totalPrice)} تومان
               </span>
             </div>
-          </div>
+          </CardContent>
 
           {/* Cancel Information */}
           {order.cancelReason && isCancelled && (
-            <div className="mx-5 mb-5 rounded-xl border border-red-200 bg-red-50 p-4 dark:border-red-800/40 dark:bg-red-900/20">
-              <InfoRow
-                label="دلیل لغو"
-                value={mapValueToLabel(order.cancelReason)}
-              />
+            <Alert
+              variant="destructive"
+              className="mx-4 mb-4 sm:mx-5 sm:mb-5"
+            >
+              <AlertTitle>اطلاعات لغو سفارش</AlertTitle>
+              <AlertDescription className="grid gap-2">
+                <InfoRow
+                  label="دلیل لغو"
+                  value={mapValueToLabel(order.cancelReason)}
+                />
 
-              <InfoRow label="توضیحات" value={order.cancelDescription} />
+                <InfoRow label="توضیحات" value={order.cancelDescription} />
 
-              <InfoRow label="لغو کننده" value={order.whoCancelled} />
-            </div>
+                <InfoRow label="لغو کننده" value={order.whoCancelled} />
+              </AlertDescription>
+            </Alert>
           )}
-        </div>
+        </Card>
 
         {/* Sidebar */}
         <div className="flex flex-col gap-6">
@@ -266,18 +291,14 @@ export default function OrderDetailPage({ order }: OrderDetailPageProps) {
               }
             />
 
-            <div className="flex items-center justify-between text-sm">
-              <span className="text-gray-500 dark:text-gray-400">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <span className="text-muted-foreground">
                 وضعیت پرداخت
               </span>
 
-              <span
-                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
-                  PAYMENT_STATUS_MAP[order.paymentStatus].color
-                }`}
-              >
+              <Badge variant={PAYMENT_STATUS_MAP[order.paymentStatus].variant}>
                 {PAYMENT_STATUS_MAP[order.paymentStatus].label}
-              </span>
+              </Badge>
             </div>
 
             <InfoRow label="روش ارسال" value={order.shippingMethod} />
@@ -312,7 +333,7 @@ interface RowProps {
 function Row({
   label,
   value,
-  color = "text-gray-600 dark:text-gray-400",
+  color = "text-muted-foreground",
 }: RowProps) {
   return (
     <div className={`flex justify-between text-sm ${color}`}>
@@ -329,16 +350,16 @@ interface InfoCardProps {
 
 function InfoCard({ title, children }: InfoCardProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-lg dark:border-gray-800 dark:bg-gray-800">
-      <div className="border-b border-gray-100 p-4 dark:border-gray-700">
-        <h3 className="flex items-center gap-2 text-sm font-bold text-gray-800 dark:text-gray-300">
-          <span className="h-5 w-2 rounded-full bg-sky-500" />
+    <Card className="gap-0 overflow-hidden border-border p-0 shadow-sm">
+      <CardHeader className="border-b border-border bg-muted/30 p-4">
+        <CardTitle className="flex items-center gap-2 text-sm font-bold text-foreground">
+          <span className="h-5 w-2 rounded-full bg-brand-accent" />
           {title}
-        </h3>
-      </div>
+        </CardTitle>
+      </CardHeader>
 
-      <div className="space-y-2 p-4">{children}</div>
-    </div>
+      <CardContent className="gap-3 p-4">{children}</CardContent>
+    </Card>
   );
 }
 
@@ -349,10 +370,10 @@ interface InfoRowProps {
 
 function InfoRow({ label, value }: InfoRowProps) {
   return (
-    <div className="flex justify-between text-sm">
-      <span className="text-gray-500 dark:text-gray-400">{label}</span>
+    <div className="flex justify-between gap-3 text-sm">
+      <span className="shrink-0 text-muted-foreground">{label}</span>
 
-      <span className="max-w-[60%] wrap-break-word text-left font-medium text-gray-700 dark:text-gray-300">
+      <span className="max-w-[60%] wrap-break-word text-left font-medium text-foreground">
         {e2p(String(value ?? "-"))}
       </span>
     </div>

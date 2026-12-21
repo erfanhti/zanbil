@@ -16,6 +16,7 @@ import { IProduct } from "@/models/Product";
 import { IReview } from "@/models/Review";
 import DiscountCountdown from "@/components/modules/mainPage/DiscountCountdown";
 import { isDiscountActive } from "@/utils/productPricing";
+import { Badge } from "@/components/ui/badge";
 
 interface ProductReview extends Omit<IReview, "user" | "createdAt" | "updatedAt" | "adminRepliedAt"> {
   user: {
@@ -75,36 +76,36 @@ export default function HomeProductDetail({
       : 0;
 
   return (
-    <div className="container mx-auto my-4 bg-gray-50 dark:bg-gray-900 p-6 rounded-2xl shadow-md space-y-8">
+    <div className="container mx-auto my-4 space-y-8 rounded-xl border border-border bg-background p-4 text-foreground shadow-sm sm:p-6">
       {/* ثبت بازدید محصول در localStorage (بدون رندر UI) */}
       <TrackProductView product={product} />
 
       {/* Breadcrumb */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <nav className="flex min-w-0 items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
-          <Link href="/" className="hover:text-sky-600 transition shrink-0">
+        <nav className="flex min-w-0 items-center gap-1 text-sm text-muted-foreground">
+          <Link href="/" className="shrink-0 rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none">
             خانه
           </Link>
-          <ChevronLeft size={14} className="shrink-0" />
+          <ChevronLeft size={14} aria-hidden="true" className="shrink-0" />
           <Link
             href="/filter"
-            className="hover:text-sky-600 transition shrink-0"
+            className="shrink-0 rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
           >
             محصولات
           </Link>
           {product.category?.name && (
             <>
-              <ChevronLeft size={14} className="shrink-0" />
+              <ChevronLeft size={14} aria-hidden="true" className="shrink-0" />
               <Link
                 href={`/filter?category=${product.category._id}`}
-                className="hover:text-sky-600 transition shrink-0"
+                className="shrink-0 rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
               >
                 {product.category.name}
               </Link>
             </>
           )}
-          <ChevronLeft size={14} className="shrink-0" />
-          <span className="text-gray-800 dark:text-gray-200 font-medium truncate">
+          <ChevronLeft size={14} aria-hidden="true" className="shrink-0" />
+          <span className="truncate font-medium text-foreground">
             {product.name}
           </span>
         </nav>
@@ -139,25 +140,25 @@ export default function HomeProductDetail({
             {product.category?.name && (
               <Link
                 href={`/filter?category=${product.category._id}`}
-                className="px-3 py-1 text-xs font-medium bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-400 rounded-full hover:bg-sky-200 transition"
+                className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground transition-colors hover:bg-brand-secondary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
               >
                 {product.category.name}
               </Link>
             )}
             {product.brand && (
-              <span className="px-3 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full">
+              <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                 {product.brand}
               </span>
             )}
             {product.discount > 0 && (
-              <span className="px-3 py-1 text-xs font-bold bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-full">
+              <Badge variant="accent" className="rounded-full px-3 py-1 text-xs font-bold">
                 ویژه
-              </span>
+              </Badge>
             )}
           </div>
 
           {/* Title */}
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white leading-tight">
+          <h1 className="text-2xl font-black leading-tight text-foreground sm:text-3xl">
             {product.name}
           </h1>
 
@@ -172,28 +173,29 @@ export default function HomeProductDetail({
                     size={15}
                     className={
                       s <= Math.round(product.rating)
-                        ? "fill-yellow-400 text-yellow-400"
-                        : "text-gray-300 dark:text-gray-600"
+                        ? "fill-warning-soft text-warning-soft"
+                        : "text-muted-foreground"
                     }
+                    aria-hidden="true"
                   />
                 ))}
               </div>
-              <span className="font-bold text-gray-700 dark:text-gray-200">
+              <span className="font-bold text-foreground">
                 {e2p(product.rating)}
               </span>
-              <span className="text-gray-400">
+              <span className="text-muted-foreground">
                 ({e2p(product.numReviews)} رأی)
               </span>
             </div>
 
             {/* Divider */}
-            <span className="text-gray-300 dark:text-gray-600">|</span>
+            <span aria-hidden="true" className="text-border">|</span>
 
             {/* Brand */}
             {product.brand && (
-              <span className="text-gray-500 dark:text-gray-400">
+              <span className="text-muted-foreground">
                 برند:{" "}
-                <span className="font-semibold text-gray-700 dark:text-gray-200">
+                <span className="font-semibold text-foreground">
                   {product.brand}
                 </span>
               </span>
@@ -201,8 +203,8 @@ export default function HomeProductDetail({
 
             {skuFormatted && (
               <>
-                <span className="text-gray-300 dark:text-gray-600">|</span>
-                <span className="text-gray-500 dark:text-gray-400 font-mono text-xs">
+                <span aria-hidden="true" className="text-border">|</span>
+                <span className="font-mono text-xs text-muted-foreground">
                   {skuFormatted}
                 </span>
               </>
@@ -210,37 +212,38 @@ export default function HomeProductDetail({
           </div>
 
           {/* Price Section */}
-          <div className="bg-linear-to-l from-sky-50 to-blue-50 dark:from-sky-900/20 dark:to-blue-900/20 rounded-2xl p-5 border border-sky-100 dark:border-sky-800/40">
+          <div className="rounded-lg border border-border bg-muted/60 p-5">
             {product.stock === 0 ? (
-              <p className="text-gray-400 font-bold text-lg">--- ناموجود ---</p>
+              <p className="text-lg font-bold text-muted-foreground">--- ناموجود ---</p>
             ) : (
               <div className="space-y-2">
                 {hasActiveDiscount && (
                   <div className="flex items-center gap-3">
-                    <span className="text-gray-400 dark:text-gray-500 line-through text-lg">
+                    <span className="text-lg text-muted-foreground line-through">
                       {sp(product.price)} تومان
                     </span>
-                    <span className="bg-red-600 dark:bg-red-400 text-white text-sm font-bold px-2.5 py-0.5 rounded-full">
+                    <Badge variant="accent" className="rounded-full px-2.5 py-0.5 text-sm font-bold">
                       {e2p(product.discount)}٪ تخفیف
-                    </span>
+                    </Badge>
                   </div>
                 )}
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-black text-sky-700 dark:text-sky-400">
+                  <span className="text-4xl font-black text-primary">
                     {sp(pricing.finalPrice)}
                   </span>
-                  <span className="text-lg text-gray-500 dark:text-gray-400">
+                  <span className="text-lg text-muted-foreground">
                     تومان
                   </span>
                 </div>
                 {hasActiveDiscount && product.discountEndsAt && (
                   <DiscountCountdown
                     endsAt={product.discountEndsAt}
+                    variant="card"
                     className="mt-2"
                   />
                 )}
                 {savedAmount > 0 && (
-                  <p className="text-sm text-green-600 dark:text-green-400 font-medium">
+                  <p className="text-sm font-medium text-success">
                     🎉 {sp(savedAmount)} تومان سود شما از این خرید !
                   </p>
                 )}
@@ -254,12 +257,12 @@ export default function HomeProductDetail({
               {product.specs.slice(0, 4).map((spec, i) => (
                 <div
                   key={i}
-                  className="flex flex-col gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-3 border border-gray-200 dark:border-gray-700"
+                  className="flex flex-col gap-1 rounded-lg border border-border bg-muted/40 p-3"
                 >
-                  <span className="text-xs text-gray-400 dark:text-gray-500">
+                  <span className="text-xs text-muted-foreground">
                     {spec.key}
                   </span>
-                  <span className="text-sm font-bold text-gray-700 dark:text-gray-200 truncate">
+                  <span className="truncate text-sm font-bold text-foreground">
                     {spec.value}
                   </span>
                 </div>

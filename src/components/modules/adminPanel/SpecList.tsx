@@ -1,6 +1,8 @@
 import React from "react";
-import { Settings, Trash2 } from "lucide-react";
+import { Plus, Settings, Trash2 } from "lucide-react";
 import { v4 as uuidv4 } from "uuid";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface SpecRow {
   id: string;
@@ -34,49 +36,46 @@ function SpecList({ specRows, setSpecRows }: SpecListProps) {
     setSpecRows((prev) => [...prev, { id: uuidv4(), key: "", value: "" }]);
   };
 
-  const inputStyle = "w-full p-3! dark:bg-gray-800!";
-
   return (
     <div className="flex flex-col gap-4">
-      {/* عنوان اصلی */}
-      <label className="font-bold text-sky-700 dark:text-sky-500 flex items-center gap-2">
-        <Settings size={18} />
-        مشخصات فنی
-      </label>
+      <div className="flex items-center gap-2 font-semibold text-foreground">
+        <Settings className="size-5 text-primary" />
+        <h3>مشخصات فنی</h3>
+      </div>
 
-      {/* بنر راهنمای کوچک */}
-      <div className="bg-sky-50/50 dark:bg-gray-800/50 p-3 rounded-xl border border-sky-100 dark:border-sky-800 flex gap-4 text-[11px] text-sky-700 dark:text-sky-400 mb-2">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 rounded-lg border border-info/20 bg-info/5 p-3 text-xs text-info">
         <span className="font-bold">مثال:</span>
         <span>مشخصه: رنگ</span>
-        <span>|</span>
         <span>توضیحات: آبی اقیانوسی</span>
       </div>
 
-      {/* لیست ردیف‌ها */}
       <div className="space-y-3">
         {specRows?.map((spec) => (
-          <div key={spec.id} className="flex gap-2 items-end group">
-            {/* فیلد نام مشخصه */}
-            <div className="flex-1 space-y-1">
-              <label className="text-[10px] text-gray-400 dark:text-gray-300 pr-2">
+          <div
+            key={spec.id}
+            className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)_auto] items-end gap-2"
+          >
+            <div className="min-w-0 space-y-1.5">
+              <label htmlFor={`spec-key-${spec.id}`} className="text-xs text-muted-foreground">
                 نام مشخصه
               </label>
-              <input
+              <Input
+                id={`spec-key-${spec.id}`}
                 type="text"
                 name="key"
                 placeholder="رنگ"
                 value={spec.key}
                 onChange={(e) => changeHandler(spec.id, "key", e.target.value)}
-                className={inputStyle}
+                className="h-11"
               />
             </div>
 
-            {/* فیلد توضیحات */}
-            <div className="flex-2 space-y-1">
-              <label className="text-[10px] text-gray-400 dark:text-gray-300 pr-2">
+            <div className="min-w-0 space-y-1.5">
+              <label htmlFor={`spec-value-${spec.id}`} className="text-xs text-muted-foreground">
                 توضیحات
               </label>
-              <input
+              <Input
+                id={`spec-value-${spec.id}`}
                 type="text"
                 name="value"
                 placeholder="آبی اقیانوسی"
@@ -84,32 +83,35 @@ function SpecList({ specRows, setSpecRows }: SpecListProps) {
                 onChange={(e) =>
                   changeHandler(spec.id, "value", e.target.value)
                 }
-                className={inputStyle}
+                className="h-11"
               />
             </div>
 
-            {/* دکمه حذف ردیف */}
-            <button
+            <Button
               type="button"
               disabled={specRows.length === 1}
-              className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50  dark:hover:text-red-200 dark:hover:bg-red-700/50 rounded-lg transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
+              variant="ghost"
+              size="icon-sm"
+              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+              aria-label="حذف مشخصه"
               onClick={() => deleteHandler(spec.id)}
             >
-              <Trash2 size={20} />
-            </button>
+              <Trash2 />
+            </Button>
           </div>
         ))}
       </div>
 
-      {/* دکمه ایجاد ردیف جدید */}
-      <button
+      <Button
         type="button"
+        variant="outline"
         onClick={addRowHandler}
         disabled={specRows.length >= 10}
-        className="mt-2 py-2 px-4 border-2 border-dashed border-sky-200 dark:border-sky-500 dark:text-sky-500 text-sky-600 rounded-xl dark:bg-gray-800 hover:bg-sky-50 dark:hover:bg-gray-800/70 transition-all text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+        className="min-h-11 w-full border-2 border-dashed border-primary/40 bg-primary/5 text-sm font-semibold text-primary hover:border-primary hover:bg-primary/10 hover:text-primary dark:border-primary/70 dark:bg-primary/15 dark:text-sky-200 dark:hover:border-primary dark:hover:bg-primary/25 dark:hover:text-white"
       >
-        + افزودن مشخصه جدید
-      </button>
+        <Plus className="size-4" />
+        افزودن مشخصه جدید
+      </Button>
     </div>
   );
 }

@@ -2,6 +2,12 @@ import { HelpCircle } from "lucide-react";
 import PublicInfoPage from "@/components/templates/mainPages/PublicInfoPage";
 import { createPageMetadata } from "@/utils/metadata";
 import type { Metadata } from "next";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export const metadata: Metadata = createPageMetadata(
   "سوالات متداول",
@@ -35,25 +41,24 @@ export default function FaqPage() {
       title="سوالات متداول"
       description="پاسخ کوتاه به پرسش‌هایی که بیشتر از ما پرسیده می‌شود."
       icon={HelpCircle}
+      designSystem
     >
-      <div className="space-y-3">
+      <Accordion type="single" collapsible className="w-full">
         {questions.map(({ q, a }) => (
-          <details
+          <AccordionItem
             key={q}
-            className="group rounded-2xl bg-gray-50 p-5 dark:bg-gray-800"
+            value={q}
+            className="border-b border-border px-2 last:border-b-0"
           >
-            <summary className="cursor-pointer list-none font-bold text-gray-900 marker:hidden dark:text-white">
+            <AccordionTrigger className="text-base font-semibold hover:no-underline">
               {q}
-              <span className="float-left text-sky-600 transition-transform group-open:rotate-45">
-                ＋
-              </span>
-            </summary>
-            <p className="mt-4 border-t border-gray-200 pt-4 text-sm leading-8 text-gray-600 dark:border-gray-700 dark:text-gray-300">
+            </AccordionTrigger>
+            <AccordionContent className="border-t border-border pt-4 text-sm leading-7 text-muted-foreground">
               {a}
-            </p>
-          </details>
+            </AccordionContent>
+          </AccordionItem>
         ))}
-      </div>
+      </Accordion>
     </PublicInfoPage>
   );
 }

@@ -1,5 +1,106 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--ds-background);
+  --color-foreground: var(--ds-foreground);
+  --color-card: var(--ds-card);
+  --color-card-foreground: var(--ds-card-foreground);
+  --color-popover: var(--ds-popover);
+  --color-popover-foreground: var(--ds-popover-foreground);
+  --color-primary: var(--ds-primary);
+  --color-primary-foreground: var(--ds-primary-foreground);
+  --color-secondary: var(--ds-secondary);
+  --color-secondary-foreground: var(--ds-secondary-foreground);
+  --color-muted: var(--ds-muted);
+  --color-muted-foreground: var(--ds-muted-foreground);
+  --color-accent: var(--ds-accent);
+  --color-accent-foreground: var(--ds-accent-foreground);
+  --color-destructive: var(--ds-destructive);
+  --color-destructive-foreground: var(--ds-destructive-foreground);
+  --color-border: var(--ds-border);
+  --color-input: var(--ds-input);
+  --color-ring: var(--ds-ring);
+  --color-brand: var(--ds-brand);
+  --color-brand-secondary: var(--ds-brand-secondary);
+  --color-brand-accent: var(--ds-brand-accent);
+  --color-success: var(--ds-success);
+  --color-success-foreground: var(--ds-success-foreground);
+  --color-success-soft: var(--ds-success-soft);
+  --color-warning: var(--ds-warning);
+  --color-warning-foreground: var(--ds-warning-foreground);
+  --color-warning-soft: var(--ds-warning-soft);
+  --color-info: var(--ds-info);
+  --color-info-foreground: var(--ds-info-foreground);
+}
+
+:root {
+  --ds-background: #f8fafc;
+  --ds-foreground: #0f172a;
+  --ds-card: #ffffff;
+  --ds-card-foreground: #0f172a;
+  --ds-popover: #ffffff;
+  --ds-popover-foreground: #0f172a;
+  --ds-primary: #1a659e;
+  --ds-primary-foreground: #ffffff;
+  --ds-secondary: #004e89;
+  --ds-secondary-foreground: #ffffff;
+  --ds-muted: #efefd0;
+  --ds-muted-foreground: #64748b;
+  --ds-accent: #f7c59f;
+  --ds-accent-foreground: #0f172a;
+  --ds-destructive: #dc2626;
+  --ds-destructive-foreground: #ffffff;
+  --ds-border: #e2e8f0;
+  --ds-input: #e2e8f0;
+  --ds-ring: #1a659e;
+  --ds-brand: #1a659e;
+  --ds-brand-secondary: #004e89;
+  --ds-brand-accent: #ff6b35;
+  --ds-success: #15803d;
+  --ds-success-foreground: #ffffff;
+  --ds-success-soft: #16a34a;
+  --ds-warning: #b45309;
+  --ds-warning-foreground: #ffffff;
+  --ds-warning-soft: #d97706;
+  --ds-info: #2563eb;
+  --ds-info-foreground: #ffffff;
+}
+
+.dark {
+  --ds-background: #101828;
+  --ds-foreground: #f8fafc;
+  --ds-card: #1e293b;
+  --ds-card-foreground: #f8fafc;
+  --ds-popover: #1e293b;
+  --ds-popover-foreground: #f8fafc;
+  --ds-primary: #1a659e;
+  --ds-primary-foreground: #ffffff;
+  --ds-secondary: #004e89;
+  --ds-secondary-foreground: #ffffff;
+  --ds-muted: #334155;
+  --ds-muted-foreground: #94a3b8;
+  --ds-accent: #334155;
+  --ds-accent-foreground: #f8fafc;
+  --ds-destructive: #dc2626;
+  --ds-destructive-foreground: #ffffff;
+  --ds-border: #334155;
+  --ds-input: #334155;
+  --ds-ring: #1a659e;
+  --ds-brand: #1a659e;
+  --ds-brand-secondary: #004e89;
+  --ds-brand-accent: #ff6b35;
+  --ds-success: #15803d;
+  --ds-success-foreground: #ffffff;
+  --ds-success-soft: #16a34a;
+  --ds-warning: #b45309;
+  --ds-warning-foreground: #ffffff;
+  --ds-warning-soft: #d97706;
+  --ds-info: #2563eb;
+  --ds-info-foreground: #ffffff;
+}
 
 :root {
   /* Existing values are preserved; semantic tokens reference the current UI. */
@@ -28,14 +129,14 @@ body {
 }
 
 html.dark body {
-  background-color: #101923;
+  background-color: var(--ds-background);
   background-image:
     radial-gradient(circle at top right, rgb(12 74 110 / 20%), transparent 24rem),
     radial-gradient(circle at bottom left, rgb(30 27 75 / 30%), transparent 30rem);
 }
 
-input,
-textarea,
+input:not([data-slot="input"]),
+textarea:not([data-slot="textarea"]),
 select {
   padding: 16px;
   background-color: var(--input-bg);
@@ -46,8 +147,8 @@ select {
   transition: all 0.3s ease-in;
 }
 
-input:focus,
-textarea:focus,
+input:not([data-slot="input"]):focus,
+textarea:not([data-slot="textarea"]):focus,
 select:focus {
   outline: none;
   box-shadow: 0 0 0 1px #0ea5e9;
@@ -101,4 +202,10 @@ select:focus {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media (max-width: 767px) {
+  body:has(#mobile-product-search[aria-hidden="false"]) .mobile-filter-sticky {
+    top: 128px;
+  }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
-import { X, Save } from "lucide-react";
+import { Save } from "lucide-react";
 import {
   addAddress,
   AddressActionState,
@@ -9,9 +9,19 @@ import {
 } from "@/actions/profileActions";
 import { useActionToast } from "@/hooks/useActionToast";
 import type { IAddress } from "@/models/User";
-import { IRAN_PROVINCES } from "@/data/iranLocations";
 import { e2p } from "@/utils/replaceNumbers";
 import PhoneNumberInput from "@/components/elements/PhoneNumberInput";
+import ProvinceCityFields from "@/components/elements/ProvinceCityFields";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface AddressFormModalProps {
   mode: "add" | "edit";
@@ -43,8 +53,6 @@ export default function AddressFormModal({
   const action = mode === "edit" ? updateAddress : addAddress;
   const [province, setProvince] = useState(address?.province ?? "");
   const [city, setCity] = useState(address?.city ?? "");
-  const cities =
-    IRAN_PROVINCES.find((item) => item.name === province)?.cities ?? [];
 
   const [state, formAction, isPending] = useActionState<
     AddressActionState,
@@ -60,18 +68,11 @@ export default function AddressFormModal({
   }, [state]);
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full max-w-lg p-6 relative">
-        <button
-          onClick={onClose}
-          className="absolute top-4 left-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <h3 className="text-lg font-bold dark:text-gray-200 mb-6">
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-5 sm:max-w-lg sm:p-6">
+        <DialogTitle className="mb-6 pe-10 text-lg font-bold">
           {mode === "edit" ? "ویرایش آدرس" : "افزودن آدرس جدید"}
-        </h3>
+        </DialogTitle>
 
         <form action={formAction} className="space-y-4">
           {mode === "edit" && (
@@ -86,29 +87,19 @@ export default function AddressFormModal({
             disabled={isPending}
           />
 
-          <div className="grid grid-cols-2 gap-3">
-            <SelectField
-              label="استان"
-              name="province"
-              value={province}
-              options={IRAN_PROVINCES.map(({ name }) => name)}
-              error={state?.errors?.province?.[0]}
-              disabled={isPending}
-              onChange={(value) => {
-                setProvince(value);
-                setCity("");
-              }}
-            />
-            <SelectField
-              label="شهرستان"
-              name="city"
-              value={city}
-              options={cities}
-              error={state?.errors?.city?.[0]}
-              disabled={isPending || !province}
-              onChange={setCity}
-            />
-          </div>
+          <ProvinceCityFields
+            province={province}
+            city={city}
+            className="grid grid-cols-2 gap-3"
+            disabled={isPending}
+            provinceError={state.errors?.province?.[0]}
+            cityError={state.errors?.city?.[0]}
+            onProvinceChange={(value) => {
+              setProvince(value);
+              setCity("");
+            }}
+            onCityChange={setCity}
+          />
 
           <FormField
             label="آدرس کامل"
@@ -135,80 +126,28 @@ export default function AddressFormModal({
             />
           </div>
 
-          <div className="flex gap-3 pt-2">
-            <button
+          <DialogFooter className="mt-2 flex-row justify-start">
+            <Button
               type="submit"
               disabled={isPending}
-              className="flex items-center gap-2 px-6 py-2.5 bg-sky-700 hover:bg-sky-600 text-white rounded-xl text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              className="min-h-11 gap-2 px-6 text-sm font-medium"
             >
               <Save className="w-4 h-4" />
               {isPending ? "در حال ذخیره..." : "ذخیره آدرس"}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
               onClick={onClose}
               disabled={isPending}
-              className="px-6 py-2.5 bg-gray-100 dark:bg-gray-700 dark:text-gray-200 rounded-xl text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition cursor-pointer"
+              variant="outline"
+              className="min-h-11 px-6 text-sm font-medium"
             >
               انصراف
-            </button>
-          </div>
+            </Button>
+          </DialogFooter>
         </form>
-      </div>
-    </div>
-  );
-}
-
-interface SelectFieldProps {
-  label: string;
-  name: string;
-  value: string;
-  options: readonly string[];
-  error?: string;
-  disabled?: boolean;
-  onChange: (value: string) => void;
-}
-
-function SelectField({
-  label,
-  name,
-  value,
-  options,
-  error,
-  disabled,
-  onChange,
-}: SelectFieldProps) {
-  const className = `disabled:opacity-60 w-full rounded-lg border px-3 py-2.5 bg-white dark:bg-gray-800 dark:text-gray-200 ${
-    error
-      ? "border-red-400 focus:ring-red-400"
-      : "border-gray-200 dark:border-gray-600 focus:ring-sky-500 focus:border-sky-500"
-  }`;
-
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label
-        htmlFor={name}
-        className={`text-sm font-medium ${error ? "text-red-500" : "text-gray-600 dark:text-gray-400"}`}
-      >
-        {error || label}
-      </label>
-      <select
-        id={name}
-        name={name}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-        className={className}
-        required
-      >
-        <option value="">{`انتخاب ${label}`}</option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -220,36 +159,36 @@ function FormField({
   disabled,
   as = "input",
 }: FormFieldProps) {
-  const className = `disabled:opacity-60 w-full ${
+  const className = `min-h-11 w-full disabled:opacity-60 ${
     error
-      ? "border-red-400 focus:ring-red-400"
-      : "border-gray-200 dark:border-gray-600 focus:ring-sky-500 focus:border-sky-500"
+      ? "border-destructive focus-visible:ring-destructive/20"
+      : "border-input bg-background text-foreground focus-visible:ring-ring"
   }`;
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label
+      <Label
         htmlFor={name}
-        className={`text-sm font-medium ${error ? "text-red-500" : "text-gray-600 dark:text-gray-400"}`}
+        className={`text-sm font-medium ${error ? "text-destructive" : "text-muted-foreground"}`}
       >
         {error || e2p(label)}
-      </label>
+      </Label>
       {as === "textarea" ? (
-        <textarea
+        <Textarea
           id={name}
           name={name}
           defaultValue={defaultValue}
           disabled={disabled}
           rows={2}
-          className={className}
+          className="min-h-20"
         />
       ) : (
-        <input
+        <Input
           id={name}
           name={name}
           defaultValue={defaultValue}
           disabled={disabled}
-          className={className}
+          className={`h-11 ${className}`}
         />
       )}
     </div>

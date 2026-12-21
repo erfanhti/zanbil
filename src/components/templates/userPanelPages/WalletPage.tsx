@@ -21,6 +21,10 @@ import {
   ChevronLeft,
   History,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface WalletPageProps {
   initialBalance: number;
@@ -35,27 +39,27 @@ const TYPE_MAP: Record<
 > = {
   charge: {
     label: "شارژ کیف پول",
-    color: "text-green-600 dark:text-green-400",
+    color: "text-success",
     sign: "+",
   },
   payment: {
     label: "پرداخت سفارش",
-    color: "text-red-600 dark:text-red-400",
+    color: "text-destructive",
     sign: "-",
   },
   refund: {
     label: "بازگشت وجه",
-    color: "text-green-600 dark:text-green-400",
+    color: "text-success",
     sign: "+",
   },
   admin_add: {
     label: "افزایش توسط ادمین",
-    color: "text-green-600 dark:text-green-400",
+    color: "text-success",
     sign: "+",
   },
   admin_deduct: {
     label: "کاهش توسط ادمین",
-    color: "text-red-600 dark:text-red-400",
+    color: "text-destructive",
     sign: "-",
   },
 };
@@ -147,30 +151,31 @@ export default function WalletPage({
   return (
     <div className="space-y-6">
       {/* هدر و موجودی */}
-      <div className="bg-linear-to-l from-sky-600 to-sky-800 rounded-2xl p-6 text-white">
+      <Card className="gap-0 border-primary/20 bg-primary p-6 text-primary-foreground shadow-sm">
         <div className="flex items-center gap-3 mb-2">
-          <div className="p-2.5 bg-white/15 rounded-xl backdrop-blur-sm">
+          <div className="rounded-lg bg-primary-foreground/15 p-2.5">
             <WalletIcon className="w-6 h-6" />
           </div>
           <h1 className="text-xl font-bold">کیف پول من</h1>
         </div>
-        <p className="text-sky-100 text-sm mb-1">موجودی فعلی</p>
+        <p className="mb-1 text-sm text-primary-foreground/75">موجودی فعلی</p>
         <p className="text-3xl font-black">{sp(initialBalance)} تومان</p>
-      </div>
+      </Card>
 
       {/* فرم شارژ */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6">
-        <h2 className="font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 mb-5">
-          <span className="w-1.5 h-6 bg-sky-500 rounded-full"></span>
+      <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
+        <h2 className="mb-5 flex items-center gap-2 font-bold text-foreground">
+          <span className="h-6 w-1.5 rounded-full bg-brand-accent"></span>
           شارژ کیف پول
         </h2>
 
         <form action={formAction} className="space-y-4">
           <div>
-            <label className="text-sm text-gray-600 dark:text-gray-400 mb-2 block">
+            <Label htmlFor="wallet-amount" className="mb-2 text-muted-foreground">
               مبلغ شارژ (تومان)
-            </label>
-            <input
+            </Label>
+            <Input
+              id="wallet-amount"
               type="number"
               name="amount"
               min="100000"
@@ -178,32 +183,33 @@ export default function WalletPage({
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="حداقل ۱۰۰,۰۰۰ تومان"
-              className="w-full"
+              className="min-h-11"
             />
             <InputError error={state?.errors?.amount} />
           </div>
 
           <div className="flex flex-wrap gap-2">
             {QUICK_AMOUNTS.map((q) => (
-              <button
+              <Button
                 key={q}
                 type="button"
                 onClick={() => setAmount(String(q))}
-                className={`px-4 py-2 rounded-xl text-sm font-medium border transition cursor-pointer ${
+                variant={amount === String(q) ? "default" : "outline"}
+                className={`min-h-11 rounded-lg px-4 text-sm font-medium ${
                   amount === String(q)
-                    ? "bg-sky-700 text-white border-sky-700"
-                    : "bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-sky-500"
+                    ? "border-primary"
+                    : "border-border text-muted-foreground"
                 }`}
               >
                 {sp(q)} تومان
-              </button>
+              </Button>
             ))}
           </div>
 
-          <button
+          <Button
             type="submit"
             disabled={isPending}
-            className="w-full bg-sky-700 hover:bg-sky-600 disabled:bg-gray-500 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+            className="min-h-11 w-full font-bold"
           >
             {isPending ? (
               <>
@@ -213,22 +219,22 @@ export default function WalletPage({
             ) : (
               "شارژ از طریق درگاه پرداخت"
             )}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
 
       {/* تاریخچه تراکنش‌ها */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6">
-        <h2 className="font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2 mb-5">
-          <History className="w-5 h-5 text-sky-500" />
+      <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
+        <h2 className="mb-5 flex flex-wrap items-center gap-2 font-bold text-foreground">
+          <History className="size-5 text-primary" />
           تاریخچه تراکنش‌ها
-          <span className="text-xs font-normal text-gray-400 bg-gray-100 dark:bg-gray-700 px-2 py-0.5 rounded-full">
+          <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-normal text-muted-foreground">
             {e2p(transactionsData.total)} تراکنش
           </span>
         </h2>
 
         {transactions.length === 0 ? (
-          <p className="text-sm text-gray-400 text-center py-10">
+          <p className="py-10 text-center text-sm text-muted-foreground">
             هنوز تراکنشی در کیف پول شما ثبت نشده است
           </p>
         ) : (
@@ -236,45 +242,45 @@ export default function WalletPage({
             {transactions.map((t) => {
               const info = TYPE_MAP[t.type] || {
                 label: t.type,
-                color: "text-gray-600",
+                color: "text-muted-foreground",
                 sign: "",
               };
               const isPositive = info.sign === "+";
               return (
                 <div
                   key={t._id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/40 p-3"
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                      className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${
                         isPositive
-                          ? "bg-green-100 dark:bg-green-900/30"
-                          : "bg-red-100 dark:bg-red-900/30"
+                          ? "bg-success/10"
+                          : "bg-destructive/10"
                       }`}
                     >
                       {isPositive ? (
                         <ArrowUpCircle
                           size={18}
-                          className="text-green-600 dark:text-green-400"
+                          className="text-success"
                         />
                       ) : (
                         <ArrowDownCircle
                           size={18}
-                          className="text-red-600 dark:text-red-400"
+                          className="text-destructive"
                         />
                       )}
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-gray-800 dark:text-gray-200">
+                      <p className="text-sm font-bold text-foreground">
                         {info.label}
                       </p>
                       {t.description && (
-                        <p className="text-xs text-gray-400 mt-0.5">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                           {t.description}
                         </p>
                       )}
-                      <p className="text-xs text-gray-400 mt-0.5">
+                      <p className="mt-0.5 text-xs text-muted-foreground">
                         {t.createdAt &&
                           e2p(
                             new Date(t.createdAt).toLocaleDateString("fa-IR"),
@@ -282,7 +288,7 @@ export default function WalletPage({
                       </p>
                     </div>
                   </div>
-                  <span className={`font-bold text-sm ${info.color}`}>
+                  <span className={`shrink-0 text-sm font-bold ${info.color}`}>
                     {info.sign} {sp(t.amount)} تومان
                   </span>
                 </div>
@@ -292,29 +298,35 @@ export default function WalletPage({
         )}
 
         {totalPages > 1 && (
-          <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-            <p className="text-xs text-gray-400">
+          <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
+            <p className="text-xs text-muted-foreground">
               صفحه {e2p(page)} از {e2p(totalPages)}
             </p>
             <div className="flex items-center gap-2">
-              <button
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
                 disabled={page <= 1 || isListPending}
                 onClick={() => fetchPage(page - 1)}
-                className="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+                className="size-11 rounded-lg"
               >
                 <ChevronRight size={14} />
-              </button>
-              <button
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
                 disabled={page >= totalPages || isListPending}
                 onClick={() => fetchPage(page + 1)}
-                className="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition"
+                className="size-11 rounded-lg"
               >
                 <ChevronLeft size={14} />
-              </button>
+              </Button>
             </div>
           </div>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

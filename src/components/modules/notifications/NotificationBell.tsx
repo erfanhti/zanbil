@@ -5,6 +5,8 @@ import { e2p } from "@/utils/replaceNumbers";
 import { Bell } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 interface NotificationBellProps {
   isAdmin?: boolean;
@@ -46,17 +48,26 @@ export default function NotificationBell({ isAdmin = false }: NotificationBellPr
     };
   }, []);
   return (
-    <Link
-      href={isAdmin ? "/panel/notifications" : "/dashboard/notifications"}
-      aria-label="اعلان‌ها"
-      className="group relative rounded-2xl p-2.5 shadow-md text-sky-600 dark:text-sky-400 hover:text-white hover:bg-sky-600 bg-sky-50 dark:bg-sky-950/60 transition"
+    <Button
+      asChild
+      variant="outline"
+      size="icon"
+      className="relative size-11 rounded-lg border-border bg-muted/40 text-muted-foreground shadow-none transition-colors hover:bg-accent hover:text-accent-foreground"
     >
-      <Bell className="transition-colors" strokeWidth={1.5} />
-      {count > 0 && (
-        <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-red-500 px-1 text-center text-[12px] font-bold leading-5 text-white shadow-sm">
-          {count > 99 ? "۹۹+" : e2p(count)}
-        </span>
-      )}
-    </Link>
+      <Link
+        href={isAdmin ? "/panel/notifications" : "/dashboard/notifications"}
+        aria-label="اعلان‌ها"
+      >
+        <Bell className="size-5" strokeWidth={1.5} />
+        {count > 0 && (
+          <Badge
+            variant="destructive"
+            className="absolute -right-1 -top-1 min-w-5 px-1 text-center text-[12px] leading-5"
+          >
+            {count > 99 ? "۹۹+" : e2p(count)}
+          </Badge>
+        )}
+      </Link>
+    </Button>
   );
 }

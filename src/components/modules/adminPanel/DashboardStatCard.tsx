@@ -24,9 +24,9 @@ export default function StatCard({
   const isPositive = growth !== undefined && growth >= 0;
 
   return (
-    <div className="min-w-0 bg-white dark:bg-gray-800 p-3 sm:p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col gap-3">
+    <div className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-card p-4 text-card-foreground shadow-[0_4px_12px_rgb(15_23_42_/_0.12)] dark:shadow-none sm:p-6">
       <div className="flex min-w-0 items-start justify-between gap-2">
-        <div className={`shrink-0 p-2 sm:p-3 rounded-xl ${iconBg} dark:bg-gray-700`}>
+        <div className={`shrink-0 rounded-lg p-2 sm:p-3 ${iconBg} dark:bg-muted`}>
           {icon}
         </div>
         <div className="flex min-w-0 flex-wrap items-start justify-end gap-1">
@@ -43,15 +43,15 @@ export default function StatCard({
             </span>
           )}
           {subtitle && (
-            <p className="min-w-0 wrap-break-word text-left text-xs text-gray-400 dark:text-gray-500 mt-1 sm:text-right">
+            <p className="mt-1 min-w-0 wrap-break-word text-left text-xs text-muted-foreground sm:text-right">
               {subtitle}
             </p>
           )}
         </div>
       </div>
       <div className="flex min-w-0 flex-col items-start gap-1">
-        <p className="min-w-0 wrap-break-word text-xs sm:text-sm text-gray-500 dark:text-gray-400">{title} :</p>
-        <h3 className="min-w-0 whitespace-nowrap text-base sm:text-2xl font-black text-gray-800 dark:text-gray-200">
+        <p className="min-w-0 wrap-break-word text-sm text-muted-foreground">{title}:</p>
+        <h3 className="min-w-0 whitespace-nowrap text-lg font-bold text-foreground sm:text-2xl">
           {value}
         </h3>
       </div>

@@ -3,6 +3,9 @@
 import { ChevronDown, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 export interface CategoryComboboxItem {
   _id: string;
@@ -119,7 +122,10 @@ function CategoryCombobox({
       if (!button) return;
 
       const rect = button.getBoundingClientRect();
-      const desiredHeight = Math.min(320, 52 + (filteredOptions.length + 1) * 40);
+      const desiredHeight = Math.min(
+        320,
+        52 + (filteredOptions.length + 1) * 40,
+      );
       const spaceBelow = window.innerHeight - rect.bottom - 8;
       const spaceAbove = rect.top - 8;
       const openAbove = spaceBelow < desiredHeight && spaceAbove > spaceBelow;
@@ -128,7 +134,9 @@ function CategoryCombobox({
 
       setMenuPosition({
         rect,
-        top: openAbove ? Math.max(8, rect.top - maxHeight - 4) : rect.bottom + 4,
+        top: openAbove
+          ? Math.max(8, rect.top - maxHeight - 4)
+          : rect.bottom + 4,
         maxHeight,
       });
     };
@@ -151,11 +159,11 @@ function CategoryCombobox({
   return (
     <div
       ref={rootRef}
-      className={`relative flex flex-col gap-1 ${isOpen ? "z-50" : "z-0"} ${className}`}
+      className={cn("relative flex min-w-0 flex-col gap-1", className)}
       dir="rtl"
     >
       {label && (
-        <label htmlFor={id} className="text-sm font-medium dark:text-gray-300">
+        <label htmlFor={id} className="text-sm font-medium text-foreground">
           {label}
         </label>
       )}
@@ -164,87 +172,116 @@ function CategoryCombobox({
         id={id}
         type="button"
         onClick={() => setIsOpen((open) => !open)}
-        className="flex w-full items-center justify-between rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-right text-sm font-medium text-gray-800 outline-none transition-all focus:ring-1 focus:ring-sky-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
-
+        className="flex h-10! w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 text-right text-base font-medium text-foreground outline-none transition-colors hover:border-ring focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={`${id}-listbox`}
       >
         <span
-          className={
-            selectedOption
-              ? "text-gray-800 dark:text-gray-100"
-              : "text-gray-600 dark:text-gray-300"
-          }
+          className={cn(
+            "min-w-0 truncate",
+            selectedOption ? "text-foreground" : "text-muted-foreground",
+          )}
         >
           {selectedOption?.path ?? emptyLabel}
         </span>
-        <span className="text-gray-500 dark:text-gray-300">
-          <ChevronDown />
+        <span className="shrink-0 text-muted-foreground">
+          <ChevronDown className="size-4" />
         </span>
       </button>
 
-      {isOpen && menuPosition && typeof document !== "undefined" && createPortal(
-        <div
-          ref={menuRef}
-          className="fixed z-120 w-full rounded-lg border border-gray-200 bg-white p-2 shadow-xl dark:border-gray-600 dark:bg-gray-800"
-          style={{
-            left: menuPosition.rect.left,
-            top: menuPosition.top,
-            width: menuPosition.rect.width,
-            maxHeight: menuPosition.maxHeight,
-          }}
-        >
-          <div className="relative">
-            <input
-              autoFocus
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={placeholder}
-              className="mb-2 w-full rounded-md border border-gray-200 bg-gray-50 p-2 text-sm outline-none focus:border-sky-500 dark:border-gray-600 dark:bg-gray-700! dark:text-white"
-            />
-            {query && (
-              <X
-                onClick={() => setQuery("")}
-                size={18}
-                className="absolute left-2 top-4 text-gray-500 dark:text-gray-300 cursor-pointer"
+      {isOpen &&
+        menuPosition &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            ref={menuRef}
+            className="fixed z-120 rounded-lg border border-border bg-popover p-2 text-popover-foreground shadow-[0_8px_24px_rgb(15_23_42/0.16)]"
+            style={{
+              left: menuPosition.rect.left,
+              top: menuPosition.top,
+              width: menuPosition.rect.width,
+              maxHeight: menuPosition.maxHeight,
+            }}
+          >
+            <div className="relative">
+              <Input
+                autoFocus
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={placeholder}
+                aria-label={placeholder}
+                className="mb-2 h-10 pe-3 ps-10"
               />
-            )}
-          </div>
-          <div className="max-h-60 overflow-y-auto" role="listbox">
-            <button
-              type="button"
-              onClick={() => selectCategory("")}
-              className="w-full rounded-md p-2 text-right text-sm text-gray-500 hover:bg-sky-50 dark:text-gray-300 dark:hover:bg-gray-700"
+              {query && (
+                <Button
+                  type="button"
+                  size="icon-xs"
+                  variant="ghost"
+                  aria-label="پاک کردن جست‌وجوی دسته‌بندی"
+                  onClick={() => setQuery("")}
+                  className="absolute left-1 top-1"
+                >
+                  <X />
+                </Button>
+              )}
+            </div>
+            <div
+              id={`${id}-listbox`}
+              className="max-h-60 overflow-y-auto"
+              role="listbox"
+              aria-label={label ?? "دسته‌بندی‌ها"}
+              aria-activedescendant={
+                selectedValue
+                  ? `${id}-option-${selectedValue}`
+                  : `${id}-option-empty`
+              }
             >
-              {emptyLabel}
-            </button>
-            {filteredOptions.map((option) => (
               <button
-                key={option._id}
                 type="button"
-                onClick={() => selectCategory(option._id)}
-                className={`block w-full rounded-md p-2 text-right text-sm hover:bg-sky-50 dark:hover:bg-gray-700 ${selectedValue === option._id ? "bg-sky-100 font-bold text-sky-700 dark:bg-sky-900/50 dark:text-sky-300" : "text-gray-700 dark:text-gray-200"}`}
+                onClick={() => selectCategory("")}
+                id={`${id}-option-empty`}
+                role="option"
+                aria-selected={!selectedValue}
+                className="w-full rounded-md p-2 text-right text-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground"
               >
-                <span className="text-gray-400">
-                  {"— ".repeat(option.level)}
-                </span>
-                {option.name}
-                {query && (
-                  <span className="mr-2 text-xs text-gray-400">
-                    ({option.path})
-                  </span>
-                )}
+                {emptyLabel}
               </button>
-            ))}
-            {filteredOptions.length === 0 && (
-              <p className="p-3 text-center text-sm text-gray-400">
-                دسته‌بندی‌ای پیدا نشد
-              </p>
-            )}
-          </div>
-        </div>,
-        document.body,
-      )}
+              {filteredOptions.map((option) => (
+                <button
+                  key={option._id}
+                  type="button"
+                  onClick={() => selectCategory(option._id)}
+                  id={`${id}-option-${option._id}`}
+                  role="option"
+                  aria-selected={selectedValue === option._id}
+                  className={cn(
+                    "block w-full rounded-md p-2 text-right text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground",
+                    selectedValue === option._id
+                      ? "bg-primary/10 font-bold text-primary"
+                      : "text-foreground",
+                  )}
+                >
+                  <span className="text-muted-foreground">
+                    {"— ".repeat(option.level)}
+                  </span>
+                  {option.name}
+                  {query && (
+                    <span className="mr-2 text-xs text-muted-foreground">
+                      ({option.path})
+                    </span>
+                  )}
+                </button>
+              ))}
+              {filteredOptions.length === 0 && (
+                <p className="p-3 text-center text-sm text-muted-foreground">
+                  دسته‌بندی‌ای پیدا نشد
+                </p>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

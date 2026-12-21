@@ -7,6 +7,7 @@ import { CartContext } from "@/context/CartContext";
 import { Loader2, ShoppingCart } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { Button } from "@/components/ui/button";
 
 interface AddToCartButtonProps {
   productId: string;
@@ -54,30 +55,26 @@ function AddToCartButton({
   return (
     <>
       {stock === 0 ? (
-        <button className="w-full bg-gray-100 dark:bg-gray-700 text-gray-400 p-4 rounded-xl font-bold transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden">
+        <Button variant="secondary" className="h-auto w-full gap-2 overflow-hidden rounded-lg bg-muted p-4 font-bold text-muted-foreground hover:bg-muted hover:text-muted-foreground">
           محصول ناموجود است
-        </button>
+        </Button>
       ) : (
-        <button
+        <Button
           onClick={addHandler}
           disabled={isPending}
-          className={`
-            w-full p-4 rounded-xl font-bold transition-all duration-300
-            flex items-center justify-center gap-2 cursor-pointer
-            ${
-              isPending
-                ? "bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed"
-                : "bg-sky-700 hover:bg-sky-600 text-white active:scale-95"
-            }
-          `}
+          className={`h-auto w-full gap-2 rounded-lg p-4 font-bold transition-colors duration-200 motion-reduce:transition-none ${
+            isPending
+              ? "cursor-not-allowed bg-muted text-muted-foreground hover:bg-muted hover:text-muted-foreground"
+              : "bg-primary text-primary-foreground hover:bg-brand-secondary hover:text-primary-foreground"
+          }`}
         >
           {isPending ? (
-            <Loader2 size={20} className="animate-spin" />
+            <Loader2 size={20} className="animate-spin motion-reduce:animate-none" />
           ) : (
-            <ShoppingCart size={20} />
+            <ShoppingCart size={20} aria-hidden="true" />
           )}
           <span>{isPending ? "در حال پردازش..." : "افزودن به سبد خرید"}</span>
-        </button>
+        </Button>
       )}
     </>
   );

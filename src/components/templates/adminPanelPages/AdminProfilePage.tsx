@@ -11,11 +11,22 @@ import {
   type ProfileActionState,
 } from "@/actions/profileActions";
 import { useActionToast } from "@/hooks/useActionToast";
-import { IRAN_PROVINCES } from "@/data/iranLocations";
 import PhoneNumberInput from "@/components/elements/PhoneNumberInput";
+import ProvinceCityFields from "@/components/elements/ProvinceCityFields";
 import InputError from "@/components/elements/InputError";
 import toast from "react-hot-toast";
 import { e2p } from "@/utils/replaceNumbers";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface AdminProfilePageProps {
   user: IUser;
@@ -39,8 +50,6 @@ export default function AdminProfilePage({ user }: AdminProfilePageProps) {
   const { update } = useSession();
   const [province, setProvince] = useState(user.province ?? "");
   const [city, setCity] = useState(user.city ?? "");
-  const cities =
-    IRAN_PROVINCES.find((item) => item.name === province)?.cities ?? [];
 
   const [profileState, profileAction, isProfilePending] = useActionState<
     ProfileActionState,
@@ -100,18 +109,18 @@ export default function AdminProfilePage({ user }: AdminProfilePageProps) {
   return (
     <div className="space-y-6" dir="rtl">
       <header>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-foreground">
           حساب کاربری ادمین
         </h1>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-2 text-sm text-muted-foreground">
           اطلاعات شخصی و امنیت حساب خود را مدیریت کنید.
         </p>
       </header>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-          <h2 className="mb-6 flex items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
-            <UserRound className="h-5 w-5 text-sky-600" /> اطلاعات شخصی
+        <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
+          <h2 className="mb-6 flex items-center gap-2 text-lg font-bold text-foreground">
+            <UserRound className="size-5 text-primary" /> اطلاعات شخصی
           </h2>
           <form action={handleProfileSubmit} className="space-y-4">
             <div className="space-y-2">
@@ -147,29 +156,18 @@ export default function AdminProfilePage({ user }: AdminProfilePageProps) {
                 error={profileState.errors?.nationalCode}
               />
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <SelectField
-                label="استان"
-                name="province"
-                value={province}
-                options={IRAN_PROVINCES.map((item) => item.name)}
-                disabled={isProfilePending}
-                onChange={(value) => {
-                  setProvince(value);
-                  setCity("");
-                }}
-                error={profileState.errors?.province}
-              />
-              <SelectField
-                label="شهرستان"
-                name="city"
-                value={city}
-                options={cities}
-                disabled={isProfilePending || !province}
-                onChange={setCity}
-                error={profileState.errors?.city}
-              />
-            </div>
+            <ProvinceCityFields
+              province={province}
+              city={city}
+              disabled={isProfilePending}
+              provinceError={profileState.errors?.province?.[0]}
+              cityError={profileState.errors?.city?.[0]}
+              onProvinceChange={(value) => {
+                setProvince(value);
+                setCity("");
+              }}
+              onCityChange={setCity}
+            />
             <div className="space-y-2">
               <PhoneNumberInput
                 defaultValue={user.phoneNumber ?? ""}
@@ -179,45 +177,47 @@ export default function AdminProfilePage({ user }: AdminProfilePageProps) {
               <InputError error={profileState.errors?.phoneNumber} />
             </div>
             <div className="space-y-1.5">
-              <label
+              <Label
                 htmlFor="gender"
-                className="text-sm font-medium text-gray-600 dark:text-gray-400"
+                className="text-muted-foreground"
               >
                 جنسیت
-              </label>
-              <select
-                id="gender"
+              </Label>
+              <Select
                 name="gender"
-                defaultValue={user.gender ?? ""}
+                defaultValue={user.gender || undefined}
                 disabled={isProfilePending}
-                className="w-full"
               >
-                <option value="">انتخاب نشده</option>
-                <option value="male">مرد</option>
-                <option value="female">زن</option>
-                <option value="other">سایر</option>
-              </select>
+                <SelectTrigger id="gender" className="min-h-11">
+                  <SelectValue placeholder="انتخاب نشده" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="male">مرد</SelectItem>
+                  <SelectItem value="female">زن</SelectItem>
+                  <SelectItem value="other">سایر</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
-            <p className="pt-1 text-xs text-gray-400">
+            <p className="pt-1 text-xs text-muted-foreground">
               عضویت از:{" "}
               {e2p(new Date(user.createdAt).toLocaleDateString("fa-IR"))}
             </p>
-            <button
+            <Button
               type="submit"
               disabled={isProfilePending}
-              className="flex items-center gap-2 rounded-xl bg-sky-700 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="min-h-11 gap-2 px-5 text-sm font-medium"
             >
               <Save className="h-4 w-4" />{" "}
               {isProfilePending ? "در حال ذخیره..." : "ذخیره تغییرات"}
-            </button>
+            </Button>
           </form>
-        </section>
+        </Card>
 
-        <section className="h-fit rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-          <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
-            <KeyRound className="h-5 w-5 text-orange-500" /> تغییر رمز عبور
+        <Card className="h-fit gap-0 border-border p-4 shadow-sm sm:p-6">
+          <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-foreground">
+            <KeyRound className="size-5 text-primary" /> تغییر رمز عبور
           </h2>
-          <p className="mb-6 text-sm text-gray-500 dark:text-gray-400">
+          <p className="mb-6 text-sm text-muted-foreground">
             برای امنیت حساب، رمز فعلی را برای ثبت رمز جدید وارد کنید.
           </p>
           <form action={passwordAction} className="space-y-4">
@@ -251,16 +251,16 @@ export default function AdminProfilePage({ user }: AdminProfilePageProps) {
                 error={passwordState.errors?.confirmPassword}
               />
             </div>
-            <button
+            <Button
               type="submit"
               disabled={isPasswordPending}
-              className="flex items-center gap-2 rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="min-h-11 gap-2 px-5 text-sm font-medium"
             >
               <KeyRound className="h-4 w-4" />{" "}
               {isPasswordPending ? "در حال تغییر..." : "تغییر رمز عبور"}
-            </button>
+            </Button>
           </form>
-        </section>
+        </Card>
       </div>
     </div>
   );
@@ -296,13 +296,13 @@ function Field({
   const hasError = Boolean(error?.length);
   return (
     <>
-      <label
+      <Label
         htmlFor={name}
-        className={`text-sm font-medium ${hasError ? "text-red-500" : "text-gray-600 dark:text-gray-400"}`}
+        className={hasError ? "text-destructive" : "text-muted-foreground"}
       >
         {error?.[0] ?? label}
-      </label>
-      <input
+      </Label>
+      <Input
         id={name}
         name={name}
         type={type}
@@ -314,58 +314,10 @@ function Field({
         maxLength={maxLength}
         onChange={onChange}
         aria-invalid={hasError}
-        className={`w-full ${hasError ? "border-red-400 focus:border-red-500 focus:ring-red-500/20" : ""}`}
+        className={`min-h-11 ${hasError ? "border-destructive focus-visible:ring-destructive/20" : ""}`}
       />
       <InputError error={error} />
     </>
-  );
-}
-
-interface SelectFieldProps {
-  label: string;
-  name: string;
-  value: string;
-  options: readonly string[];
-  disabled: boolean;
-  error?: string[];
-  onChange: (value: string) => void;
-}
-
-function SelectField({
-  label,
-  name,
-  value,
-  options,
-  disabled,
-  error,
-  onChange,
-}: SelectFieldProps) {
-  const hasError = Boolean(error?.length);
-  return (
-    <div className="space-y-2">
-      <label
-        htmlFor={name}
-        className={`text-sm font-medium ${hasError ? "text-red-500" : "text-gray-600 dark:text-gray-400"}`}
-      >
-        {error?.[0] ?? label}
-      </label>
-      <select
-        id={name}
-        name={name}
-        value={value}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value)}
-        aria-invalid={hasError}
-        className={`w-full ${hasError ? "border-red-400 focus:border-red-500 focus:ring-red-500/20" : ""}`}
-      >
-        <option value="">انتخاب {label}</option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
-          </option>
-        ))}
-      </select>
-    </div>
   );
 }
 

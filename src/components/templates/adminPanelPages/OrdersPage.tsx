@@ -3,11 +3,42 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useRef } from "react";
 import Link from "next/link";
-import { FileSearchCorner, Search } from "lucide-react";
+import { FileSearchCorner, Info, MoreHorizontal, Search } from "lucide-react";
 
 import { e2p, sp, p2e } from "@/utils/replaceNumbers";
 import Pagination from "@/components/modules/Pagination";
 import type { IOrder, OrderStatus } from "@/models/Order";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 // ─────────────────────────────────────────────
 // Types
@@ -35,7 +66,7 @@ interface OrderPageProps {
 
 interface StatusConfig {
   label: string;
-  color: string;
+  variant: "warning" | "info" | "secondary" | "success" | "destructive";
 }
 
 type PaymentStatus = IOrder["paymentStatus"];
@@ -47,71 +78,64 @@ type PaymentStatus = IOrder["paymentStatus"];
 const STATUS_MAP = {
   pending: {
     label: "در انتظار تایید",
-    color:
-      "bg-yellow-100! text-yellow-700! dark:bg-yellow-900/80! dark:text-yellow-200!",
+    variant: "warning",
   },
 
   confirmed: {
     label: "تایید شده",
-    color:
-      "bg-blue-100! text-blue-700! dark:bg-blue-900/80! dark:text-blue-200!",
+    variant: "info",
   },
 
   processing: {
     label: "در حال پردازش",
-    color:
-      "bg-purple-100! text-purple-700! dark:bg-purple-900/80! dark:text-purple-200!",
+    variant: "secondary",
   },
 
   shipped: {
     label: "ارسال شده",
-    color: "bg-sky-100! text-sky-700! dark:bg-sky-900/80! dark:text-sky-200!",
+    variant: "info",
   },
 
   delivered: {
     label: "تحویل داده شده",
-    color:
-      "bg-green-100! text-green-700! dark:bg-green-900/80! dark:text-green-200!",
+    variant: "success",
   },
 
   cancelled: {
     label: "لغو شده",
-    color: "bg-red-100! text-red-700! dark:bg-red-900/80! dark:text-red-200!",
+    variant: "destructive",
   },
 } satisfies Record<OrderStatus, StatusConfig>;
 
 const PAYMENT_STATUS_MAP = {
   pending: {
     label: "در انتظار پرداخت",
-    color:
-      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-300",
+    variant: "warning",
   },
 
   verifying: {
     label: "در حال بررسی پرداخت",
-    color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+    variant: "info",
   },
 
   paid: {
     label: "پرداخت شده",
-    color:
-      "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
+    variant: "success",
   },
 
   failed: {
     label: "ناموفق",
-    color: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
+    variant: "destructive",
   },
 
   refunded: {
     label: "عودت به کیف پول کاربر",
-    color: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300",
+    variant: "secondary",
   },
 
   needs_review: {
     label: "نیازمند بررسی",
-    color:
-      "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
+    variant: "warning",
   },
 } satisfies Record<PaymentStatus, StatusConfig>;
 
@@ -178,72 +202,76 @@ export default function OrdersPage({
   // ─────────────────────────────────────────
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-6 max-md:p-4 shadow-md dark:border-gray-800 dark:bg-gray-800">
+    <Card className="gap-0 border-border p-0 shadow-sm">
       {/* Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-3 text-xl font-bold text-gray-800 dark:text-gray-300">
-          <span className="h-8 w-2 rounded-full bg-sky-500" />
-          مدیریت سفارشات
-        </h2>
+      <CardHeader className="flex-row flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/30 p-4 sm:p-6">
+        <div>
+          <CardTitle className="flex items-center gap-3 text-xl font-bold text-foreground">
+            <span className="h-8 w-2 rounded-full bg-brand-accent" />
+            مدیریت سفارشات
+          </CardTitle>
+          <CardDescription className="mt-1">
+            بررسی و مدیریت سفارش‌های فروشگاه
+          </CardDescription>
+        </div>
 
-        <span className="rounded-lg border border-gray-100 bg-gray-50 px-4 py-2 text-sm text-gray-500 dark:border-gray-700 dark:bg-gray-700 dark:text-gray-300">
+        <Badge variant="secondary" className="h-8 px-3 text-sm">
           تعداد کل: {e2p(totalOrders)} سفارش
-        </span>
-      </div>
+        </Badge>
+      </CardHeader>
 
-      {/* Status Filter */}
-      <div className="mb-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => updateParam("status", "")}
-          className={`cursor-pointer rounded-xl border px-4 py-2 text-sm font-medium transition-all ${
-            currentStatus === ""
-              ? "border-sky-700 bg-sky-700 text-white"
-              : "border-gray-200 bg-gray-50 text-gray-600 hover:border-sky-600 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400"
-          }`}
-        >
-          همه
-        </button>
+      <CardContent className="gap-4 p-4 sm:p-6">
+        {/* Status Filter */}
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            onClick={() => updateParam("status", "")}
+            variant={currentStatus === "" ? "default" : "outline"}
+            className="min-h-11"
+            aria-pressed={currentStatus === ""}
+          >
+            همه
+          </Button>
 
-        {(Object.entries(STATUS_MAP) as [OrderStatus, StatusConfig][]).map(
-          ([status, config]) => (
-            <button
-              key={status}
-              type="button"
-              onClick={() => updateParam("status", status)}
-              className={`cursor-pointer rounded-xl border px-4 py-2 text-sm font-medium transition-all ${
-                currentStatus === status
-                  ? "border-sky-700 bg-sky-700 text-white"
-                  : "border-gray-200 bg-gray-50 text-gray-600 hover:border-sky-600 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400"
-              }`}
-            >
-              {config.label}
-            </button>
-          ),
-        )}
-      </div>
+          {(Object.entries(STATUS_MAP) as [OrderStatus, StatusConfig][]).map(
+            ([status, config]) => (
+              <Button
+                key={status}
+                type="button"
+                onClick={() => updateParam("status", status)}
+                variant={currentStatus === status ? "default" : "outline"}
+                className="min-h-11"
+                aria-pressed={currentStatus === status}
+              >
+                {config.label}
+              </Button>
+            ),
+          )}
+        </div>
 
       {/* Search */}
-      <div className="mb-6 flex gap-3 justify-between">
-        <input
+      <div className="flex flex-wrap justify-between gap-3">
+        <Input
           ref={searchRef}
           type="text"
           defaultValue={currentSearch}
           placeholder="جستجو با شماره سفارش، نام یا شماره تلفن..."
           onKeyDown={handleSearchKeyDown}
-          className="max-md:text-sm w-full"
+          className="min-h-11 min-w-48 flex-1"
         />
 
-        <button
+        <Button
           type="button"
           onClick={handleSearch}
-          className="cursor-pointer rounded-xl bg-sky-700 p-3 text-sm text-white transition-all hover:bg-sky-600"
+          size="icon"
+          className="size-11"
+          aria-label="جستجوی سفارش‌ها"
         >
-          <Search />
-        </button>
+          <Search className="size-4" />
+        </Button>
 
         {currentSearch && (
-          <button
+          <Button
             type="button"
             onClick={() => {
               updateParam("search", "");
@@ -252,30 +280,32 @@ export default function OrdersPage({
                 searchRef.current.value = "";
               }
             }}
-            className="cursor-pointer rounded-xl border border-gray-200 px-4 py-2 text-sm text-gray-500 transition-all hover:border-red-400 hover:text-red-500 dark:border-gray-600"
+            variant="outline"
+            size="sm"
+            className="min-h-11"
           >
             پاک کردن
-          </button>
+          </Button>
         )}
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-md dark:border-gray-700">
-        <table className="w-full whitespace-nowrap text-right text-sm text-gray-600 dark:text-gray-300">
-          <thead className="border-b border-gray-200 bg-gray-200/70 text-gray-800 dark:border-gray-700 dark:bg-gray-700 dark:text-gray-300">
-            <tr className="[&_th]:px-4 [&_th]:py-5 [&_th]:text-center [&_th]:font-semibold">
-              <th className="w-12">#</th>
-              <th>شماره سفارش</th>
-              <th>خریدار</th>
-              <th>مبلغ کل</th>
-              <th>وضعیت سفارش</th>
-              <th>وضعیت پرداخت</th>
-              <th>تاریخ ثبت</th>
-              <th>عملیات</th>
-            </tr>
-          </thead>
+      {/* Desktop table */}
+      <div className="hidden overflow-hidden rounded-lg border border-border md:block">
+        <Table className="text-right">
+          <TableHeader className="bg-muted/50">
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="w-12 text-center">#</TableHead>
+              <TableHead className="text-center">شماره سفارش</TableHead>
+              <TableHead className="text-center">خریدار</TableHead>
+              <TableHead className="text-center">مبلغ کل</TableHead>
+              <TableHead className="text-center">وضعیت سفارش</TableHead>
+              <TableHead className="text-center">وضعیت پرداخت</TableHead>
+              <TableHead className="text-center">تاریخ ثبت</TableHead>
+              <TableHead className="text-center">عملیات</TableHead>
+            </TableRow>
+          </TableHeader>
 
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+          <TableBody>
             {orders.map((order, index) => {
               const rowNumber = index + 1 + (currentPage - 1) * 10;
 
@@ -284,100 +314,220 @@ export default function OrdersPage({
               const paymentConfig = PAYMENT_STATUS_MAP[order.paymentStatus];
 
               return (
-                <tr
+                <TableRow
                   key={order._id}
-                  className="transition-colors duration-200 hover:bg-blue-50/40 dark:hover:bg-gray-600/30 [&_td]:px-4 [&_td]:py-4 [&_td]:text-center"
+                  className="[&_td]:py-4 [&_td]:text-center"
                 >
                   {/* Number */}
-                  <td>
-                    <div className="font-medium text-gray-800 dark:text-gray-300">
+                  <TableCell>
+                    <div className="font-medium text-foreground">
                       {e2p(rowNumber)}
                     </div>
-                  </td>
+                  </TableCell>
 
                   {/* Order Number */}
-                  <td>
-                    <span className="font-mono text-sm text-gray-600 dark:text-gray-400">
+                  <TableCell>
+                    <span className="font-mono text-sm text-muted-foreground">
                       {order.orderNumber}
                     </span>
-                  </td>
+                  </TableCell>
 
                   {/* Buyer */}
-                  <td>
-                    <div className="font-medium text-gray-800 dark:text-gray-300">
+                  <TableCell>
+                    <div className="font-medium text-foreground">
                       {order.userId?.name || "کاربر حذف‌شده"}
                     </div>
 
-                    <div className="mt-0.5 text-sm text-gray-400">
+                    <div className="mt-0.5 text-sm text-muted-foreground">
                       {e2p(order.shippingAddress.phoneNumber)}
                     </div>
-                  </td>
+                  </TableCell>
 
                   {/* Total Price */}
-                  <td>
-                    <span className="font-bold text-gray-800 dark:text-gray-300">
+                  <TableCell>
+                    <span className="font-bold text-foreground">
                       {sp(order.totalPrice)} تومان
                     </span>
-                  </td>
+                  </TableCell>
 
                   {/* Order Status */}
-                  <td>
-                    <span
-                      className={`rounded-lg px-2.5 py-1 text-xs font-bold ${statusConfig.color}`}
-                    >
+                  <TableCell>
+                    <Badge variant={statusConfig.variant}>
                       {statusConfig.label}
-                    </span>
-                  </td>
+                    </Badge>
+                  </TableCell>
 
                   {/* Payment Status */}
-                  <td>
-                    <span
-                      className={`rounded-lg px-2.5 py-1 text-xs font-bold ${paymentConfig.color}`}
-                    >
+                  <TableCell>
+                    <Badge variant={paymentConfig.variant}>
                       {paymentConfig.label}
-                    </span>
-                  </td>
+                    </Badge>
+                  </TableCell>
 
                   {/* Created At */}
-                  <td>
-                    <div className="text-sm text-gray-600 dark:text-gray-400">
+                  <TableCell>
+                    <div className="text-sm text-muted-foreground">
                       {order.createdAt
                         ? e2p(new Date(order.createdAt).toLocaleString("fa-IR"))
                         : "-"}
                     </div>
-                  </td>
+                  </TableCell>
 
                   {/* Actions */}
-                  <td>
+                  <TableCell>
                     <div className="flex items-center justify-center">
-                      <Link
-                        href={`/panel/orders/${order._id}`}
-                        className="flex items-end gap-1.5 rounded-lg p-1.5 text-sky-600 transition-colors hover:bg-sky-100 dark:hover:bg-sky-700/60 dark:hover:text-sky-300"
-                        title="مشاهده جزئیات"
-                      >
-                        جزئیات و ویرایش
-                        <FileSearchCorner size={18} />
-                      </Link>
+                      <Button variant="outline" size="sm" asChild>
+                        <Link
+                          href={`/panel/orders/${order._id}`}
+                          title="مشاهده جزئیات"
+                        >
+                          جزئیات و ویرایش
+                          <FileSearchCorner className="size-4" />
+                        </Link>
+                      </Button>
                     </div>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               );
             })}
-          </tbody>
-        </table>
-
-        {/* Empty State */}
-        {orders.length === 0 && (
-          <div className="py-20 text-center italic text-gray-400">
-            هیچ سفارشی یافت نشد.
-          </div>
-        )}
+          </TableBody>
+        </Table>
       </div>
+
+      {/* Mobile order summaries */}
+      <div className="divide-y divide-border overflow-hidden rounded-lg border border-border md:hidden">
+        {orders.map((order, index) => {
+          const rowNumber = index + 1 + (currentPage - 1) * 10;
+          const statusConfig = STATUS_MAP[order.status];
+          const paymentConfig = PAYMENT_STATUS_MAP[order.paymentStatus];
+
+          return (
+            <article key={order._id} className="space-y-3 p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 space-y-1">
+                  <p className="font-mono text-sm font-semibold text-foreground">
+                    {order.orderNumber}
+                  </p>
+                  <p className="truncate text-sm text-muted-foreground">
+                    {order.userId?.name || "کاربر حذف‌شده"}
+                  </p>
+                </div>
+                <Badge variant={statusConfig.variant} className="shrink-0">
+                  {statusConfig.label}
+                </Badge>
+              </div>
+
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs text-muted-foreground">مبلغ کل</span>
+                <span className="text-sm font-bold text-foreground">
+                  {sp(order.totalPrice)} تومان
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
+                <span className="text-xs text-muted-foreground">
+                  ردیف {e2p(rowNumber)}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        className="min-h-11"
+                      >
+                        <Info className="size-4" />
+                        جزئیات
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent
+                      align="end"
+                      className="w-[min(18rem,calc(100vw-2rem))]"
+                    >
+                      <PopoverHeader>
+                        <PopoverTitle>جزئیات سفارش</PopoverTitle>
+                      </PopoverHeader>
+                      <div className="grid gap-3 text-sm">
+                        <MobileOrderDetail
+                          label="شماره سفارش"
+                          value={order.orderNumber}
+                        />
+                        <MobileOrderDetail
+                          label="شماره تماس خریدار"
+                          value={e2p(order.shippingAddress.phoneNumber)}
+                        />
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-muted-foreground">وضعیت پرداخت</span>
+                          <Badge variant={paymentConfig.variant}>
+                            {paymentConfig.label}
+                          </Badge>
+                        </div>
+                        <MobileOrderDetail
+                          label="تاریخ ثبت"
+                          value={
+                            order.createdAt
+                              ? e2p(new Date(order.createdAt).toLocaleString("fa-IR"))
+                              : "-"
+                          }
+                        />
+                      </div>
+                    </PopoverContent>
+                  </Popover>
+
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        type="button"
+                        size="icon"
+                        variant="outline"
+                        className="size-11"
+                        aria-label={`عملیات سفارش ${order.orderNumber}`}
+                      >
+                        <MoreHorizontal className="size-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem asChild>
+                        <Link href={`/panel/orders/${order._id}`}>
+                          <FileSearchCorner className="size-4" />
+                          مشاهده و ویرایش سفارش
+                        </Link>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {orders.length === 0 && (
+        <div className="rounded-lg border border-border py-16 text-center text-muted-foreground" role="status">
+          هیچ سفارشی یافت نشد.
+        </div>
+      )}
 
       {/* Pagination */}
       {totalPages > 1 && (
         <Pagination currentPage={currentPage} totalPages={totalPages} />
       )}
+      </CardContent>
+    </Card>
+  );
+}
+
+interface MobileOrderDetailProps {
+  label: string;
+  value: string | undefined;
+}
+
+function MobileOrderDetail({ label, value }: MobileOrderDetailProps) {
+  return (
+    <div className="flex items-start justify-between gap-3">
+      <span className="shrink-0 text-muted-foreground">{label}</span>
+      <span className="text-left font-medium text-foreground">{value || "-"}</span>
     </div>
   );
 }

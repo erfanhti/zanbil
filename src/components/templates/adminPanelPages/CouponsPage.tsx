@@ -22,6 +22,24 @@ import EditCouponModal from "@/components/modules/modals/EditCouponModal";
 import { Power, SquarePen } from "lucide-react";
 import type { ICoupon } from "@/models/Coupon";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface CouponsPageProps {
   coupons: ICoupon[];
@@ -94,63 +112,57 @@ export default function CouponsPage({
     c.isActive && !isExpired(c) && !isExhausted(c);
 
   return (
-    <div className="flex flex-col lg:flex-row gap-8">
+    <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
       {/* فرم ساخت کوپن */}
-      <div className="w-full lg:w-1/3">
-        <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg">
-          <h2 className="text-lg font-bold text-gray-800 dark:text-gray-300 mb-6 flex items-center gap-2">
-            <span className="w-2 h-7 bg-sky-500 rounded-full"></span>
-            ایجاد کد تخفیف جدید
-          </h2>
+      <section className="w-full lg:w-1/3">
+        <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
+          <CardHeader className="mb-6 grid-cols-[auto_1fr] items-center gap-2 p-0">
+            <span className="h-7 w-2 rounded-full bg-brand-accent" />
+            <CardTitle className="text-lg font-bold text-foreground">
+              ایجاد کد تخفیف جدید
+            </CardTitle>
+          </CardHeader>
           <form action={formAction} className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="code"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300"
-              >
+              <Label htmlFor="code" className="text-muted-foreground">
                 کد تخفیف
-              </label>
-              <input
+              </Label>
+              <Input
                 type="text"
                 name="code"
                 id="code"
                 placeholder="مثلاً: SUMMER20"
-                className="w-full"
+                className="min-h-11 w-full"
               />
               <InputError error={state?.errors?.code} />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="type"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300"
-              >
+              <Label htmlFor="type" className="text-muted-foreground">
                 نوع کد تخفیف
-              </label>
-              <select
+              </Label>
+              <Select
                 name="type"
-                id="type"
                 value={couponType}
-                onChange={(event) =>
-                  setCouponType(
-                    event.target.value as "percentage" | "free_shipping",
-                  )
+                onValueChange={(value) =>
+                  setCouponType(value as "percentage" | "free_shipping")
                 }
-                className="w-full"
               >
-                <option value="percentage">تخفیف درصدی</option>
-                <option value="free_shipping">ارسال رایگان</option>
-              </select>
+                <SelectTrigger id="type" className="min-h-11 w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="percentage">تخفیف درصدی</SelectItem>
+                  <SelectItem value="free_shipping">ارسال رایگان</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="percent"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300"
-              >
+              <Label htmlFor="percent" className="text-muted-foreground">
                 درصد تخفیف
-              </label>
-              <input
+              </Label>
+              <Input
                 type="number"
                 name="percent"
                 id="percent"
@@ -158,38 +170,35 @@ export default function CouponsPage({
                 max="100"
                 disabled={couponType === "free_shipping"}
                 placeholder="مثلاً: 20"
-                className="w-full"
+                className="min-h-11 w-full"
               />
               <InputError error={state?.errors?.percent} />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label
-                htmlFor="maxUse"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300"
-              >
+              <Label htmlFor="maxUse" className="text-muted-foreground">
                 حداکثر استفاده (اختیاری)
-              </label>
-              <input
+              </Label>
+              <Input
                 type="number"
                 name="maxUse"
                 id="maxUse"
                 min="1"
                 placeholder="بدون محدودیت"
-                className="w-full"
+                className="min-h-11 w-full"
               />
               <InputError error={state?.errors?.maxUse} />
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+              <Label className="text-muted-foreground">
                 تاریخ انقضا (اختیاری)
-              </label>
+              </Label>
 
               <DatePicker
                 calendar={persian}
                 locale={persian_fa}
-                inputClass="w-full"
+                inputClass="h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-xs"
                 containerClassName="w-full"
                 animations={[transition()]}
                 onChange={(date) => {
@@ -201,10 +210,10 @@ export default function CouponsPage({
               <input type="hidden" name="expiresAt" value={date} />
             </div>
 
-            <button
+            <Button
               type="submit"
               disabled={isPending}
-              className="w-full bg-sky-700 hover:bg-sky-600 disabled:bg-gray-500 text-white font-bold py-3 rounded-xl transition-all shadow-lg active:scale-95 flex items-center justify-center cursor-pointer"
+              className="mt-2 min-h-11 w-full font-bold"
             >
               {isPending ? (
                 <>
@@ -214,34 +223,34 @@ export default function CouponsPage({
               ) : (
                 "ثبت کد تخفیف"
               )}
-            </button>
+            </Button>
           </form>
-        </div>
-      </div>
+        </Card>
+      </section>
 
       {/* لیست کوپن‌ها */}
-      <div className="w-full lg:w-2/3">
-        <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-lg overflow-hidden">
-          <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-800">
+      <section className="w-full lg:w-2/3">
+        <Card className="gap-0 overflow-hidden border-border p-0 shadow-sm">
+          <CardHeader className="grid-cols-[1fr_auto] items-center border-b border-border bg-muted/30 p-4 sm:p-6">
             <div>
-              <h2 className="text-lg font-bold text-gray-800 dark:text-gray-300 mb-1 flex items-center gap-2">
-                <span className="w-2 h-7 bg-sky-500 rounded-full"></span>
+              <CardTitle className="mb-2 flex items-center gap-2 text-lg font-bold text-foreground">
+                <span className="h-7 w-2 rounded-full bg-brand-accent" />
                 لیست کدهای تخفیف
-              </h2>
+              </CardTitle>
 
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+              <CardDescription className="text-xs text-muted-foreground">
                 مدیریت و حذف کدهای تخفیف موجود
-              </p>
+              </CardDescription>
             </div>
-            <span className="text-sm font-normal text-gray-400 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-full">
+            <Badge variant="secondary" className="text-sm font-normal">
               تعداد کل : {e2p(totalCoupons)}
-            </span>
-          </div>
+            </Badge>
+          </CardHeader>
 
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <CardContent className="gap-0 divide-y divide-border p-0">
             {initialCoupons?.length < 1 ? (
-              <div className="p-10 text-center">
-                <p className="text-gray-400 dark:text-gray-300 italic">
+              <div className="p-10 text-center" role="status">
+                <p className="text-muted-foreground">
                   هنوز هیچ کد تخفیفی ایجاد نشده است!
                 </p>
               </div>
@@ -249,32 +258,26 @@ export default function CouponsPage({
               initialCoupons?.map((coupon, index) => (
                 <div
                   key={coupon._id}
-                  className="flex items-center justify-between p-4 bg-transparent hover:bg-gray-100 dark:bg-transparent dark:hover:bg-gray-700/70 transition-colors group"
+                  className="group flex items-center justify-between gap-3 p-3 transition-colors hover:bg-muted/60 sm:p-4"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-sky-50 dark:bg-gray-700 text-sky-600 dark:text-gray-300 rounded-lg flex items-center justify-center font-bold text-md">
+                    <Badge variant="secondary" className="size-8 rounded-lg p-0 text-sm font-bold">
                       {e2p(index + 1)}
-                    </div>
+                    </Badge>
                     <div>
                       <div className="flex items-center gap-2">
-                        <p className="text-gray-700 dark:text-gray-300 font-bold font-mono tracking-wider">
+                        <p className="font-mono font-bold tracking-wider text-foreground">
                           {coupon.code}
                         </p>
-                        <span
-                          className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                            isValid(coupon)
-                              ? "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400"
-                              : "bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400"
-                          }`}
-                        >
+                        <Badge variant={isValid(coupon) ? "success" : "destructive"} className="text-xs px-2 py-0.5 rounded-full font-medium">
                           {isValid(coupon)
                             ? "فعال"
                             : isExpired(coupon)
                               ? "منقضی"
                               : "تمام‌شده"}
-                        </span>
+                        </Badge>
                       </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         {coupon.type === "free_shipping"
                           ? "ارسال رایگان"
                           : `${e2p(coupon.percent)}٪ تخفیف`}
@@ -289,22 +292,29 @@ export default function CouponsPage({
                     </div>
                   </div>
                   <div className="flex items-center justify-center gap-2 [&_button]:cursor-pointer">
-                    <button
+                    <Button
                       type="button"
                       onClick={() => toggleCouponHandler(coupon)}
                       disabled={isToggling === coupon._id}
-                      className={`p-1.5 rounded-lg transition-colors disabled:opacity-50 ${coupon.isActive ? "text-green-600 hover:bg-green-100 dark:hover:bg-green-700/60 dark:hover:text-green-300" : "text-orange-600 hover:bg-orange-100 dark:hover:bg-orange-700/60 dark:hover:text-orange-300"}`}
+                      variant="ghost"
+                      size="icon-sm"
+                      className={`size-8 rounded-lg transition-colors disabled:opacity-50 ${coupon.isActive ? "text-success hover:bg-success/10" : "text-warning hover:bg-warning/10"}`}
                       title={coupon.isActive ? "غیرفعال کردن" : "فعال کردن"}
+                      aria-label={coupon.isActive ? "غیرفعال کردن کوپن" : "فعال کردن کوپن"}
                     >
                       <Power size={21} />
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                      type="button"
                       onClick={() => editCouponHandler(coupon._id)}
-                      className="p-1.5 text-sky-600 dark:hover:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-700/60 rounded-lg transition-colors"
+                      variant="ghost"
+                      size="icon-sm"
+                      className="size-8 text-primary"
                       title="ویرایش"
+                      aria-label="ویرایش کوپن"
                     >
                       <SquarePen size={22} />
-                    </button>
+                    </Button>
                     <DeleteButton
                       onClick={() => deleteCouponHandler(coupon._id)}
                     />
@@ -312,12 +322,12 @@ export default function CouponsPage({
                 </div>
               ))
             )}
-          </div>
-        </div>
+          </CardContent>
+        </Card>
         {totalPages > 1 && (
           <Pagination totalPages={totalPages} currentPage={currentPage} />
         )}
-      </div>
+      </section>
 
       <ConfirmModal actionType="coupon" />
 

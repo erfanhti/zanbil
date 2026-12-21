@@ -18,17 +18,17 @@ function SectionHeader({
   iconColor,
 }: SectionHeaderProps) {
   return (
-    <div className="flex items-center justify-between mb-6">
+    <div className="mb-6 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3">
-        <div className={`p-2.5 rounded-xl ${iconColor} shrink-0`}>
-          <Icon className="w-5 h-5 text-white" strokeWidth={2} />
+        <div className={`shrink-0 rounded-xl p-2.5 ${iconColor}`}>
+          <Icon className="size-5 text-white" strokeWidth={2} aria-hidden="true" />
         </div>
-        <div>
-          <h2 className="text-lg md:text-xl font-black text-gray-900 dark:text-white leading-tight">
+        <div className="min-w-0">
+          <h2 className="text-lg font-black leading-tight text-foreground md:text-xl">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+            <p className="mt-0.5 text-xs text-muted-foreground">
               {subtitle}
             </p>
           )}
@@ -38,7 +38,7 @@ function SectionHeader({
       {href && (
         <Link
           href={href}
-          className="flex items-center gap-1 text-sm font-medium text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 transition-colors whitespace-nowrap"
+          className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md text-sm font-medium text-primary transition-colors hover:text-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
         >
           مشاهده همه
           <ChevronLeft className="w-4 h-4" />

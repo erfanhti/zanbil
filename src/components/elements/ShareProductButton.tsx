@@ -2,6 +2,7 @@
 
 import { Share2 } from "lucide-react";
 import toast from "react-hot-toast";
+import { Button } from "@/components/ui/button";
 
 function ShareProductButton() {
   const handleShare = () => {
@@ -9,12 +10,15 @@ function ShareProductButton() {
     toast.success("لینک کپی شد");
   };
   return (
-    <button
+    <Button
+      variant="outline"
+      size="icon"
       onClick={handleShare}
-      className="p-3 rounded-xl border transition-all duration-300 flex items-center justify-center gap-2 font-medium w-fit md:w-auto  cursor-pointer bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 shadow-sm"
+      aria-label="اشتراک‌گذاری محصول"
+      className="size-11 rounded-lg border-border text-muted-foreground shadow-sm hover:bg-accent hover:text-accent-foreground dark:hover:bg-muted dark:hover:text-foreground"
     >
-      <Share2 className="w-5 h-5 transition-transform active:scale-75" />
-    </button>
+      <Share2 aria-hidden="true" className="size-5 transition-transform active:scale-75" />
+    </Button>
   );
 }
 

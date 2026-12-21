@@ -11,6 +11,9 @@ import CategoryForm from "./CategoryForm";
 
 import type { ICategory } from "@/models/Category";
 import { sp } from "@/utils/replaceNumbers";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 interface CategoryPageProps {
   categoryList: ICategory[];
@@ -47,9 +50,9 @@ export default function CategoryPage({
     <div className="flex flex-col gap-8 lg:flex-row">
       {/* Create Category */}
       <section className="w-full lg:w-1/3">
-        <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 shadow-lg dark:border-gray-800 dark:bg-gray-800">
-          <h2 className="mb-6 flex items-center gap-2 text-lg font-bold text-gray-800 dark:text-gray-300">
-            <span className="h-7 w-2 rounded-full bg-sky-500" />
+        <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
+          <h2 className="mb-6 flex items-center gap-2 text-lg font-bold text-foreground">
+            <span className="h-7 w-2 rounded-full bg-brand-accent" />
             ایجاد دسته‌بندی جدید
           </h2>
 
@@ -60,25 +63,25 @@ export default function CategoryPage({
               setFormKey((key) => key + 1);
             }}
           />
-        </div>
+        </Card>
       </section>
 
       {/* Category Tree */}
       <section className="w-full lg:w-2/3">
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50 shadow-lg dark:border-gray-800 dark:bg-gray-800">
-          <div className="border-b border-gray-100 bg-gray-50/50 p-6 dark:border-gray-700 dark:bg-gray-800">
-            <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-gray-800 dark:text-gray-300">
-              <span className="h-7 w-2 rounded-full bg-sky-500" />
+        <Card className="gap-0 overflow-hidden border-border p-0 shadow-sm">
+          <div className="border-b border-border bg-muted/30 p-4 sm:p-6">
+            <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-foreground">
+              <span className="h-7 w-2 rounded-full bg-brand-accent" />
               ساختار دسته‌بندی‌ها
             </h2>
 
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-muted-foreground">
               مدیریت دسته‌های اصلی و زیرمجموعه‌ها
             </p>
           </div>
 
           {categoryList.length === 0 ? (
-            <p className="p-10 text-center text-gray-400">
+            <p className="p-10 text-center text-muted-foreground">
               هنوز هیچ دسته‌بندی ایجاد نشده است.
             </p>
           ) : (
@@ -89,7 +92,7 @@ export default function CategoryPage({
               onDelete={(id) => setParam("deleteId", id)}
             />
           )}
-        </div>
+        </Card>
       </section>
 
       <ConfirmModal actionType="category" />
@@ -133,7 +136,7 @@ function CategoryTree({
   });
 
   return (
-    <div className="divide-y divide-gray-100 dark:divide-gray-700">
+    <div className="divide-y divide-border">
       {roots.map((category) => (
         <CategoryTreeItem
           key={category._id}
@@ -169,44 +172,49 @@ function CategoryTreeItem({
 
   return (
     <div>
-      <div className="flex items-center justify-between p-4 transition-colors hover:bg-gray-100 dark:hover:bg-gray-700/70">
+      <div className="flex items-center justify-between gap-3 p-3 transition-colors hover:bg-muted/60 sm:p-4">
         <div
           className="flex items-center gap-2"
           style={{ paddingRight: `${level * 24}px` }}
         >
           {children.length > 0 ? (
-            <button
+              <Button
               type="button"
               onClick={() => setIsOpen((value) => !value)}
-              className="w-6 cursor-pointer text-2xl text-sky-600 "
+                variant="ghost"
+                size="icon-xs"
+                aria-expanded={isOpen}
+                aria-label={isOpen ? "جمع‌کردن زیرمجموعه‌ها" : "نمایش زیرمجموعه‌ها"}
+                className="size-8 text-primary"
             >
-              {isOpen ? "−" : "+"}
-            </button>
+                {isOpen ? "−" : "+"}
+              </Button>
           ) : (
             <span className="w-6" />
           )}
 
-          <span className="text-sm font-bold text-sky-600 dark:text-gray-300">
-            {level !== 0 && <ChevronLeft />}
-          </span>
+          {level !== 0 && <ChevronLeft className="size-4 text-muted-foreground" />}
 
-          <p className="mx-1 font-medium text-gray-700 dark:text-gray-300">
+          <p className="mx-1 font-medium text-foreground">
             {category.name}
           </p>
-          <span className="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-500 dark:bg-gray-700 dark:text-gray-300">
+          <Badge variant="secondary" className="px-2 py-1 text-xs">
             {sp(productCounts[category._id] ?? 0)}
-          </span>
+          </Badge>
         </div>
 
-        <div className="flex items-center gap-2 [&_button]:cursor-pointer">
-          <button
+        <div className="flex shrink-0 items-center gap-1">
+          <Button
             type="button"
             onClick={() => onEdit(category._id)}
-            className="rounded-lg p-1.5 text-sky-600 hover:bg-sky-100 dark:hover:bg-sky-700/60"
+            variant="ghost"
+            size="icon-sm"
+            className="text-primary"
             title="ویرایش"
+            aria-label="ویرایش دسته‌بندی"
           >
-            <SquarePen size={22} />
-          </button>
+            <SquarePen className="size-5" />
+          </Button>
 
           <DeleteButton onClick={() => onDelete(category._id)} />
         </div>

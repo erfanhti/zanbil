@@ -2,16 +2,32 @@
 
 import InputError from "@/components/elements/InputError";
 import { e2p, sp } from "@/utils/replaceNumbers";
-import { Loader2, X } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import type { IShippingMethod } from "@/models/ShippingMethod";
 import {
   type ShippingMethodActionState,
   editShippingMethod,
 } from "@/actions/ShippingMethodActions";
 import { useActionToast } from "@/hooks/useActionToast";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 interface EditShippingMethodModalProps {
   methods: IShippingMethod[];
@@ -31,7 +47,6 @@ function EditShippingMethodModal({ methods }: EditShippingMethodModalProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [mounted, setMounted] = useState(false);
   const [state, formAction, isPending] = useActionState<
     ShippingMethodActionState,
     FormData
@@ -42,10 +57,6 @@ function EditShippingMethodModal({ methods }: EditShippingMethodModalProps) {
   const method = methods?.find((i) => i._id === methodId);
 
   useActionToast(state, 1500);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (state.success === true && state.message) {
@@ -59,110 +70,103 @@ function EditShippingMethodModal({ methods }: EditShippingMethodModalProps) {
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
-  if (!methodId || !mounted) return null;
+  if (!methodId) return null;
 
-  return createPortal(
-    <div className="fixed inset-0 z-1000 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
-        onClick={closeModal}
-      ></div>
-
-      <div className="relative bg-white dark:bg-gray-800 rounded-2xl p-8 w-full max-w-md shadow-2xl animate-in fade-in zoom-in duration-200 border border-gray-100 dark:border-gray-700">
-        <button
-          onClick={closeModal}
-          disabled={isPending}
-          className="absolute top-4 left-4 p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition cursor-pointer disabled:opacity-50"
-        >
-          <X size={20} />
-        </button>
-        <div className="flex items-center gap-3 mb-6">
-          <span className="w-2 h-7 bg-sky-600 rounded-full"></span>
-          <h3 className="text-xl font-bold text-gray-800 dark:text-gray-300">
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open && !isPending) closeModal();
+      }}
+    >
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-lg border-border p-5 sm:max-w-md sm:p-8">
+        <DialogHeader className="mb-6 flex-row items-center gap-3">
+          <span className="h-7 w-2 rounded-full bg-brand-accent" />
+          <DialogTitle className="text-xl font-bold text-foreground">
             ویرایش اطلاعات روش ارسال
-          </h3>
-        </div>
+          </DialogTitle>
+        </DialogHeader>
         <form action={formAction} className="flex flex-col gap-4">
-          <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="shipping-value" className="text-muted-foreground">
               کلید منحصربفرد (به زبان انگلسی بدون فاصله)
-            </label>
+            </Label>
 
-            <input
+            <Input
               type="text"
               name="value"
+              id="shipping-value"
               defaultValue={method?.value}
               placeholder="مثلا : express"
-              className="w-full"
+              className="min-h-11 w-full"
             />
 
             <InputError error={state?.errors?.value} />
           </div>
 
-          <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="shipping-label" className="text-muted-foreground">
               عنوان نمایشی
-            </label>
+            </Label>
 
-            <input
+            <Input
               type="text"
               name="label"
+              id="shipping-label"
               defaultValue={method?.label}
               placeholder="مثلا : ارسال سریع"
-              className="w-full"
+              className="min-h-11 w-full"
             />
 
             <InputError error={state?.errors?.label} />
           </div>
 
-          <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="shipping-price" className="text-muted-foreground">
               هزینه ارسال ( تومان )
-            </label>
+            </Label>
 
-            <input
+            <Input
               type="number"
               name="price"
+              id="shipping-price"
               defaultValue={method?.price}
               min="0"
               placeholder={e2p(`مثلا ${sp(200000)} تومان`)}
-              className="w-full"
+              className="min-h-11 w-full"
             />
 
             <InputError error={state?.errors?.price} />
           </div>
 
-          <div>
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="shipping-time" className="text-muted-foreground">
               زمان ارسال
-            </label>
+            </Label>
 
-            <select
-              name="time"
-              defaultValue={method?.time ?? ""}
-              className="w-full"
-              required
-            >
-              <option value="" disabled>
-                انتخاب زمان ارسال
-              </option>
-              {SHIPPING_TIME_OPTIONS.map((time) => (
-                <option key={time} value={time}>
-                  {time}
-                </option>
-              ))}
-            </select>
+            <Select name="time" defaultValue={method?.time ?? ""} required>
+              <SelectTrigger id="shipping-time" className="min-h-11 w-full">
+                <SelectValue placeholder="انتخاب زمان ارسال" />
+              </SelectTrigger>
+              <SelectContent>
+                {SHIPPING_TIME_OPTIONS.map((time) => (
+                  <SelectItem key={time} value={time}>
+                    {time}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
             <InputError error={state?.errors?.time} />
 
             <input type="hidden" name="id" value={methodId} />
           </div>
 
-          <div className="flex gap-3 mt-2">
-            <button
+          <DialogFooter className="mt-2 flex-row">
+            <Button
               type="submit"
               disabled={isPending}
-              className="flex-1 flex items-center justify-center gap-2 py-3 bg-sky-700 hover:bg-sky-600 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-bold rounded-xl transition active:scale-95 cursor-pointer shadow-lg  dark:shadow-none"
+              className="min-h-11 flex-1 gap-2 font-bold"
             >
               {isPending ? (
                 <>
@@ -172,20 +176,20 @@ function EditShippingMethodModal({ methods }: EditShippingMethodModalProps) {
               ) : (
                 "ویرایش روش ارسال"
               )}
-            </button>
-            <button
+            </Button>
+            <Button
               onClick={closeModal}
               type="button"
               disabled={isPending}
-              className="flex-1 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-bold rounded-xl transition active:scale-95 cursor-pointer disabled:opacity-50"
+              variant="outline"
+              className="min-h-11 flex-1 rounded-xl font-bold active:scale-95"
             >
               انصراف
-            </button>
-          </div>
+            </Button>
+          </DialogFooter>
         </form>
-      </div>
-    </div>,
-    document.body,
+      </DialogContent>
+    </Dialog>
   );
 }
 

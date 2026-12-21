@@ -1,8 +1,10 @@
 "use client";
 
-import { X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 interface SearchInputProps {
   placeholder?: string;
@@ -40,38 +42,30 @@ function SearchInput({ placeholder = "جستجوی نام محصول ..." }: Sea
   }, [searchValue]);
 
   return (
-    <div className="relative w-full mb-4 group">
-      <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-        <svg
-          className="h-6 w-6 text-gray-400 dark:text-gray-300 group-focus-within:text-sky-600/50 dark:group-focus-within:text-gray-300 transition-colors"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-          />
-        </svg>
-      </div>
-
-      <input
+    <div className="group relative mb-4 w-full">
+      <Search
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-3 my-auto size-5 text-muted-foreground transition-colors group-focus-within:text-primary"
+      />
+      <Input
         type="text"
         dir="rtl"
         value={searchValue}
         placeholder={placeholder}
         onChange={(e) => setSearchValue(e.target.value)}
-        className="block w-full px-11! shadow-md dark:bg-gray-800!"
+        className="h-11 pe-11 ps-12"
       />
       {searchValue.length > 0 && (
-        <div
-          className="absolute inset-y-0 left-3 flex items-center  cursor-pointer text-gray-600 dark:text-gray-300 font-bold transition-colors duration-200 hover:text-gray-900 dark:hover:text-gray-200 text-2xl"
+        <Button
+          type="button"
+          size="icon-sm"
+          variant="ghost"
+          aria-label="پاک کردن جست‌وجو"
+          className="absolute top-1.5 left-1.5 flex items-center  cursor-pointer text-gray-600 dark:text-gray-300 font-bold transition-colors duration-200 hover:text-gray-900 dark:hover:text-gray-200 text-2xl"
           onClick={() => setSearchValue("")}
         >
-          <X />
-        </div>
+          <X className="size-4" />
+        </Button>
       )}
     </div>
   );

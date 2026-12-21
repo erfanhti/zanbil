@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Headphones, Ticket as TicketIcon } from "lucide-react";
+import { Clock3, Headphones, MessageSquareText } from "lucide-react";
 import { getAdminTickets, getAdminUsers } from "@/actions/ticketActions";
 import AdminTicketFilters from "@/components/modules/tickets/AdminTicketFilters";
 import { Suspense } from "react";
@@ -7,24 +7,37 @@ import PageSkeleton from "@/components/skeletons/PageSkeletons";
 import { connection } from "next/server";
 import ErrorPage from "@/components/templates/ErrorPage";
 import { e2p } from "@/utils/replaceNumbers";
+import { Badge } from "@/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import Pagination from "@/components/modules/Pagination";
 
 const statusLabels: Record<
   string,
   {
     label: string;
-    color: string;
+    variant: "info" | "warning" | "success" | "secondary";
   }
 > = {
-  open: { label: "باز", color: "text-sky-600 dark:bg-sky-700" },
-  pending: {
-    label: "در انتظار بررسی",
-    color: "text-amber-600 dark:bg-amber-700",
-  },
-  answered: {
-    label: "پاسخ داده شده",
-    color: "text-green-600 dark:bg-green-700",
-  },
-  closed: { label: "بسته شده", color: "text-gray-600 dark:bg-gray-700" },
+  open: { label: "باز", variant: "info" },
+  pending: { label: "در انتظار بررسی", variant: "warning" },
+  answered: { label: "پاسخ داده شده", variant: "success" },
+  closed: { label: "بسته شده", variant: "secondary" },
+};
+
+const priorityLabels: Record<
+  string,
+  { label: string; variant: "secondary" | "warning" | "destructive" }
+> = {
+  low: { label: "کم", variant: "secondary" },
+  normal: { label: "عادی", variant: "secondary" },
+  high: { label: "زیاد", variant: "warning" },
+  urgent: { label: "فوری", variant: "destructive" },
 };
 
 interface AdminTicketsPageProps {
@@ -68,57 +81,67 @@ async function AdminTicketsPageContent({
     ]);
     const { tickets, total, totalPages } = result;
     return (
-      <div className="space-y-6">
-        <div>
-          <h1 className="flex items-center gap-3 text-2xl font-bold text-gray-800 dark:text-gray-100">
-            <Headphones className="text-sky-600" />
-            مدیریت تیکت‌ها
-          </h1>
-          <p className="mt-2 text-sm text-gray-400">
-            رسیدگی به درخواست‌های کاربران
-          </p>
-        </div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-md dark:border-gray-700 dark:bg-gray-800">
-          <h2 className="mb-4 flex items-center gap-2 font-bold text-gray-800 dark:text-gray-200">
-            <TicketIcon size={18} className="text-sky-600" />
-            همه تیکت‌ها
-            <span className="rounded-lg bg-gray-100 px-2 py-1 text-xs text-gray-500 dark:bg-gray-700 dark:text-gray-300">
-              {e2p(total)}
-            </span>
-          </h2>
+      <div className="space-y-4" dir="rtl">
+        <Card className="gap-0 border-border p-0 shadow-sm">
+          <CardHeader className="border-b border-border bg-muted/30 p-4 sm:p-5">
+            <CardTitle className="flex items-center gap-3 text-xl font-bold text-foreground">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Headphones className="size-5" />
+              </span>
+              مدیریت تیکت‌ها
+            </CardTitle>
+            <CardDescription>رسیدگی به درخواست‌های کاربران</CardDescription>
+          </CardHeader>
+        </Card>
+
+        <Card className="gap-0 border-border p-0 shadow-sm">
+          <CardHeader className="border-b border-border p-4 sm:p-5">
+            <CardTitle className="flex items-center gap-2 text-base font-bold text-foreground">
+              همهٔ تیکت‌ها
+              <Badge variant="muted">{e2p(total)}</Badge>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="gap-0 p-4 sm:p-5">
           <AdminTicketFilters admins={admins} />
-          <div className="space-y-3">
+          <div className="space-y-3" aria-live="polite">
             {tickets.length === 0 ? (
-              <p className="py-10 text-center text-sm text-gray-400">
+              <div className="flex flex-col items-center gap-2 py-10 text-center text-sm text-muted-foreground">
+                <MessageSquareText className="size-8" />
                 تیکتی وجود ندارد.
-              </p>
+              </div>
             ) : (
               tickets.map((ticket) => (
                 <Link
                   key={ticket._id}
                   href={`/panel/tickets/${ticket._id}`}
-                  className="block rounded-xl border border-gray-100 p-4 transition hover:border-sky-300 hover:bg-sky-50/50 dark:border-gray-700 dark:hover:bg-gray-700/40"
+                  className="block rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="font-bold text-gray-800 dark:text-gray-200">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <p className="wrap-break-word font-semibold text-foreground">
                         {ticket.subject}
                       </p>
-                      <p className="mt-1 font-mono text-xs text-gray-400">
-                        {ticket.ticketNumber}
-                      </p>
+                      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                        <span className="font-mono" dir="ltr">{ticket.ticketNumber}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{ticket.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="flex items-center gap-1">
+                          <Clock3 className="size-3.5" />
+                          {e2p(new Date(ticket.lastMessageAt).toLocaleDateString("fa-IR"))}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`rounded-lg bg-gray-100 px-3 py-1 text-xs font-bold ${statusLabels[ticket.status].color} dark:text-gray-300`}
-                      >
-                        {statusLabels[ticket.status].label ?? ticket.status}
-                      </span>
-                      <span className="text-xs text-gray-400">
-                        {ticket.lastMessageBy === "USER"
-                          ? "پیام کاربر"
-                          : "پاسخ پشتیبانی"}
-                      </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant={statusLabels[ticket.status]?.variant ?? "secondary"}>
+                        {statusLabels[ticket.status]?.label ?? ticket.status}
+                      </Badge>
+                      <Badge variant={priorityLabels[ticket.priority]?.variant ?? "secondary"}>
+                        اولویت: {priorityLabels[ticket.priority]?.label ?? ticket.priority}
+                      </Badge>
+                      <Badge variant={ticket.lastMessageBy === "USER" ? "info" : "muted"}>
+                        {ticket.lastMessageBy === "USER" ? "پیام کاربر" : "پاسخ پشتیبانی"}
+                      </Badge>
                     </div>
                   </div>
                 </Link>
@@ -126,25 +149,12 @@ async function AdminTicketsPageContent({
             )}
           </div>
           {totalPages > 1 && (
-            <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4 text-sm dark:border-gray-700">
-              <a
-                href={`?${new URLSearchParams({ ...params, page: String(Math.max(1, (Number(params.page) || 1) - 1)) })}`}
-                className={`rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 ${(Number(params.page) || 1) <= 1 ? "pointer-events-none opacity-40" : ""}`}
-              >
-                صفحه قبل
-              </a>
-              <span className="text-gray-400">
-                صفحه {Number(params.page) || 1} از {totalPages}
-              </span>
-              <a
-                href={`?${new URLSearchParams({ ...params, page: String(Math.min(totalPages, (Number(params.page) || 1) + 1)) })}`}
-                className={`rounded-lg px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 ${(Number(params.page) || 1) >= totalPages ? "pointer-events-none opacity-40" : ""}`}
-              >
-                صفحه بعد
-              </a>
+            <div className="mt-4 border-t border-border">
+              <Pagination currentPage={Number(params.page) || 1} totalPages={totalPages} />
             </div>
           )}
-        </div>
+          </CardContent>
+        </Card>
       </div>
     );
   } catch (error) {

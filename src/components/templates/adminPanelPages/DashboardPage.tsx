@@ -162,79 +162,84 @@ export default function DashboardPage({
   return (
     <div className="space-y-6">
       {/* ── Page Header ── */}
-      <div className="bg-linear-to-l from-sky-600 to-sky-800 rounded-2xl p-6 text-white shadow-md">
-        <h1 className="text-2xl font-black mb-1">داشبورد مدیریت</h1>
-        <p className="text-sky-100 text-sm">خلاصه کامل عملکرد فروشگاه</p>
-        <div className="mt-4 flex flex-col gap-1 border-t border-white/20 pt-3 text-sm sm:flex-row sm:items-center sm:gap-5">
-          <span className="font-semibold">{adminName}</span>
-          <span className="text-sky-100">{adminEmail}</span>
+      <section className="rounded-lg border border-brand-secondary bg-linear-to-l from-brand-secondary via-brand to-brand-secondary p-4 text-white shadow-[0_4px_12px_rgb(15_23_42/0.12)] dark:shadow-none sm:p-6 [&_p]:text-white/85">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="mb-1 text-sm font-medium text-white">پنل مدیریت</p>
+            <h1 className="text-[28px] leading-tight font-bold tracking-tight">داشبورد مدیریت</h1>
+            <p className="mt-1 text-sm text-muted-foreground">خلاصهٔ عملکرد فروشگاه</p>
+          </div>
+          <div className="flex min-w-0 flex-col gap-1 border-t border-white/30 pt-3 text-sm sm:items-end sm:border-t-0 sm:border-r sm:pt-0 sm:pr-4">
+            <span className="truncate font-semibold">{adminName}</span>
+            <span className="truncate text-white/85">{adminEmail}</span>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* ── Primary stat cards ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <section aria-label="آمار کلی فروشگاه" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title="درآمد کل (تومان)"
           value={sp(overviewStats.totalRevenue) ?? ""}
-          icon={<DollarSign size={22} className="text-amber-600" />}
-          iconBg="bg-amber-50"
+          icon={<DollarSign size={22} className="text-primary" />}
+          iconBg="bg-primary/10"
           growth={overviewStats.growth.revenue}
           subtitle="نسبت به ماه گذشته"
         />
         <StatCard
           title="کل سفارشات"
           value={e2p(overviewStats.totalOrders) ?? ""}
-          icon={<ShoppingBag size={22} className="text-sky-600" />}
-          iconBg="bg-sky-50"
+          icon={<ShoppingBag size={22} className="text-primary" />}
+          iconBg="bg-primary/10"
           growth={overviewStats.growth.orders}
           subtitle="نسبت به ماه گذشته"
         />
         <StatCard
           title="کل کاربران"
           value={e2p(overviewStats.totalUsers) ?? ""}
-          icon={<Users size={22} className="text-purple-600" />}
-          iconBg="bg-purple-50"
+          icon={<Users size={22} className="text-primary" />}
+          iconBg="bg-primary/10"
           growth={overviewStats.growth.users}
           subtitle="نسبت به ماه گذشته"
         />
         <StatCard
           title="کل محصولات"
           value={e2p(overviewStats.totalProducts) ?? ""}
-          icon={<Package size={22} className="text-emerald-600" />}
-          iconBg="bg-emerald-50"
+          icon={<Package size={22} className="text-primary" />}
+          iconBg="bg-primary/10"
           subtitle={`در ${e2p(overviewStats.totalCategories)} دسته‌بندی`}
         />
-      </div>
+      </section>
 
       {/* ── Secondary alert cards ── */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800/40 rounded-2xl p-5 flex items-center gap-4">
-          <div className="p-3 bg-yellow-100 dark:bg-yellow-900/40 rounded-xl">
-            <Clock size={22} className="text-yellow-600 dark:text-yellow-400" />
+      <section aria-label="سفارش‌های نیازمند توجه" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="flex items-center gap-4 rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-800/50 dark:bg-amber-950/30 sm:p-6">
+          <div className="rounded-lg bg-amber-100 p-3 dark:bg-amber-900/50">
+            <Clock size={22} className="text-amber-700 dark:text-amber-300" />
           </div>
           <div>
-            <p className="text-sm text-yellow-700 dark:text-yellow-400">
+            <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
               سفارشات در انتظار
             </p>
-            <p className="text-2xl font-black text-yellow-800 dark:text-yellow-300">
+            <p className="text-xl font-bold text-amber-900 dark:text-amber-100 sm:text-2xl">
               {e2p(overviewStats.pendingOrders)}
             </p>
           </div>
         </div>
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40 rounded-2xl p-5 flex items-center gap-4">
-          <div className="p-3 bg-red-100 dark:bg-red-900/40 rounded-xl">
-            <XCircle size={22} className="text-red-600 dark:text-red-400" />
+        <div className="flex items-center gap-4 rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-800/50 dark:bg-red-950/30 sm:p-6">
+          <div className="rounded-lg bg-red-100 p-3 dark:bg-red-900/50">
+            <XCircle size={22} className="text-red-700 dark:text-red-300" />
           </div>
           <div>
-            <p className="text-sm text-red-700 dark:text-red-400">
+            <p className="text-sm font-medium text-red-800 dark:text-red-200">
               سفارشات لغو شده
             </p>
-            <p className="text-2xl font-black text-red-800 dark:text-red-300">
+            <p className="text-xl font-bold text-red-900 dark:text-red-100 sm:text-2xl">
               {e2p(overviewStats.cancelledOrders)}
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ── Orders analytics ── */}
       <ChartSection

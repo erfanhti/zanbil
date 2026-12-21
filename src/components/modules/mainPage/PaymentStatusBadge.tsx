@@ -1,37 +1,33 @@
 import { CreditCard } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 const PAYMENT_STATUS_MAP = {
   pending: {
     label: "در انتظار پرداخت",
-    color:
-      "bg-yellow-100 text-center text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-400",
+    variant: "warning",
   },
   verifying: {
     label: "در حال بررسی پرداخت",
-    color:
-      "bg-blue-100 text-center text-blue-700 dark:bg-blue-900/40 dark:text-blue-400",
+    variant: "info",
   },
   paid: {
     label: "پرداخت موفق",
-    color:
-      "bg-green-100 text-center text-green-700 dark:bg-green-900/40 dark:text-green-400",
+    variant: "success",
   },
   failed: {
     label: "پرداخت ناموفق",
-    color:
-      "bg-red-100 text-center text-red-700 dark:bg-red-900/40 dark:text-red-400",
+    variant: "destructive",
   },
   refunded: {
     label: "وجه بازگردانده شد",
-    color:
-      "bg-purple-100 text-center text-purple-700 dark:bg-purple-900/40 dark:text-purple-400",
+    variant: "secondary",
   },
   needs_review: {
     label: "نیازمند بررسی",
-    color:
-      "bg-orange-100 text-center text-orange-700 dark:bg-orange-900/40 dark:text-orange-400",
+    variant: "warning",
   },
-};
+} as const;
 
 type PaymentStatus = keyof typeof PAYMENT_STATUS_MAP;
 
@@ -50,23 +46,21 @@ export default function PaymentStatusBadge({
     PAYMENT_STATUS_MAP[status] ?? PAYMENT_STATUS_MAP.pending;
 
   return (
-    <div
-      className={`flex items-center justify-between gap-3 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 ${compact ? "px-3 py-2" : "p-4"}`}
+    <Card
+      className={`flex-row items-center justify-between gap-3 border-border ${compact ? "p-3" : "p-4"}`}
     >
-      <div className="flex items-center gap-2 text-sm font-bold text-gray-600 dark:text-gray-400">
-        <CreditCard className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+      <div className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
+        <CreditCard className="size-4 text-primary" />
         <span>وضعیت پرداخت</span>
         {!compact && paymentMethod && (
-          <span className="text-xs font-normal text-gray-400">
+          <span className="text-xs font-normal text-muted-foreground">
             ({paymentMethod === "wallet" ? "کیف پول" : "درگاه بانکی"})
           </span>
         )}
       </div>
-      <span
-        className={`text-xs px-3 py-1.5 rounded-full font-medium ${paymentStatus.color}`}
-      >
+      <Badge variant={paymentStatus.variant}>
         {paymentStatus.label}
-      </span>
-    </div>
+      </Badge>
+    </Card>
   );
 }

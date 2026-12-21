@@ -1,7 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 interface FilterAccordionProps {
   title: string;
@@ -14,36 +20,19 @@ export default function FilterAccordion({
   children,
   defaultOpen = false,
 }: FilterAccordionProps) {
-  const [isOpen, setIsOpen] = useState<boolean>(defaultOpen);
-
   return (
-    <div className="border-b border-gray-100 dark:border-gray-700 last:border-0 pb-4 last:pb-0">
-      <button
-        type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between py-2 cursor-pointer group"
-      >
-        <span className="text-xs font-bold text-gray-500 dark:text-gray-300 uppercase tracking-wider group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+    <Accordion
+      type="single"
+      collapsible
+      defaultValue={defaultOpen ? "filter-section" : undefined}
+      className="w-full"
+    >
+      <AccordionItem value="filter-section" className="pb-2">
+        <AccordionTrigger className="rounded-lg px-2 py-2 text-xs font-bold tracking-wider text-muted-foreground hover:bg-muted hover:no-underline">
           {title}
-        </span>
-
-        <ChevronDown
-          size={16}
-          className={`text-gray-400 transition-transform duration-300 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-
-      <div
-        className={`grid transition-all duration-300 ease-in-out ${
-          isOpen
-            ? "grid-rows-[1fr] opacity-100 mt-2"
-            : "grid-rows-[0fr] opacity-0"
-        }`}
-      >
-        <div className="overflow-hidden">{children}</div>
-      </div>
-    </div>
+        </AccordionTrigger>
+        <AccordionContent className="pt-1">{children}</AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }

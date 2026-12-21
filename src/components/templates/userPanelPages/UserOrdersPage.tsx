@@ -22,6 +22,9 @@ import {
   PackageCheck,
 } from "lucide-react";
 import type { IOrder } from "@/models/Order";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 type OrderStatus =
   | "pending"
@@ -43,35 +46,32 @@ const STATUS_MAP: Record<
   OrderStatus,
   {
     label: string;
-    color: string;
+    variant: "warning" | "info" | "secondary" | "success" | "destructive";
   }
 > = {
   pending: {
     label: "در انتظار تایید",
-    color:
-      "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-400",
+    variant: "warning",
   },
   confirmed: {
     label: "تایید شده",
-    color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400",
+    variant: "info",
   },
   processing: {
     label: "در حال پردازش",
-    color:
-      "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400",
+    variant: "secondary",
   },
   shipped: {
     label: "ارسال شده",
-    color: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-400",
+    variant: "info",
   },
   delivered: {
     label: "تحویل داده شده",
-    color:
-      "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400",
+    variant: "success",
   },
   cancelled: {
     label: "لغو شده",
-    color: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400",
+    variant: "destructive",
   },
 };
 
@@ -129,52 +129,53 @@ export default function UserOrdersPage({
   return (
     <div className="space-y-6">
       {/* هدر */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-6 max-md:p-4">
+      <Card className="gap-0 border-border p-4 shadow-sm sm:p-6">
         <div className="flex items-start justify-between">
-          <h2 className="text-xl font-bold text-gray-800 dark:text-gray-200 flex items-center gap-3 mb-4">
-            <span className="w-1.5 h-7 bg-sky-500 rounded-full"></span>
+          <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-foreground">
+            <span className="h-7 w-1.5 rounded-full bg-brand-accent"></span>
             سفارشات من
           </h2>
-          <span className="text-sm font-normal text-gray-400 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-xl">
+          <span className="rounded-lg bg-muted px-3 py-1 text-sm font-normal text-muted-foreground">
             کل سفارشات : {e2p(totalOrders)}
           </span>
         </div>
         {/* فیلتر */}
         <div className="flex flex-wrap gap-2">
           {FILTER_OPTIONS.map((opt) => (
-            <button
+            <Button
+              type="button"
               key={opt.value}
               onClick={() => changeFilter(opt.value)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition border cursor-pointer ${
+              variant={filter === opt.value ? "default" : "outline"}
+              className={`min-h-11 rounded-lg px-4 text-sm font-medium ${
                 filter === opt.value
-                  ? "bg-sky-700 text-white border-sky-700"
-                  : "bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-sky-500"
+                  ? "border-primary"
+                  : "border-border text-muted-foreground"
               }`}
             >
               {opt.label}
-            </button>
+            </Button>
           ))}
         </div>
-      </div>
+      </Card>
 
       {/* لیست سفارشات */}
       {orders.length === 0 ? (
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 p-16 text-center">
-          <Package className="w-12 h-12 mx-auto mb-4 text-gray-300 dark:text-gray-600" />
-          <p className="text-gray-400 mb-4">سفارشی در این دسته‌بندی یافت نشد</p>
-          <Link
-            href="/"
-            className="inline-block px-6 py-2.5 bg-sky-700 hover:bg-sky-600 text-white rounded-xl text-sm transition"
-          >
+        <Card className="items-center gap-0 border-border p-8 text-center shadow-sm sm:p-16">
+          <Package className="mx-auto mb-4 size-12 text-muted-foreground" />
+          <p className="mb-4 text-muted-foreground">سفارشی در این دسته‌بندی یافت نشد</p>
+          <Button asChild className="min-h-11 px-6">
+            <Link href="/">
             خرید کنید
-          </Link>
-        </div>
+            </Link>
+          </Button>
+        </Card>
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
             <div
               key={order._id}
-              className="bg-white dark:bg-gray-800 rounded-2xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden"
+              className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm"
             >
               {/* هدر سفارش */}
               <div
@@ -189,19 +190,21 @@ export default function UserOrdersPage({
                     toggleExpand(order._id);
                   }
                 }}
-                className="w-full flex items-center justify-between gap-2 p-2 sm:p-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition cursor-pointer"
+                className="flex w-full cursor-pointer items-center justify-between gap-2 p-2 transition-colors hover:bg-muted sm:p-4"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4 text-right">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-sky-50 dark:bg-sky-900/30 flex items-center justify-center">
-                    <PackageCheck className="w-5 h-5 text-sky-600" />
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <PackageCheck className="size-5 text-primary" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex min-w-0 items-center gap-1 sm:gap-2 mb-1">
-                      <p className="min-w-0 break-all font-mono text-[11px] sm:text-xs text-gray-400">
+                      <p className="min-w-0 break-all font-mono text-[11px] text-muted-foreground sm:text-xs">
                         {order.orderNumber}
                       </p>
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="icon-xs"
                         onClick={(event) => {
                           event.stopPropagation();
                           void handleCopyOrderNumber(order.orderNumber);
@@ -209,82 +212,78 @@ export default function UserOrdersPage({
                         onKeyDown={(event) => event.stopPropagation()}
                         aria-label="کپی شماره سفارش"
                         title="کپی شماره سفارش"
-                        className="p-1 rounded-md text-gray-400 hover:text-sky-600 hover:bg-sky-50 dark:hover:bg-gray-700 transition cursor-pointer"
+                        className="size-7 shrink-0 rounded-md bg-transparent text-muted-foreground hover:bg-transparent hover:text-primary"
                       >
                         <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
+                      </Button>
                     </div>
-                    <p className="font-bold text-gray-800 dark:text-gray-200">
+                    <p className="font-bold text-foreground">
                       {sp(order.totalPrice)} تومان
                     </p>
                   </div>
                 </div>
 
                 <div className="shrink-0 flex items-center gap-1 sm:gap-3">
-                  <span
-                    className={`text-xs px-3 py-1.5 rounded-full font-medium hidden sm:inline ${STATUS_MAP[order.status]?.color}`}
-                  >
+                  <Badge variant={STATUS_MAP[order.status].variant} className="hidden sm:inline-flex">
                     {STATUS_MAP[order.status]?.label}
-                  </span>
+                  </Badge>
                   <div className="text-left whitespace-nowrap">
-                    <p className="text-[10px] sm:text-xs text-gray-400">
+                    <p className="text-[10px] text-muted-foreground sm:text-xs">
                       {order.createdAt &&
                         e2p(
                           new Date(order.createdAt).toLocaleDateString("fa-IR"),
                         )}
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-muted-foreground">
                       {e2p(order.products?.length || 0)} محصول
                     </p>
                   </div>
                   {expandedId === order._id ? (
-                    <ChevronUp className="w-5 h-5 text-gray-400" />
+                    <ChevronUp className="size-5 text-muted-foreground" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-gray-400" />
+                    <ChevronDown className="size-5 text-muted-foreground" />
                   )}
                 </div>
               </div>
 
               {/* وضعیت موبایل */}
-              <div className="px-5 py-3 flex justify-end">
+              <div className="flex justify-end px-5 py-3">
                 <RetryPaymentButton order={order} />
               </div>
 
               <div className="sm:hidden px-5 pb-3">
-                <span
-                  className={`text-xs px-3 py-1.5 rounded-full font-medium ${STATUS_MAP[order.status]?.color}`}
-                >
+                <Badge variant={STATUS_MAP[order.status].variant}>
                   {STATUS_MAP[order.status]?.label}
-                </span>
+                </Badge>
               </div>
 
               {/* جزئیات بازشونده */}
               {expandedId === order._id && (
-                <div className="border-t border-gray-100 dark:border-gray-700 p-3 space-y-5 bg-gray-50/50 dark:bg-gray-700/30">
+                <div className="space-y-5 border-t border-border bg-muted/30 p-3">
                   {/* محصولات */}
                   <div>
-                    <h4 className="text-sm font-bold text-gray-600 dark:text-gray-400 mb-3 flex items-center gap-2">
+                    <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-foreground">
                       <Package className="w-4 h-4" /> محصولات سفارش
                     </h4>
                     <div className="space-y-2">
                       {order.products?.map((product, i) => (
                         <div
                           key={i}
-                          className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700 last:border-0"
+                          className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-0"
                         >
                           <div>
                             <Link
                               href={`/product/${product?.productId}`}
-                              className="text-sm font-medium text-sky-600"
+                              className="text-sm font-medium text-primary hover:underline"
                             >
                               {product.name}
                             </Link>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-muted-foreground">
                               {e2p(product.quantity)} عدد × {sp(product.price)}{" "}
                               تومان
                             </p>
                           </div>
-                          <p className="text-sm font-bold text-gray-700 dark:text-gray-300">
+                          <p className="text-sm font-bold text-foreground">
                             {sp(product.price * product.quantity)} تومان
                           </p>
                         </div>
@@ -294,10 +293,10 @@ export default function UserOrdersPage({
 
                   {/* Timeline پیگیری سفارش */}
                   <div>
-                    <h4 className="text-sm font-bold text-gray-600 dark:text-gray-400 mb-3 flex items-center gap-2">
+                    <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-foreground">
                       <ShoppingBag className="w-4 h-4" /> مراحل پیگیری سفارش
                     </h4>
-                    <div className="bg-white dark:bg-gray-800 rounded-xl p-4">
+                    <div className="rounded-lg border border-border bg-card p-4">
                       <OrderTimeline
                         status={order.status}
                         statusHistory={order.statusHistory}
@@ -312,28 +311,28 @@ export default function UserOrdersPage({
                   />
 
                   {order.cancelReason && order.status === "cancelled" && (
-                    <div className=" p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40 rounded-xl">
+                    <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-4">
                       <div className="flex items-baseline gap-1.5">
-                        <p className="text-xs font-bold text-red-600 dark:text-red-400 mb-1">
+                        <p className="mb-1 text-xs font-bold text-destructive">
                           دلیل لغو :
                         </p>
-                        <p className="text-sm text-red-700 dark:text-red-300">
+                        <p className="text-sm text-foreground">
                           {mapValueToLabel(order.cancelReason)}
                         </p>
                       </div>
                       <div className="flex items-baseline gap-1.5">
-                        <p className="text-xs font-bold text-red-600 dark:text-red-400 mb-1">
+                        <p className="mb-1 text-xs font-bold text-destructive">
                           توضیحات :
                         </p>
-                        <p className="text-sm text-red-700 dark:text-red-300">
+                        <p className="text-sm text-foreground">
                           {order.cancelDescription}
                         </p>
                       </div>
                       <div className="flex items-baseline gap-1.5">
-                        <p className="text-xs font-bold text-red-600 dark:text-red-400 mb-1">
+                        <p className="mb-1 text-xs font-bold text-destructive">
                           لغو کننده :
                         </p>
-                        <p className="text-sm text-red-700 dark:text-red-300">
+                        <p className="text-sm text-foreground">
                           {mapValueToLabel(order.whoCancelled)}
                         </p>
                       </div>
@@ -342,10 +341,10 @@ export default function UserOrdersPage({
 
                   {/* آدرس */}
                   <div>
-                    <h4 className="text-sm font-bold text-gray-600 dark:text-gray-400 mb-2 flex items-center gap-2">
+                    <h4 className="mb-2 flex items-center gap-2 text-sm font-bold text-foreground">
                       <MapPin className="w-4 h-4" /> آدرس تحویل
                     </h4>
-                    <div className="bg-white dark:bg-gray-800 rounded-xl p-3 text-sm text-gray-600 dark:text-gray-400">
+                    <div className="rounded-lg border border-border bg-card p-3 text-sm text-muted-foreground">
                       <p>
                         {order.shippingAddress?.title} —{" "}
                         {e2p(order.shippingAddress?.phoneNumber)}
@@ -354,50 +353,52 @@ export default function UserOrdersPage({
                         {order.shippingAddress?.city}،{" "}
                         {order.shippingAddress?.fullAddress}
                       </p>
-                      <p className="mt-1 text-xs text-gray-400">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         کد پستی: {e2p(order.shippingAddress?.postalCode)}
                       </p>
                     </div>
                   </div>
 
                   {/* خلاصه مالی */}
-                  <div className="bg-white dark:bg-gray-800 rounded-xl p-4 space-y-2">
-                    <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                  <div className="space-y-2 rounded-lg border border-border bg-card p-4">
+                    <div className="flex justify-between text-sm text-muted-foreground">
                       <span>جمع محصولات</span>
                       <span>{sp(order.subtotal)} تومان</span>
                     </div>
-                    <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400">
+                    <div className="flex justify-between text-sm text-muted-foreground">
                       <span>هزینه ارسال</span>
                       <span>{sp(order.shippingCost)} تومان</span>
                     </div>
                     {order.discountAmount > 0 && (
-                      <div className="flex justify-between text-sm text-green-600">
+                      <div className="flex justify-between text-sm text-success">
                         <span>تخفیف</span>
                         <span>- {sp(order.discountAmount)} تومان</span>
                       </div>
                     )}
-                    <div className="flex justify-between font-bold text-gray-800 dark:text-gray-200 border-t border-gray-100 dark:border-gray-700 pt-2 mt-2">
+                    <div className="mt-2 flex justify-between border-t border-border pt-2 font-bold text-foreground">
                       <span>جمع کل</span>
                       <span>{sp(order.totalPrice)} تومان</span>
                     </div>
                     {order.paymentStatus === "failed" && (
-                      <div className="flex justify-between items-center font-bold text-gray-800 dark:text-gray-200 border-t border-gray-100 dark:border-gray-700 pt-4 mt-2">
+                      <div className="mt-2 flex items-center justify-between border-t border-border pt-4 font-bold text-foreground">
                         <span>پرداخت ناموفق</span>
                         <RetryPaymentButton order={order} />
                       </div>
                     )}
                     {order.status !== "cancelled" &&
                       order.status === "pending" && (
-                        <div className="flex justify-between items-center font-bold text-gray-800 dark:text-gray-200 border-t border-gray-100 dark:border-gray-700 pt-4 mt-2">
+                        <div className="mt-2 flex items-center justify-between border-t border-border pt-4 font-bold text-foreground">
                           <span>عملیات</span>
                           <div className="flex items-center gap-2">
                             <RetryPaymentButton order={order} />
-                            <button
+                            <Button
+                              type="button"
+                              variant="destructive"
                               onClick={() => setShowCancelModal(true)}
-                              className="text-sm px-4 py-3 rounded-2xl cursor-pointer transition active:scale-95 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 hover:bg-red-600 hover:text-white dark:hover:bg-red-700 shadow-md dark:shadow-none font-medium"
+                              className="min-h-11 rounded-lg px-4 text-sm font-medium"
                             >
                               لغو سفارش
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       )}
@@ -405,7 +406,7 @@ export default function UserOrdersPage({
 
                   {/* شماره پیگیری */}
                   {order.trackingNumber && (
-                    <div className="flex items-center gap-2 text-sm bg-sky-50 dark:bg-sky-900/20 text-sky-700 dark:text-sky-400 p-3 rounded-xl">
+                    <div className="flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/10 p-3 text-sm text-primary">
                       <Calendar className="w-4 h-4" />
                       شماره پیگیری:{" "}
                       <span className="font-mono font-bold">
@@ -502,7 +503,7 @@ function RetryPaymentButton({ order }: RetryPaymentButtonProps) {
     <div className="flex flex-col items-start gap-2">
       {(isPendingOrder || isFailedOrder) && (
         <p
-          className={`text-xs ${expired ? "text-red-600 dark:text-red-400" : "text-gray-500 dark:text-gray-400"}`}
+          className={`text-xs ${expired ? "text-destructive" : "text-muted-foreground"}`}
           aria-live="polite"
         >
           {expired
@@ -510,14 +511,15 @@ function RetryPaymentButton({ order }: RetryPaymentButtonProps) {
             : `زمان باقی‌مانده برای پرداخت: ${e2p(`${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`)}`}
         </p>
       )}
-      <button
+      <Button
         type="button"
+        variant="outline"
         onClick={handleRetry}
         disabled={isPending || ((isPendingOrder || isFailedOrder) && expired)}
-        className="text-sm px-4 py-3 rounded-2xl cursor-pointer transition active:scale-95 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 hover:bg-amber-600 hover:text-white dark:hover:bg-amber-700 shadow-md dark:shadow-none font-medium"
+        className="min-h-11 rounded-lg border-warning/30 bg-warning/10 px-4 text-sm font-medium text-warning hover:border-warning hover:bg-warning hover:text-warning-foreground"
       >
         {isPending ? "در حال اتصال..." : "پرداخت مجدد"}
-      </button>
+      </Button>
     </div>
   );
 }

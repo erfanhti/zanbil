@@ -7,7 +7,7 @@ export default function HomeCategoryPromos() {
       <Link
         href="/filter"
         aria-label="مشاهده محصولات دیجیتال"
-        className="group relative mx-auto block aspect-[3] w-full overflow-hidden rounded-2xl bg-sky-50 shadow-sm ring-1 ring-black/5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-400 sm:rounded-3xl"
+        className="group relative mx-auto block aspect-[3] w-full overflow-hidden rounded-lg border border-border bg-muted shadow-sm outline-none transition-shadow duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none sm:rounded-xl"
       >
         <Image
           src="/images/photo_2026-11-23_00-34-57.jpg"

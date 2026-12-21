@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Image as ImageIcon } from "lucide-react";
+import { Image as ImageIcon, Star } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
 import { e2p, sp } from "@/utils/replaceNumbers";
 import type { IProduct } from "@/models/Product";
 import DiscountCountdown from "@/components/modules/mainPage/DiscountCountdown";
@@ -20,64 +22,79 @@ function ProductCard({ product }: ProductCardProps) {
     typeof product.category === "object" ? product.category?.name : undefined;
 
   return (
-    <Link href={`/product/${product._id}`} className="block h-full">
-      <article className="group flex h-full flex-col overflow-hidden rounded-[1.65rem] border border-gray-100 bg-white p-3 shadow-[0_10px_30px_rgba(25,25,25,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_38px_rgba(25,25,25,0.12)] dark:border-gray-700 dark:bg-gray-800 sm:p-4">
-        <div className="relative aspect-square w-full overflow-hidden rounded-[1.15rem] bg-[#efeee9] dark:bg-gray-700">
+    <Link
+      href={`/product/${product._id}`}
+      className="group block h-full rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card p-3 text-card-foreground shadow-[0_4px_12px_rgba(15,23,42,0.12)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,23,42,0.16)] motion-reduce:transform-none motion-reduce:transition-none dark:shadow-none sm:p-4">
+        <div className="relative aspect-square w-full overflow-hidden rounded-md bg-muted">
           {product.images.length > 0 ? (
             <Image
               src={product.images[0].url}
               alt={product.name}
               fill
-              sizes="(max-width: 640px) 45vw, (max-width: 1200px) 30vw, 260px"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              sizes="(max-width: 640px) 45vw, (max-width: 1200px) 45vw, 420px"
+              className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
             />
           ) : (
-            <div className="flex h-full items-center justify-center">
-              <ImageIcon
-                aria-hidden="true"
-                className="h-10 w-10 text-gray-400 dark:text-gray-500"
-              />
+            <div className="flex h-full items-center justify-center text-muted-foreground">
+              <ImageIcon aria-hidden="true" className="size-10" />
             </div>
           )}
 
           {pricing.hasActiveDiscount && (
-            <span className="absolute right-2.5 top-2.5 rounded-full bg-[#d92f42] px-3 py-1.5 text-xs font-extrabold text-white shadow-sm">
+            <Badge
+              variant="accent"
+              className="absolute inset-s-2 top-2 h-7 border-0 shadow-sm"
+            >
               {e2p(product.discount)}٪ تخفیف
-            </span>
+            </Badge>
           )}
 
           {pricing.hasActiveDiscount && product.discountEndsAt && (
             <DiscountCountdown
               endsAt={product.discountEndsAt}
-              className="absolute inset-x-2.5 bottom-2.5 flex max-w-none justify-between rounded-xl bg-[#19171c] px-3 py-2.5 text-white shadow-none"
+              variant="card"
+              className="absolute inset-x-2 bottom-2 max-w-none justify-between rounded-lg px-2 py-2 shadow-none"
             />
           )}
         </div>
 
-        <div className="flex grow flex-col px-1 pt-4 sm:px-2 sm:pt-5">
-          <div className="mb-1 min-h-4 text-xs font-medium text-gray-500 dark:text-gray-400">
+        <div className="flex grow flex-col px-1 pt-3 sm:px-2 sm:pt-4">
+          <div className="mb-1 min-h-5 text-xs font-medium text-muted-foreground">
             {categoryName ?? ""}
           </div>
-          <h2 className="line-clamp-2 min-h-12 text-sm font-extrabold leading-6 text-gray-900 dark:text-gray-100 sm:text-base">
+          <h2 className="line-clamp-2 min-h-12 text-sm font-semibold leading-6 text-foreground sm:text-base">
             {product.name}
           </h2>
 
+          <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1 font-medium text-foreground">
+              <Star
+                aria-hidden="true"
+                className="size-4 fill-warning-soft text-warning-soft"
+              />
+              {e2p(product.rating)}
+            </span>
+            <span>({e2p(product.numReviews)} نظر)</span>
+          </div>
+
           <div
-            className="mt-auto flex min-h-10 flex-wrap items-baseline justify-start gap-x-2 gap-y-1 pt-2"
+            className="mt-auto flex min-h-11 flex-wrap items-baseline gap-x-2 gap-y-1 pt-2"
             dir="rtl"
           >
             {product.stock === 0 ? (
-              <span className="text-md font-medium text-gray-400">ناموجود</span>
+              <Badge variant="destructive">ناموجود</Badge>
             ) : (
               <>
-                <span className="text-base font-black tracking-tight text-gray-950 dark:text-white sm:text-lg">
+                <span className="text-base font-bold tracking-tight text-foreground sm:text-lg">
                   {sp(pricing.finalPrice)}
                 </span>
-                <span className="text-md font-medium text-gray-500 dark:text-gray-400">
+                <span className="text-sm font-medium text-muted-foreground">
                   تومان
                 </span>
                 {pricing.hasActiveDiscount && (
-                  <span className="mr-1 text-md text-gray-400 line-through dark:text-gray-500">
+                  <span className="text-sm text-muted-foreground line-through">
                     {sp(product.price)}
                   </span>
                 )}

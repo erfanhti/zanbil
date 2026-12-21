@@ -9,6 +9,7 @@ import ProductReviewsSection, {
   type ProductReview,
 } from "./ProductReviewsSection";
 import type { IProduct } from "@/models/Product";
+import { Badge } from "@/components/ui/badge";
 
 export type TabProduct = Omit<IProduct, "category"> & {
   category: {
@@ -65,9 +66,9 @@ export default function TabSectionsClient({
   const reviewsCount = reviews.length;
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
       {/* Tab bar */}
-      <div className="flex border-b border-gray-200 dark:border-gray-700 overflow-x-auto scrollbar-none">
+      <div className="flex overflow-x-auto border-b border-border scrollbar-none">
         {TABS.map((tab) => {
           const isActive = activeTab === tab.id;
 
@@ -76,30 +77,30 @@ export default function TabSectionsClient({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-4 text-sm font-bold transition whitespace-nowrap border-b-2 cursor-pointer ${
+              className={`flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-4 py-4 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring motion-reduce:transition-none ${
                 isActive
-                  ? "border-sky-600 text-sky-600 dark:text-sky-400"
-                  : "border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
+                  ? "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <tab.icon size={16} />
+              <tab.icon aria-hidden="true" size={16} />
 
               {tab.label}
 
               {tab.id === "reviews" && reviewsCount > 0 && (
-                <span className="bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 text-xs font-bold px-2 py-0.5 rounded-full">
+                <Badge variant="muted" className="h-5 px-2 text-xs font-bold">
                   {e2p(reviewsCount)}
-                </span>
+                </Badge>
               )}
             </button>
           );
         })}
       </div>
 
-      <div className="p-3">
+      <div className="p-3 sm:p-4">
         {/* Description */}
         <div className={activeTab === "desc" ? "block" : "hidden"}>
-          <div className="prose prose-sm max-w-none dark:prose-invert text-gray-700 dark:text-gray-300 leading-8">
+          <div className="prose prose-sm max-w-none leading-8 text-foreground dark:prose-invert">
             <p>{product.description}</p>
           </div>
         </div>
