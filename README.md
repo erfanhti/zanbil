@@ -52,11 +52,31 @@
 
 ## تصاویر رابط کاربری
 
-تصاویر زیر از `public/screenshots/mobile/` بارگذاری می‌شوند و در GitHub نیز قابل مشاهده‌اند.
+تصاویر دسکتاپ و موبایل از پوشهٔ `public/screenshots/` نمایش داده شده‌اند. نام فایل‌های موبایل در این مجموعه شماره‌گذاری روشنی برای هر صفحه ندارند؛ بنابراین برای جلوگیری از نسبت‌دادن عنوان اشتباه، آن‌ها با نام فایلشان فهرست شده‌اند.
 
-| صفحهٔ اصلی در موبایل | جزئیات محصول در موبایل | سبد خرید در موبایل |
+### دسکتاپ
+
+| تصویر دسکتاپ ۱ | تصویر دسکتاپ ۲ |
+| --- | --- |
+| <img src="public/screenshots/desktop/desktop-1.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۱" width="600"> | <img src="public/screenshots/desktop/desktop-2.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۲" width="600"> |
+
+| تصویر دسکتاپ ۳ | تصویر دسکتاپ ۴ |
+| --- | --- |
+| <img src="public/screenshots/desktop/desktop-3.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۳" width="600"> | <img src="public/screenshots/desktop/desktop-4.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۴" width="600"> |
+
+| تصویر دسکتاپ ۵ |
+| --- |
+| <img src="public/screenshots/desktop/desktop-5.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۵" width="600"> |
+
+### موبایل
+
+| `mobile-iPhone_17_Pro_Max.png` | `mobile-iPhone_17_Pro_Max (1).png` | `mobile-iPhone_17_Pro_Max (2).png` |
 | --- | --- | --- |
-| <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max.png" alt="نمای موبایلی صفحهٔ اصلی فروشگاه زنبیل" width="230"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(1).png" alt="نمای موبایلی صفحهٔ جزئیات محصول" width="230"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(2).png" alt="نمای موبایلی سبد خرید" width="230"> |
+| <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max.png" alt="اسکرین‌شات موبایل" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(1).png" alt="اسکرین‌شات موبایل شمارهٔ ۱" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(2).png" alt="اسکرین‌شات موبایل شمارهٔ ۲" width="180"> |
+
+| `mobile-iPhone_17_Pro_Max (3).png` | `mobile-iPhone_17_Pro_Max (4).png` | `mobile-iPhone_17_Pro_Max (5).png` |
+| --- | --- | --- |
+| <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(3).png" alt="اسکرین‌شات موبایل شمارهٔ ۳" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(4).png" alt="اسکرین‌شات موبایل شمارهٔ ۴" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(5).png" alt="اسکرین‌شات موبایل شمارهٔ ۵" width="180"> |
 
 ## ویژگی‌ها
 
