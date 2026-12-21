@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Store,
   Menu,
   Heart,
   X,
@@ -13,6 +12,7 @@ import {
   BriefcaseBusiness,
   PackageSearch,
   Search,
+  Handbag,
 } from "lucide-react";
 import HeaderSearch from "../modules/mainPage/HeaderSearch";
 import UserPanelButton from "../elements/UserPanelButton";
@@ -58,8 +58,8 @@ export default function HeaderClient({ session }: HeaderClientProps) {
               </Button>
 
               <Link href="/" className="group flex items-center gap-2.5">
-                <span className="flex size-11 items-center justify-center rounded-lg bg-primary">
-                  <Store
+                <span className="flex size-11 items-center justify-center rounded-lg bg-brand-accent">
+                  <Handbag
                     aria-hidden="true"
                     className="size-6 text-primary-foreground"
                     strokeWidth={2}
@@ -67,10 +67,10 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 </span>
                 <span className="hidden flex-col sm:flex">
                   <span className="text-xl font-bold leading-none tracking-tight text-foreground">
-                    نکست شاپ
+                    زنبیل
                   </span>
                   <span className="mt-1 text-[10px] font-semibold tracking-widest text-primary">
-                    Next.js Shop
+                    Zanbil
                   </span>
                 </span>
               </Link>
@@ -171,13 +171,13 @@ export default function HeaderClient({ session }: HeaderClientProps) {
           <SheetHeader className="flex-row items-center justify-between border-b border-border bg-muted/30 p-4">
             <div className="flex items-center gap-2">
               <span className="flex size-10 items-center justify-center rounded-lg bg-primary">
-                <Store
+                <Handbag
                   aria-hidden="true"
                   className="size-5 text-primary-foreground"
                   strokeWidth={2}
                 />
               </span>
-              <SheetTitle className="text-lg">نکست شاپ</SheetTitle>
+              <SheetTitle className="text-lg">زنبیل</SheetTitle>
             </div>
             <SheetClose asChild>
               <Button

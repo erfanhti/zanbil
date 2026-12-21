@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "فروشگاه آنلاین",
-  description: "خرید آنلاین محصولات متنوع با ارسال مطمئن در نکست شاپ.",
+  description: "خرید آنلاین محصولات متنوع با ارسال مطمئن در زنبیل.",
 };
 import ErrorPage from "@/components/templates/ErrorPage";
 import { getHomePageData } from "@/actions/homeActions";

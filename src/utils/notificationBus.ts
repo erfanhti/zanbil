@@ -15,14 +15,14 @@ interface NotificationBus {
 }
 
 const globalForNotificationBus = globalThis as typeof globalThis & {
-  __nextShopNotificationBus?: NotificationBus;
+  __zanbilNotificationBus?: NotificationBus;
 };
 
 const bus: NotificationBus =
-  globalForNotificationBus.__nextShopNotificationBus ?? {
+  globalForNotificationBus.__zanbilNotificationBus ?? {
     listeners: new Map(),
   };
-globalForNotificationBus.__nextShopNotificationBus = bus;
+globalForNotificationBus.__zanbilNotificationBus = bus;
 
 export function subscribeToNotifications(
   recipientId: string,

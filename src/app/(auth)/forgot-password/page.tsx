@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "بازیابی رمز عبور",
-  description: "رمز عبور حساب کاربری نکست شاپ خود را بازیابی کنید.",
+  description: "رمز عبور حساب کاربری زنبیل خود را بازیابی کنید.",
   robots: { index: false, follow: false },
 };
 

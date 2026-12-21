@@ -88,7 +88,7 @@ function HeroBanner({ slides = [] }: HeroBannerProps) {
           <div className="flex min-w-0 flex-col items-start gap-4 sm:gap-5 lg:col-span-6">
             <Badge variant="outline" className="h-auto gap-1.5 rounded-full border-primary-foreground/25 bg-primary-foreground/10 px-3 py-1.5 text-xs text-primary-foreground backdrop-blur-sm">
               <Sparkles aria-hidden="true" className="size-3.5" />
-              فروشگاه اینترنتی نکست شاپ
+              فروشگاه اینترنتی زنبیل
             </Badge>
 
             <h1 className="text-2xl font-black leading-tight text-primary-foreground sm:text-3xl md:text-5xl">

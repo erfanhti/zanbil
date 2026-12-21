@@ -1,4 +1,4 @@
-# Next Shop Coding Style
+# Zanbil Coding Style
 
 These conventions describe the current TypeScript, React, Next.js, and UI patterns in the repository. Preserve the quality of the file being edited and do not broaden an unrelated change.
 

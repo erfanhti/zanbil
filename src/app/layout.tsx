@@ -10,12 +10,12 @@ export const metadata: Metadata = {
     process.env.BASE_URL ?? "http://localhost:3000",
   ),
   title: {
-    default: "نکست شاپ",
-    template: "%s | نکست شاپ",
+    default: "زنبیل",
+    template: "%s | زنبیل",
   },
-  description: "خرید آنلاین محصولات با تجربه‌ای ساده و مطمئن در نکست شاپ",
+  description: "خرید آنلاین محصولات با تجربه‌ای ساده و مطمئن در زنبیل",
   openGraph: {
-    siteName: "نکست شاپ",
+    siteName: "زنبیل",
     locale: "fa_IR",
     type: "website",
     images: [

@@ -1,6 +1,6 @@
-# Next Shop Database Guide
+# Zanbil Database Guide
 
-This document describes the MongoDB and Mongoose implementation currently used by Next Shop. It is a guide for working with the existing models, relations, query patterns, and consistency boundaries.
+This document describes the MongoDB and Mongoose implementation currently used by Zanbil. It is a guide for working with the existing models, relations, query patterns, and consistency boundaries.
 
 ## Connection Management
 

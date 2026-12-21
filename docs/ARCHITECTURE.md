@@ -1,4 +1,4 @@
-# Next Shop Architecture
+# Zanbil Architecture
 
 This document describes the architecture that exists in the repository today. It is intentionally implementation-oriented: new features should follow these boundaries unless a deliberate architectural change is agreed first.
 

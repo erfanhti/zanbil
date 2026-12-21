@@ -22,11 +22,11 @@ export default function ResetPasswordEmail({
   return (
     <Html dir="rtl" lang="fa">
       <Head />
-      <Preview>لینک بازیابی رمز عبور شما در نکست شاپ</Preview>
+      <Preview>لینک بازیابی رمز عبور شما در زنبیل</Preview>
       <Body style={main}>
         <Container style={container}>
           <Section style={header}>
-            <Heading style={logoText}>نکست شاپ</Heading>
+            <Heading style={logoText}>زنبیل</Heading>
           </Section>
 
           <Section style={section}>
@@ -54,7 +54,7 @@ export default function ResetPasswordEmail({
 
           <Section style={section}>
             <Text style={footer}>
-              این ایمیل به‌صورت خودکار از سمت فروشگاه نکست شاپ ارسال شده است.
+              این ایمیل به‌صورت خودکار از سمت فروشگاه زنبیل ارسال شده است.
             </Text>
           </Section>
         </Container>

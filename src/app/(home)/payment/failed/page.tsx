@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "پرداخت ناموفق",
-  description: "نتیجه پرداخت سفارش و راهنمای بررسی دوباره آن در نکست شاپ.",
+  description: "نتیجه پرداخت سفارش و راهنمای بررسی دوباره آن در زنبیل.",
   robots: { index: false, follow: false },
 };
 

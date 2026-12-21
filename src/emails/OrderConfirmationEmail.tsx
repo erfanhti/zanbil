@@ -41,7 +41,7 @@ export default function OrderConfirmationEmail({
         <Container style={container}>
           {/* هدر */}
           <Section style={header}>
-            <Heading style={logoText}>نکست شاپ</Heading>
+            <Heading style={logoText}>زنبیل</Heading>
           </Section>
 
           {/* پیام موفقیت */}
@@ -171,7 +171,7 @@ export default function OrderConfirmationEmail({
 
           <Section style={section}>
             <Text style={footer}>
-              این ایمیل به‌صورت خودکار از سمت فروشگاه نکست شاپ ارسال شده است.
+              این ایمیل به‌صورت خودکار از سمت فروشگاه زنبیل ارسال شده است.
             </Text>
           </Section>
         </Container>

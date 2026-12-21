@@ -36,7 +36,7 @@ export async function checkRateLimit(
   }
 
   const digest = createHash("sha256").update(identifier).digest("hex");
-  const key = `next-shop:rate-limit:${scope}:${digest}`;
+  const key = `zanbil:rate-limit:${scope}:${digest}`;
   const response = await fetch(config.restUrl, {
     method: "POST",
     headers: {

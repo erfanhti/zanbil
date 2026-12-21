@@ -70,7 +70,7 @@ export async function sendResetPasswordEmail(
     const { data, error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: userEmail,
-      subject: "بازیابی رمز عبور - نکست شاپ",
+      subject: "بازیابی رمز عبور - زنبیل",
       react: ResetPasswordEmail({ resetUrl, userName }),
     });
 

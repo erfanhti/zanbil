@@ -9,11 +9,11 @@ if (!atlasUri) {
 
 const sourceDb = new Mongo("mongodb://127.0.0.1:27017").getDB("test");
 const targetConnection = new Mongo(atlasUri);
-const targetDb = targetConnection.getDB("next-shop");
+const targetDb = targetConnection.getDB("zanbil");
 
-if (targetDb.getName() !== "next-shop") {
+if (targetDb.getName() !== "zanbil") {
   throw new Error(
-    `The Atlas URI must select the next-shop database; received ${targetDb.getName()}`,
+    `The Atlas URI must select the zanbil database; received ${targetDb.getName()}`,
   );
 }
 
@@ -131,4 +131,4 @@ for (const plan of collectionPlans) {
   print(`${plan.name}: ${targetCount} documents copied and verified`);
 }
 
-print("Migration completed. Source database: local test; target database: Atlas next-shop.");
+print("Migration completed. Source database: local test; target database: Atlas zanbil.");

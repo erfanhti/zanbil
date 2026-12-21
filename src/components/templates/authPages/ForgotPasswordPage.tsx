@@ -47,7 +47,7 @@ function ForgotPasswordPage() {
             <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#1A659E] text-white">
               <ShoppingBag size={21} />
             </span>
-            <span className="text-lg font-extrabold">نکست شاپ</span>
+            <span className="text-lg font-extrabold">زنبیل</span>
           </Link>
 
           <div className="mb-8">

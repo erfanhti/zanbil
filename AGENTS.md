@@ -1,10 +1,10 @@
-# AGENTS.md — Guide for AI Agents (Codex / Claude / Copilot) on the Next Shop Project
+# AGENTS.md — Guide for AI Agents (Codex / Claude / Copilot) on the Zanbil Project
 
 This file is the primary entry point for any AI tool working on this repo. Read this file and the relevant docs under `docs/` before making any changes.
 
 ## Project Overview
 
-Next Shop (نکست شاپ) is a Persian-language, full-stack e-commerce application built as a portfolio project. It has three main surfaces:
+Zanbil (زنبیل) is a Persian-language, full-stack e-commerce application built as a portfolio project. It has three main surfaces:
 
 - **Storefront** — public store (`src/app/(home)`)
 - **User Dashboard** — customer account area (`src/app/dashboard`)

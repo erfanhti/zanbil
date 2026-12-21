@@ -35,7 +35,7 @@ export async function generateMetadata({
     if (!product) {
       return {
         title: "محصول پیدا نشد",
-        description: "محصول موردنظر در نکست شاپ پیدا نشد.",
+        description: "محصول موردنظر در زنبیل پیدا نشد.",
       };
     }
 
@@ -56,7 +56,7 @@ export async function generateMetadata({
     console.error("Product metadata error:", error);
     return {
       title: "جزئیات محصول",
-      description: "مشاهده جزئیات و خرید محصولات در نکست شاپ.",
+      description: "مشاهده جزئیات و خرید محصولات در زنبیل.",
     };
   }
 }

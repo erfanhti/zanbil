@@ -3,7 +3,7 @@ import {
   type NotificationEvent,
 } from "@/utils/notificationBus";
 
-const CHANNEL_PREFIX = "next-shop:notifications:";
+const CHANNEL_PREFIX = "zanbil:notifications:";
 
 export function getNotificationChannel(recipientId: string): string {
   return `${CHANNEL_PREFIX}${recipientId}`;

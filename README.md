@@ -1,13 +1,13 @@
 <div align="center">
 
-<h1>نکست‌شاپ | Next Shop</h1>
+<h1>زنبیل</h1>
 
 <h3>فروشگاه اینترنتی فول‌استک فارسی، راست‌چین و واکنش‌گرا</h3>
 
 <p>نمونه‌کار فول‌استک با فروشگاه عمومی، حساب مشتری و پنل مدیریت؛ پیاده‌سازی‌شده با Next.js، TypeScript و MongoDB.</p>
 
 <p>
-  <a href="https://full-stack-online-shop-blush.vercel.app/"><img src="https://img.shields.io/badge/Live%20Demo-Vercel-000?style=for-the-badge&logo=vercel" alt="دموی زنده نکست‌شاپ"></a>
+  <a href="https://full-stack-online-shop-blush.vercel.app/"><img src="https://img.shields.io/badge/Live%20Demo-Vercel-000?style=for-the-badge&logo=vercel" alt="دموی زنده زنبیل"></a>
   <a href="https://github.com/erfanhti/online-shop"><img src="https://img.shields.io/badge/GitHub-مشاهده_مخزن-181717?style=for-the-badge&logo=github" alt="مخزن GitHub"></a>
 </p>
 
@@ -29,13 +29,13 @@
 
 ## معرفی
 
-نکست‌شاپ یک فروشگاه اینترنتی فارسی با رابط راست‌چین است. پروژه سه بخش مرتبط دارد: فروشگاه عمومی برای بازدید و خرید، داشبورد مشتری برای مدیریت حساب و سفارش‌ها، و پنل مدیریت برای اداره کاتالوگ و عملیات فروشگاه.
+زنبیل یک فروشگاه اینترنتی فارسی با رابط راست‌چین است. پروژه سه بخش مرتبط دارد: فروشگاه عمومی برای بازدید و خرید، داشبورد مشتری برای مدیریت حساب و سفارش‌ها، و پنل مدیریت برای اداره کاتالوگ و عملیات فروشگاه.
 
 تمرکز فنی پروژه روی الگوی Server-first در Next.js، مرزبندی دسترسی‌ها و صحت جریان‌های حساس فروشگاه است؛ از جمله تأیید پرداخت، به‌روزرسانی موجودی، استفاده از کوپن و ثبت تراکنش‌های کیف پول.
 
 ## دموی زنده
 
-**[ورود به فروشگاه نکست‌شاپ](https://full-stack-online-shop-blush.vercel.app/)** · [مشاهده مخزن در GitHub](https://github.com/erfanhti/online-shop)
+**[ورود به فروشگاه زنبیل](https://full-stack-online-shop-blush.vercel.app/)** · [مشاهده مخزن در GitHub](https://github.com/erfanhti/online-shop)
 
 - [جدیدترین محصولات](https://full-stack-online-shop-blush.vercel.app/filter?sort=newest)
 - [محصولات تخفیف‌دار](https://full-stack-online-shop-blush.vercel.app/filter?hasDiscount=true&sort=discount_desc)
@@ -47,7 +47,7 @@
 
 | صفحه اصلی در موبایل | صفحه اصلی در تبلت |
 | --- | --- |
-| <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max.png" alt="صفحه اصلی نکست‌شاپ در موبایل" width="220"> | <img src="public/screenshots/tablet/mobile-iPad_Air.png" alt="صفحه اصلی نکست‌شاپ در تبلت" width="420"> |
+| <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max.png" alt="صفحه اصلی زنبیل در موبایل" width="220"> | <img src="public/screenshots/tablet/mobile-iPad_Air.png" alt="صفحه اصلی زنبیل در تبلت" width="420"> |
 
 | جزئیات محصول | سبد خرید |
 | --- | --- |

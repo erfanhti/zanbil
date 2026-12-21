@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "ثبت‌نام",
-  description: "برای خرید سریع‌تر و مدیریت سفارش‌ها در نکست شاپ ثبت‌نام کنید.",
+  description: "برای خرید سریع‌تر و مدیریت سفارش‌ها در زنبیل ثبت‌نام کنید.",
   robots: { index: false, follow: false },
 };
 

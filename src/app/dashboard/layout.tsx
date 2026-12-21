@@ -12,7 +12,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "داشبورد کاربر",
-  description: "مدیریت حساب کاربری، سفارش‌ها و علاقه‌مندی‌ها در نکست شاپ.",
+  description: "مدیریت حساب کاربری، سفارش‌ها و علاقه‌مندی‌ها در زنبیل.",
   robots: { index: false, follow: false },
 };
 

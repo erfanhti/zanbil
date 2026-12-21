@@ -35,7 +35,7 @@ function HomePage({
           <section className="flex flex-col max-sm:-mx-4 max-sm:-mt-4 max-sm:rounded-none gap-4 overflow-hidden rounded-lg bg-linear-to-l from-brand-secondary via-primary to-brand p-4 text-primary-foreground shadow-lg sm:gap-6 sm:rounded-xl sm:p-6 lg:grid lg:grid-cols-[0.8fr_1.6fr] lg:items-center lg:gap-4 lg:p-7 xl:grid-cols-[0.75fr_1.75fr]">
             <div className="order-2 flex flex-col items-start gap-3 text-right sm:gap-4 lg:order-1 lg:pr-2">
               <Badge variant="outline" className="h-auto rounded-full border-primary-foreground/25 bg-primary-foreground/10 px-3 py-1.5 text-xs text-primary-foreground backdrop-blur-sm">
-                فروشگاه اینترنتی نکست شاپ
+                فروشگاه اینترنتی زنبیل
               </Badge>
               <h1 className="text-2xl font-black leading-tight text-primary-foreground sm:text-3xl xl:text-4xl">
                 خرید آسان، تحویل سریع
@@ -49,7 +49,7 @@ function HomePage({
                 همین حالا خرید خود را شروع کنید.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button asChild variant="default" className="h-11 min-h-11 rounded-lg border-transparent bg-brand-accent px-4 font-bold text-accent-foreground shadow-md hover:bg-brand-accent hover:text-accent-foreground hover:shadow-lg">
+                <Button asChild variant="default" className="h-11 min-h-11 rounded-lg border-transparent bg-brand-accent px-4 font-bold text-primary-foreground shadow-md hover:bg-brand-accent hover:shadow-lg">
                   <Link href="/filter">مشاهده محصولات</Link>
                 </Button>
                 <span className="text-xs font-medium text-primary-foreground/90 sm:text-sm">

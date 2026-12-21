@@ -27,7 +27,7 @@ describe("checkRateLimit", () => {
       "EVAL",
       expect.stringContaining("redis.call('INCR'"),
       "1",
-      expect.stringMatching(/^next-shop:rate-limit:signup:[a-f0-9]{64}$/),
+      expect.stringMatching(/^zanbil:rate-limit:signup:[a-f0-9]{64}$/),
       "60",
     ]);
   });

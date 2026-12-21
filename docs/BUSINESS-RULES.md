@@ -1,4 +1,4 @@
-# BUSINESS-RULES.md — Next Shop Business Rules
+# BUSINESS-RULES.md — Zanbil Business Rules
 
 This document records the current behavior of the application and serves as a decision-making reference for future changes. These rules are extracted from the existing implementation; whenever the code changes, this document must be updated as well.
 

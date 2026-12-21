@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, Store } from "lucide-react";
+import { Heart, Handbag } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -22,15 +22,15 @@ const Footer = () => {
           <div className="flex flex-col space-y-4 md:col-span-1">
             <div className="flex items-center gap-2 text-secondary-foreground font-bold text-xl">
               <Link href="/" className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground">
-                <div className="rounded-xl bg-primary p-2.5 text-primary-foreground">
-                  <Store size={26} color="white" strokeWidth={2} />
+                <div className="rounded-xl bg-brand-accent p-2.5 text-primary-foreground">
+                  <Handbag size={26} color="white" strokeWidth={2} />
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xl font-black tracking-tight leading-none">
-                    نکست شاپ
+                    زنبیل
                   </span>
                   <span className="text-[10px] font-bold tracking-widest text-secondary-foreground/70 uppercase">
-                    Next.js Shop
+                    Zanbil
                   </span>
                 </div>
               </Link>

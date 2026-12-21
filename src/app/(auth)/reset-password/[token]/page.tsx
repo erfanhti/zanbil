@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "تغییر رمز عبور",
-  description: "رمز عبور جدیدی برای حساب کاربری نکست شاپ تنظیم کنید.",
+  description: "رمز عبور جدیدی برای حساب کاربری زنبیل تنظیم کنید.",
   robots: { index: false, follow: false },
 };
 import { Suspense } from "react";

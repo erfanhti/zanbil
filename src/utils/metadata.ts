@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const siteName = "نکست شاپ";
+const siteName = "زنبیل";
 
 export function createPageMetadata(
   title: string,

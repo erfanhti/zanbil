@@ -11,7 +11,7 @@ import { cleanUserCart } from "@/utils/cleanUserCart";
 
 export const metadata: Metadata = {
   title: "سبد خرید",
-  description: "محصولات انتخاب‌شده خود را در سبد خرید نکست شاپ بررسی کنید.",
+  description: "محصولات انتخاب‌شده خود را در سبد خرید زنبیل بررسی کنید.",
   robots: { index: false, follow: false },
 };
 import PageSkeleton from "@/components/skeletons/PageSkeletons";

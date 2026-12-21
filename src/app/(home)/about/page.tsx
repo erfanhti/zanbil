@@ -6,15 +6,15 @@ import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = createPageMetadata(
   "درباره ما",
-  "با نکست شاپ و تجربه خرید آنلاین ساده، مطمئن و مشتری‌محور آن آشنا شوید.",
+  "با زنبیل و تجربه خرید آنلاین ساده، مطمئن و مشتری‌محور آن آشنا شوید.",
 );
 
 export default function AboutPage() {
   return (
     <PublicInfoPage
-      eyebrow="آشنایی با نکست شاپ"
+      eyebrow="آشنایی با زنبیل"
       title="درباره ما"
-      description="نکست شاپ با هدف ساختن تجربه‌ای ساده، مطمئن و دوست‌داشتنی برای خرید آنلاین شکل گرفته است."
+      description="زنبیل با هدف ساختن تجربه‌ای ساده، مطمئن و دوست‌داشتنی برای خرید آنلاین شکل گرفته است."
       icon={Store}
       designSystem
     >

@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "پنل مدیریت",
-  description: "مدیریت محصولات، سفارش‌ها و تنظیمات فروشگاه نکست شاپ.",
+  description: "مدیریت محصولات، سفارش‌ها و تنظیمات فروشگاه زنبیل.",
   robots: { index: false, follow: false },
 };
 

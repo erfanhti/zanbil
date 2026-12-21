@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = createPageMetadata(
   "تماس با ما",
-  "برای دریافت راهنمایی و پشتیبانی خرید آنلاین با تیم نکست شاپ در ارتباط باشید.",
+  "برای دریافت راهنمایی و پشتیبانی خرید آنلاین با تیم زنبیل در ارتباط باشید.",
 );
 
 
@@ -22,11 +22,11 @@ export default function ContactPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         {[
           { icon: Phone, title: "تلفن پشتیبانی", text: "۰۲۱-۱۲۳۴۵۶۷۸" },
-          { icon: Mail, title: "ایمیل", text: "support@nextshop.ir" },
+          { icon: Mail, title: "ایمیل", text: "support@zanbil.ir" },
           {
             icon: MapPin,
             title: "نشانی",
-            text: "تهران، خیابان ولیعصر، مجتمع نکست شاپ",
+            text: "تهران، خیابان ولیعصر، مجتمع زنبیل",
           },
           {
             icon: Clock,

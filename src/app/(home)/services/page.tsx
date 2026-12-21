@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = createPageMetadata(
   "خدمات ما",
-  "ارسال سریع، پشتیبانی همراه و بسته‌بندی مطمئن از خدمات نکست شاپ هستند.",
+  "ارسال سریع، پشتیبانی همراه و بسته‌بندی مطمئن از خدمات زنبیل هستند.",
 );
 
 
@@ -14,7 +14,7 @@ export default function ServicesPage() {
     <PublicInfoPage
       eyebrow="بیشتر از یک فروشگاه"
       title="خدمات ما"
-      description="خدمات نکست شاپ برای این طراحی شده‌اند که از انتخاب تا دریافت سفارش، کنار شما باشیم."
+      description="خدمات زنبیل برای این طراحی شده‌اند که از انتخاب تا دریافت سفارش، کنار شما باشیم."
       icon={Headphones}
     >
       <div className="grid gap-5 sm:grid-cols-2">

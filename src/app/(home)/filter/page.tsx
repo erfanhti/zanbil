@@ -56,7 +56,7 @@ export async function generateMetadata({
 
   return {
     title: subject,
-    description: `${subject} را در نکست شاپ مشاهده و بررسی کنید.`,
+    description: `${subject} را در زنبیل مشاهده و بررسی کنید.`,
     ...(params.page && params.page !== "1"
       ? { robots: { index: false, follow: true } }
       : {}),
