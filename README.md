@@ -56,26 +56,16 @@
 
 ### دسکتاپ
 
-| تصویر دسکتاپ ۱ | تصویر دسکتاپ ۲ |
-| --- | --- |
-| <img src="public/screenshots/desktop/desktop-1.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۱" width="600"> | <img src="public/screenshots/desktop/desktop-2.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۲" width="600"> |
-
-| تصویر دسکتاپ ۳ | تصویر دسکتاپ ۴ |
-| --- | --- |
-| <img src="public/screenshots/desktop/desktop-3.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۳" width="600"> | <img src="public/screenshots/desktop/desktop-4.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۴" width="600"> |
-
-| تصویر دسکتاپ ۵ |
-| --- |
-| <img src="public/screenshots/desktop/desktop-5.png" alt="اسکرین‌شات دسکتاپ شمارهٔ ۵" width="600"> |
+- [اسکرین‌شات دسکتاپ ۱](public/screenshots/desktop/desktop-1.png)
+- [اسکرین‌شات دسکتاپ ۲](public/screenshots/desktop/desktop-2.png)
+- [اسکرین‌شات دسکتاپ ۳](public/screenshots/desktop/desktop-3.png)
+- [اسکرین‌شات دسکتاپ ۴](public/screenshots/desktop/desktop-4.png)
+- [اسکرین‌شات دسکتاپ ۵](public/screenshots/desktop/desktop-5.png)
 
 ### موبایل
 
-| `mobile-iPhone_17_Pro_Max.png` | `mobile-iPhone_17_Pro_Max (1).png` | `mobile-iPhone_17_Pro_Max (2).png` |
-| --- | --- | --- |
 | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max.png" alt="اسکرین‌شات موبایل" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(1).png" alt="اسکرین‌شات موبایل شمارهٔ ۱" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(2).png" alt="اسکرین‌شات موبایل شمارهٔ ۲" width="180"> |
 
-| `mobile-iPhone_17_Pro_Max (3).png` | `mobile-iPhone_17_Pro_Max (4).png` | `mobile-iPhone_17_Pro_Max (5).png` |
-| --- | --- | --- |
 | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(3).png" alt="اسکرین‌شات موبایل شمارهٔ ۳" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(4).png" alt="اسکرین‌شات موبایل شمارهٔ ۴" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(5).png" alt="اسکرین‌شات موبایل شمارهٔ ۵" width="180"> |
 
 ## ویژگی‌ها
