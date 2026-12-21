@@ -21,7 +21,7 @@ function CartIcon() {
         className="relative size-11 rounded-lg border-border text-foreground shadow-sm hover:bg-muted hover:text-foreground"
       >
         <Link href="/cart">
-          <ShoppingCart aria-hidden="true" className="size-5" strokeWidth={1.5} />
+          <ShoppingCart aria-hidden="true" className="size-5" />
 
           {cartCount > 0 && (
             <Badge

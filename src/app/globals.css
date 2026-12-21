@@ -155,39 +155,37 @@ select:focus {
 }
 
 /* =========================
-   Chrome / Edge / Safari
+   Desktop scrollbar styling
    ========================= */
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #0069a8;
-  border-radius: 16px;
-}
+  ::-webkit-scrollbar-thumb {
+    background: #0069a8;
+    border-radius: 16px;
+  }
 
-::-webkit-scrollbar-button {
-  display: none;
-}
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
 
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
 
-/* =========================
-   Firefox ONLY
-   ========================= */
-
-@supports (-moz-appearance: none) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #0069a8 transparent;
+  @supports (-moz-appearance: none) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #0069a8 transparent;
+    }
   }
 }
 

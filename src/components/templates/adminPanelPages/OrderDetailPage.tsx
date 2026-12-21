@@ -33,6 +33,7 @@ interface PopulatedUser {
 type OrderDetail = Omit<IOrder, "userId"> & {
   _id: string;
   userId: PopulatedUser | null;
+  shippingMethodLabel: string;
 };
 
 interface OrderDetailPageProps {
@@ -301,7 +302,7 @@ export default function OrderDetailPage({ order }: OrderDetailPageProps) {
               </Badge>
             </div>
 
-            <InfoRow label="روش ارسال" value={order.shippingMethod} />
+            <InfoRow label="روش ارسال" value={order.shippingMethodLabel} />
 
             <InfoRow
               label="تاریخ ثبت"

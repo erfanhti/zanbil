@@ -33,7 +33,7 @@ export default function UserPanelButton({ session }: UserPanelButtonProps) {
     return (
       <Button asChild variant="outline" className="h-11 gap-2 rounded-lg border-border px-3 text-foreground shadow-sm hover:bg-muted hover:text-foreground">
         <Link href="/signin">
-          <User aria-hidden="true" className="size-5" strokeWidth={1.5} />
+          <User aria-hidden="true" className="size-5" />
           <span className="text-sm font-medium">ورود</span>
         </Link>
       </Button>
@@ -51,12 +51,12 @@ export default function UserPanelButton({ session }: UserPanelButtonProps) {
         aria-haspopup="true"
         className="h-11 gap-1.5 rounded-lg border-border px-3 text-foreground shadow-sm hover:bg-muted hover:text-foreground"
       >
-        <User aria-hidden="true" className="size-5" strokeWidth={1.5} />
+        <User aria-hidden="true" className="size-5" />
 
         <ChevronDown
           aria-hidden="true"
           className={`size-5 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-          strokeWidth={1.5}
+         
         />
       </Button>
 

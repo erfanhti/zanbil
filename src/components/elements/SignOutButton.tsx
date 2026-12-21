@@ -13,7 +13,7 @@ function SignOutButton() {
       className="min-h-11 gap-2 rounded-lg border-destructive/30 bg-destructive/10 px-3 text-sm text-destructive shadow-none transition-colors hover:border-destructive hover:bg-destructive hover:text-destructive-foreground"
     >
       خروج
-      <LogOut aria-hidden="true" strokeWidth={1.5} className="size-5 scale-x-[-1]" />
+      <LogOut aria-hidden="true" className="size-5 scale-x-[-1]" />
     </Button>
   );
 }

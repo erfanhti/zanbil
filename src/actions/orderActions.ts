@@ -236,7 +236,19 @@ export async function getOrderById(id: string) {
     const order = await Order.findById(id)
       .populate("userId", "name _id email")
       .lean();
-    return serialize(order);
+
+    if (!order) return null;
+
+    const shippingMethod = await ShippingMethod.findOne({
+      value: order.shippingMethod,
+    })
+      .select("label")
+      .lean();
+
+    return serialize({
+      ...order,
+      shippingMethodLabel: shippingMethod?.label ?? order.shippingMethod,
+    });
   } catch (error) {
     console.error("getOrderById error:", error);
     if (isAuthError(error)) throw new Error("خطا در احراز هویت شما");

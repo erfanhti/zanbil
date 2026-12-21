@@ -165,18 +165,23 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
           <SignOutButton />
         </div>
 
-        <div className="flex items-center gap-1.5 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           <NotificationBell isAdmin />
           <Button
             type="button"
             variant="outline"
-            size="icon"
+            size="lg"
             onClick={() => setIsOpenMenu(!isOpenMenu)}
             aria-label={isOpenMenu ? "بستن منوی پنل" : "باز کردن منوی پنل"}
             aria-expanded={isOpenMenu}
             aria-controls="admin-panel-navigation"
+            className="size-11 rounded-lg border-border text-foreground shadow-sm hover:bg-muted hover:text-foreground"
           >
-            {isOpenMenu ? <X /> : <Menu />}
+            {isOpenMenu ? (
+              <X className="size-5" />
+            ) : (
+              <Menu className="size-5" />
+            )}
           </Button>
         </div>
       </header>
@@ -223,11 +228,11 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
               type="button"
               variant="ghost"
               size="icon-sm"
-              className="md:hidden"
+              className="size-10 md:hidden"
               onClick={closeMenu}
-              aria-label="بستن منوی پنل"
+              aria-label="بستن منو"
             >
-              <X />
+              <X aria-hidden="true" className="size-5" />
             </Button>
           </div>
           <nav
@@ -263,7 +268,9 @@ function PanelAdminLayout({ children }: PanelAdminLayoutProps) {
                       className="size-5 shrink-0"
                       aria-hidden="true"
                     />
-                    <span className={`flex-1 text-right ${isSidebarCollapsed ? "md:sr-only" : ""}`}>
+                    <span
+                      className={`flex-1 text-right ${isSidebarCollapsed ? "md:sr-only" : ""}`}
+                    >
                       {group.label}
                     </span>
                     <ChevronDown

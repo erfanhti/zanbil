@@ -54,7 +54,7 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 aria-label="بازکردن منو"
                 aria-expanded={isOpenMenu}
               >
-                <Menu className="size-5" strokeWidth={1.5} />
+                <Menu className="size-5" />
               </Button>
 
               <Link href="/" className="group flex items-center gap-2.5">
@@ -87,11 +87,13 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 size="icon-sm"
                 className="size-11 rounded-lg border-border text-foreground shadow-sm md:hidden"
                 onClick={() => setIsMobileSearchOpen((isOpen) => !isOpen)}
-                aria-label={isMobileSearchOpen ? "بستن جستجو" : "جستجوی محصولات"}
+                aria-label={
+                  isMobileSearchOpen ? "بستن جستجو" : "جستجوی محصولات"
+                }
                 aria-expanded={isMobileSearchOpen}
                 aria-controls="mobile-product-search"
               >
-                <Search aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                <Search aria-hidden="true" className="size-5" />
               </Button>
               <ThemeHandler />
               <UserPanelButton session={session} />
@@ -110,7 +112,10 @@ export default function HeaderClient({ session }: HeaderClientProps) {
           </div>
         </div>
 
-        <nav className="hidden bg-transparent lg:block" aria-label="ناوبری فروشگاه">
+        <nav
+          className="hidden bg-transparent lg:block"
+          aria-label="ناوبری فروشگاه"
+        >
           <div className="container mx-auto px-4">
             <div className="flex h-12 items-center gap-6">
               <CategoryDropDownMenu />
@@ -127,16 +132,28 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                     className="transition-colors group-hover:fill-destructive group-hover:text-destructive"
                   />
                 </Link>
-                <Link href="/tracking" className="transition-colors duration-300 hover:text-primary">
+                <Link
+                  href="/tracking"
+                  className="transition-colors duration-300 hover:text-primary"
+                >
                   پیگیری سفارش
                 </Link>
-                <Link href="/about" className="transition-colors duration-300 hover:text-primary">
+                <Link
+                  href="/about"
+                  className="transition-colors duration-300 hover:text-primary"
+                >
                   درباره ما
                 </Link>
-                <Link href="/faq" className="transition-colors duration-300 hover:text-primary">
+                <Link
+                  href="/faq"
+                  className="transition-colors duration-300 hover:text-primary"
+                >
                   سوالات متداول
                 </Link>
-                <Link href="/contact" className="transition-colors duration-300 hover:text-primary">
+                <Link
+                  href="/contact"
+                  className="transition-colors duration-300 hover:text-primary"
+                >
                   تماس با ما
                 </Link>
               </div>
@@ -189,7 +206,7 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:bg-muted hover:text-primary"
               >
-                <Heart aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                <Heart aria-hidden="true" className="size-5" />
                 لیست علاقه‌مندی‌ها
               </Link>
               <Link
@@ -197,7 +214,7 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:bg-muted hover:text-primary"
               >
-                <PackageSearch aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                <PackageSearch aria-hidden="true" className="size-5" />
                 پیگیری سفارش
               </Link>
               <Link
@@ -205,7 +222,7 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:bg-muted hover:text-primary"
               >
-                <Info aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                <Info aria-hidden="true" className="size-5" />
                 درباره ما
               </Link>
               <Link
@@ -213,7 +230,7 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:bg-muted hover:text-primary"
               >
-                <Phone aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                <Phone aria-hidden="true" className="size-5" />
                 تماس با ما
               </Link>
               <Link
@@ -221,7 +238,7 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:bg-muted hover:text-primary"
               >
-                <HelpCircle aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                <HelpCircle aria-hidden="true" className="size-5" />
                 سوالات متداول
               </Link>
               <Link
@@ -229,7 +246,7 @@ export default function HeaderClient({ session }: HeaderClientProps) {
                 onClick={closeMenu}
                 className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-300 hover:bg-muted hover:text-primary"
               >
-                <BriefcaseBusiness aria-hidden="true" className="size-5" strokeWidth={1.5} />
+                <BriefcaseBusiness aria-hidden="true" className="size-5" />
                 خدمات ما
               </Link>
             </nav>

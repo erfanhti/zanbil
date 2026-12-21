@@ -123,8 +123,8 @@ export default function UserDashboardLayout({
           <Button
             type="button"
             variant="outline"
-            size="icon-sm"
-            className="size-11 rounded-lg border-border bg-muted/40 text-muted-foreground shadow-none transition-colors hover:bg-accent hover:text-accent-foreground"
+            size="lg"
+            className="size-11 rounded-lg border-border text-foreground shadow-sm hover:bg-muted hover:text-foreground"
             onClick={() => setIsOpenMenu(!isOpenMenu)}
             aria-label={isOpenMenu ? "بستن منو" : "بازکردن منو"}
             aria-expanded={isOpenMenu}
@@ -169,7 +169,7 @@ export default function UserDashboardLayout({
               type="button"
               variant="ghost"
               size="icon-sm"
-              className="size-11 rounded-lg border-border bg-muted/40 text-muted-foreground shadow-none transition-colors hover:bg-accent hover:text-accent-foreground md:hidden"
+              className="size-10 md:hidden"
               onClick={closeMenu}
               aria-label="بستن منو"
             >
