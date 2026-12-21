@@ -8,11 +8,28 @@ import {
   ChevronRight,
   ChevronLeft,
   RefreshCw,
+  Info,
+  MoreHorizontal,
+  ArrowUpLeft,
 } from "lucide-react";
 import { getCouponsForDashboard } from "@/actions/dashboardActions";
 import { e2p } from "@/utils/replaceNumbers";
 import type { ICoupon } from "@/models/Coupon";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import {
+  Popover,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 function isExpired(c: SerializedCoupon) {
@@ -162,8 +179,78 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
         </div>
       )}
 
-      {/* Table */}
-      <div className="overflow-x-auto rounded-lg border border-border">
+      {/* Mobile rows */}
+      <div className="space-y-3 md:hidden">
+        {coupons.length === 0 ? (
+          <div className="rounded-lg border border-border py-12 text-center text-sm text-muted-foreground">
+            کدی یافت نشد
+          </div>
+        ) : (
+          coupons.map((coupon) => {
+            const status = getStatus(coupon);
+            return (
+              <article key={coupon._id} className="rounded-lg border border-border p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="truncate rounded-lg bg-muted px-2 py-1 font-mono text-xs font-bold tracking-wider text-foreground">
+                      {coupon.code}
+                    </span>
+                    <span className={`shrink-0 rounded-full px-2 py-1 text-xs font-medium ${status.cls}`}>
+                      {status.label}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button type="button" size="sm" variant="outline" className="min-h-11">
+                          <Info className="size-4" />
+                          جزئیات
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent align="end" className="w-[min(20rem,calc(100vw-2rem))]">
+                        <PopoverHeader>
+                          <PopoverTitle>جزئیات کد تخفیف</PopoverTitle>
+                        </PopoverHeader>
+                        <div className="grid gap-3 text-sm">
+                          <p><span className="text-muted-foreground">نوع کد: </span>{coupon.type === "free_shipping" ? "ارسال رایگان" : "تخفیف درصدی"}</p>
+                          {coupon.type === "percentage" && <p><span className="text-muted-foreground">درصد تخفیف: </span>{e2p(coupon.percent)}٪</p>}
+                          <p><span className="text-muted-foreground">استفاده شده: </span>{e2p(coupon.used)} بار</p>
+                          <p><span className="text-muted-foreground">حداکثر استفاده: </span>{coupon.maxUse ? `${e2p(coupon.maxUse)} بار` : "نامحدود"}</p>
+                          <p><span className="text-muted-foreground">انقضا: </span>{coupon.expiresAt ? e2p(new Date(coupon.expiresAt).toLocaleDateString("fa-IR")) : "بدون تاریخ انقضا"}</p>
+                          <p><span className="text-muted-foreground">تاریخ ساخت: </span>{coupon.createdAt ? e2p(new Date(coupon.createdAt).toLocaleDateString("fa-IR")) : "—"}</p>
+                        </div>
+                      </PopoverContent>
+                    </Popover>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button type="button" size="icon" variant="outline" className="size-11" aria-label={`عملیات کد تخفیف ${coupon.code}`}>
+                          <MoreHorizontal className="size-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem asChild>
+                          <Link href="/panel/coupons">
+                            <ArrowUpLeft className="size-4" />
+                            مدیریت کدهای تخفیف
+                          </Link>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+                </div>
+                <p className="mt-2 text-sm font-semibold text-primary">
+                  {coupon.type === "free_shipping"
+                    ? "ارسال رایگان"
+                    : `تخفیف درصدی · ${e2p(coupon.percent)}٪`}
+                </p>
+              </article>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
         <table className="w-full text-right text-sm">
           <thead className="bg-muted/60 text-muted-foreground">
               <tr className="[&_th]:whitespace-nowrap [&_th]:px-4 [&_th]:py-4 [&_th]:text-sm [&_th]:font-semibold">
@@ -185,6 +272,7 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
                   <SortIcon col="percent" sortBy={sortBy} sortDir={sortDir} />
                 </button>
               </th>
+              <th>نوع کد</th>
               <th>استفاده شده</th>
               <th>حداکثر</th>
               <th>
@@ -212,7 +300,7 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
             {coupons.length === 0 ? (
               <tr>
                 <td
-                  colSpan={7}
+                  colSpan={8}
                   className="py-12 text-center text-sm text-muted-foreground"
                 >
                   کدی یافت نشد
@@ -235,6 +323,9 @@ export default function CouponsTable({ initialData }: CouponsTableProps) {
                       <span className="font-bold text-primary">
                         {e2p(c.percent)}٪
                       </span>
+                    </td>
+                    <td className="text-xs text-muted-foreground">
+                      {c.type === "free_shipping" ? "ارسال رایگان" : "تخفیف درصدی"}
                     </td>
                     <td>
                       <div className="flex flex-col gap-1">

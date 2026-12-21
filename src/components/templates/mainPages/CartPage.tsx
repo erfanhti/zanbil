@@ -153,9 +153,9 @@ export default function CartPage({ cartData }: CartPageProps) {
           {items.map((item) => (
             <Card
               key={item._id}
-              className="flex-col items-center justify-between gap-4 rounded-lg border-border p-4 transition-colors hover:border-primary/30 sm:p-6 motion-reduce:transition-none md:flex-row"
+              className="relative flex-col items-center justify-between gap-4 rounded-lg border-border p-4 transition-colors hover:border-primary/30 sm:p-6 motion-reduce:transition-none md:flex-row"
             >
-              <div className="flex w-full min-w-0 items-start gap-2 md:flex-1">
+              <div className="flex w-full min-w-0 items-start gap-2 md:flex-1 md:pl-12">
                 <Link
                   href={`/product/${item.productId._id}`}
                   className="flex min-w-0 flex-1 items-center gap-4 rounded-md text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -209,7 +209,7 @@ export default function CartPage({ cartData }: CartPageProps) {
                   onClick={() => removeItem(item.productId._id)}
                   disabled={isPending}
                   aria-label={`حذف ${item.productId.name} از سبد خرید`}
-                  className="size-10 shrink-0 rounded-lg text-destructive hover:bg-destructive/10 hover:text-destructive"
+                  className="size-10 shrink-0 rounded-lg text-destructive hover:bg-destructive/10 hover:text-destructive md:absolute md:left-3 md:top-3"
                 >
                   <Trash2 aria-hidden="true" size={18} />
                 </Button>
