@@ -32,27 +32,33 @@ function HomePage({
     <div>
       <div className="container mx-auto flex flex-col gap-10 p-4 md:gap-14">
         <ScrollReveal>
-          <section className="flex flex-col max-sm:-mx-4 max-sm:-mt-4 max-sm:rounded-none gap-4 overflow-hidden rounded-lg bg-linear-to-l from-brand-secondary via-primary to-brand p-4 text-primary-foreground shadow-lg sm:gap-6 sm:rounded-xl sm:p-6 lg:grid lg:grid-cols-[0.8fr_1.6fr] lg:items-center lg:gap-4 lg:p-7 xl:grid-cols-[0.75fr_1.75fr]">
+          <section className="flex flex-col gap-4 overflow-hidden rounded-lg border border-transparent bg-linear-to-l from-primary via-primary to-brand p-4 text-white shadow-lg max-sm:-mx-4 max-sm:-mt-4 max-sm:rounded-none sm:gap-6 sm:rounded-xl sm:p-6 lg:grid lg:grid-cols-[0.8fr_1.6fr] lg:items-center lg:gap-4 lg:p-7 xl:grid-cols-[0.75fr_1.75fr] dark:border-white/10 dark:from-[#242427] dark:via-[#1a1a1c] dark:to-[#121212] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]">
             <div className="order-2 flex flex-col items-start gap-3 text-right sm:gap-4 lg:order-1 lg:pr-2">
-              <Badge variant="outline" className="h-auto rounded-full border-primary-foreground/25 bg-primary-foreground/10 px-3 py-1.5 text-xs text-primary-foreground backdrop-blur-sm">
+              <Badge
+                variant="outline"
+                className="h-auto rounded-full border-white/25 bg-white/10 px-3 py-1.5 text-xs text-white backdrop-blur-sm dark:border-brand/40"
+              >
                 فروشگاه اینترنتی زنبیل
               </Badge>
-              <h1 className="text-2xl font-black leading-tight text-primary-foreground sm:text-3xl xl:text-4xl">
+              <h1 className="text-2xl font-black leading-tight sm:text-3xl xl:text-4xl">
                 خرید آسان، تحویل سریع
                 <br />
-                <span className="text-primary-foreground/80">
+                <span className="text-white/80 dark:text-brand-accent">
                   بهترین محصولات با بهترین قیمت
                 </span>
               </h1>
-              <p className="max-w-xl text-sm leading-7 text-primary-foreground/85 sm:text-base">
+              <p className="max-w-xl text-sm leading-7 text-white/85 sm:text-base">
                 هزاران محصول متنوع با کیفیت تضمین‌شده و ارسال سریع، منتظر شماست.
                 همین حالا خرید خود را شروع کنید.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button asChild variant="default" className="h-11 min-h-11 rounded-lg border-transparent bg-brand-accent px-4 font-bold text-primary-foreground shadow-md hover:bg-brand-accent hover:shadow-lg">
+                <Button
+                  asChild
+                  className="h-11 bg-brand-accent px-4 font-bold text-brand-accent-foreground shadow-md hover:bg-[color-mix(in_oklab,var(--ds-brand-accent),black_12%)] hover:shadow-lg"
+                >
                   <Link href="/filter">مشاهده محصولات</Link>
                 </Button>
-                <span className="text-xs font-medium text-primary-foreground/90 sm:text-sm">
+                <span className="text-xs font-medium text-white/90 sm:text-sm">
                   پرداخت امن · ارسال سریع
                 </span>
               </div>
@@ -78,7 +84,7 @@ function HomePage({
             <section>
               <SectionHeader
                 icon={Flame}
-                iconColor="bg-orange-500"
+                iconColor="bg-primary"
                 title="پرفروش‌ترین محصولات"
                 subtitle="محصولاتی که بیشترین استقبال را داشته‌اند"
                 href="/filter?sort=discount_desc"
@@ -98,7 +104,7 @@ function HomePage({
             <section>
               <SectionHeader
                 icon={PercentCircle}
-                iconColor="bg-red-500"
+                iconColor="bg-primary"
                 title="تخفیف‌های محدود"
                 subtitle="تخفیف‌های جذاب"
                 href="/filter?hasDiscount=true&sort=discount_desc"
@@ -114,7 +120,7 @@ function HomePage({
             <section>
               <SectionHeader
                 icon={Sparkles}
-                iconColor="bg-sky-500"
+                iconColor="bg-primary"
                 title="جدیدترین محصولات"
                 subtitle="تازه‌ترین محصولات اضافه شده به فروشگاه"
                 href="/filter?sort=newest"

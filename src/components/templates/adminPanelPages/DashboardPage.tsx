@@ -162,14 +162,18 @@ export default function DashboardPage({
   return (
     <div className="space-y-6">
       {/* ── Page Header ── */}
-      <section className="rounded-lg border border-brand-secondary bg-linear-to-l from-brand-secondary via-brand to-brand-secondary p-4 text-white shadow-[0_4px_12px_rgb(15_23_42/0.12)] dark:shadow-none sm:p-6 [&_p]:text-white/85">
+      <section className="rounded-lg border border-brand-secondary bg-linear-to-l from-brand-secondary via-brand to-brand-secondary p-4 text-white shadow-[0_4px_12px_rgb(15_23_42/0.12)] sm:p-6 [&_p]:text-white/85 dark:border-border dark:bg-card dark:bg-linear-to-l dark:from-[color-mix(in_oklab,var(--ds-brand)_35%,var(--ds-card))] dark:via-[color-mix(in_oklab,var(--ds-brand)_15%,var(--ds-card))] dark:to-card dark:shadow-none">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <p className="mb-1 text-sm font-medium text-white">پنل مدیریت</p>
-            <h1 className="text-[28px] leading-tight font-bold tracking-tight">داشبورد مدیریت</h1>
-            <p className="mt-1 text-sm text-muted-foreground">خلاصهٔ عملکرد فروشگاه</p>
+            <p className="mb-1 text-sm font-medium dark:text-brand!">
+              پنل مدیریت
+            </p>
+            <h1 className="text-[28px] leading-tight font-bold tracking-tight">
+              داشبورد مدیریت
+            </h1>
+            <p className="mt-1 text-sm">خلاصهٔ عملکرد فروشگاه</p>
           </div>
-          <div className="flex min-w-0 flex-col gap-1 border-t border-white/30 pt-3 text-sm sm:items-end sm:border-t-0 sm:border-r sm:pt-0 sm:pr-4">
+          <div className="flex min-w-0 flex-col gap-1 border-t border-white/30 pt-3 text-sm sm:items-end sm:border-t-0 sm:border-r sm:pt-0 sm:pr-4 dark:border-brand/35">
             <span className="truncate font-semibold">{adminName}</span>
             <span className="truncate text-white/85">{adminEmail}</span>
           </div>
@@ -177,7 +181,10 @@ export default function DashboardPage({
       </section>
 
       {/* ── Primary stat cards ── */}
-      <section aria-label="آمار کلی فروشگاه" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section
+        aria-label="آمار کلی فروشگاه"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+      >
         <StatCard
           title="درآمد کل (تومان)"
           value={sp(overviewStats.totalRevenue) ?? ""}
@@ -212,7 +219,10 @@ export default function DashboardPage({
       </section>
 
       {/* ── Secondary alert cards ── */}
-      <section aria-label="سفارش‌های نیازمند توجه" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section
+        aria-label="سفارش‌های نیازمند توجه"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+      >
         <div className="flex items-center gap-4 rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-800/50 dark:bg-amber-950/30 sm:p-6">
           <div className="rounded-lg bg-amber-100 p-3 dark:bg-amber-900/50">
             <Clock size={22} className="text-amber-700 dark:text-amber-300" />

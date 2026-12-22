@@ -11,8 +11,11 @@ const Footer = () => {
     setCurrentYear(new Date().getFullYear());
   }, []);
 
+  const footerLinkStyle =
+    "flex min-h-11 items-center transition-colors duration-200 hover:text-brand-accent";
+
   const socialMediaIconStyle =
-    "inline-flex size-11 items-center justify-center rounded-lg border border-primary-foreground/15 bg-primary-foreground/10 text-primary-foreground/75 transition-colors duration-200 hover:bg-primary-foreground/15 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none";
+    "inline-flex size-11 items-center justify-center rounded-lg border border-secondary-foreground/20 bg-secondary-foreground/10 text-secondary-foreground transition-colors duration-200 hover:border-brand-accent hover:bg-brand-accent hover:text-brand-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent motion-reduce:transition-none";
   return (
     <footer className="w-full border-t border-secondary bg-secondary py-8 text-secondary-foreground rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,9 +24,12 @@ const Footer = () => {
           {/* ستون اول: درباره برند */}
           <div className="flex flex-col space-y-4 md:col-span-1">
             <div className="flex items-center gap-2 text-secondary-foreground font-bold text-xl">
-              <Link href="/" className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground">
-                <div className="rounded-xl bg-brand-accent p-2.5 text-primary-foreground">
-                  <Handbag size={26} color="white" strokeWidth={2} />
+              <Link
+                href="/"
+                className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground"
+              >
+                <div className="rounded-xl bg-brand-accent p-2.5 text-secondary">
+                  <Handbag size={26} strokeWidth={2} />
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xl font-black tracking-tight leading-none">
@@ -48,26 +54,17 @@ const Footer = () => {
             </h3>
             <ul className="space-y-2 text-sm text-secondary-foreground/80">
               <li>
-                <Link
-                  href="/"
-                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
-                >
+                <Link href="/" className={footerLinkStyle}>
                   صفحه اصلی
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/services"
-                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
-                >
+                <Link href="/services" className={footerLinkStyle}>
                   خدمات ما
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/tracking"
-                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
-                >
+                <Link href="/tracking" className={footerLinkStyle}>
                   پیگیری سفارش
                 </Link>
               </li>
@@ -81,26 +78,17 @@ const Footer = () => {
             </h3>
             <ul className="space-y-2 text-sm text-secondary-foreground/80">
               <li>
-                <Link
-                  href="/faq"
-                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
-                >
+                <Link href="/faq" className={footerLinkStyle}>
                   سوالات متداول
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/contact"
-                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
-                >
+                <Link href="/contact" className={footerLinkStyle}>
                   تماس با ما
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/about"
-                  className="flex min-h-11 items-center rounded-lg px-2 transition-colors duration-200 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground motion-reduce:transition-none"
-                >
+                <Link href="/about" className={footerLinkStyle}>
                   درباره ما
                 </Link>
               </li>

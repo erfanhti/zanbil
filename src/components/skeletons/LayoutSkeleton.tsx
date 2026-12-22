@@ -9,7 +9,7 @@ interface LayoutSkeletonProps {
 function SkeletonBlock({ className }: { className: string }) {
   return (
     <div
-      className={`animate-pulse rounded-xl bg-gray-300 dark:bg-gray-700 ${className}`}
+      className={`animate-pulse rounded-md bg-foreground/10 motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -18,12 +18,12 @@ function StoreSkeleton() {
   return (
     <header
       aria-hidden="true"
-      className="w-full border-b border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900"
+      className="w-full border-b border-border bg-card shadow-sm"
     >
       <div className="container mx-auto space-y-4 px-4 pb-3 pt-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <SkeletonBlock className="h-11 w-11 rounded-2xl" />
+            <SkeletonBlock className="h-11 w-11" />
             <div className="hidden space-y-2 sm:block">
               <SkeletonBlock className="h-5 w-28" />
               <SkeletonBlock className="h-2.5 w-20" />
@@ -38,7 +38,7 @@ function StoreSkeleton() {
         </div>
         <SkeletonBlock className="h-11 w-full md:hidden" />
       </div>
-      <div className="hidden h-12 border-t border-gray-100 dark:border-gray-800 lg:block" />
+      <div className="hidden h-12 border-t border-border lg:block" />
     </header>
   );
 }
@@ -49,9 +49,9 @@ function WorkspaceSkeleton({ variant }: { variant: "dashboard" | "panel" }) {
     <div
       aria-hidden="true"
       dir="rtl"
-      className="flex min-h-dvh flex-col bg-gray-50 dark:bg-gray-700"
+      className="flex min-h-dvh flex-col bg-background"
     >
-      <header className="sticky top-0 z-10 flex h-20 w-full items-center justify-between border-b border-gray-200 bg-white/80 px-6 dark:border-gray-800 dark:bg-gray-900/80 md:fixed">
+      <header className="sticky top-0 z-10 flex h-20 w-full items-center justify-between border-b border-border bg-card/80 px-6 backdrop-blur-sm md:fixed">
         <SkeletonBlock className="h-9 w-40" />
         <div className="flex gap-3">
           <SkeletonBlock className="h-10 w-10" />
@@ -59,7 +59,7 @@ function WorkspaceSkeleton({ variant }: { variant: "dashboard" | "panel" }) {
         </div>
       </header>
       <div className="md:flex md:h-screen md:overflow-hidden md:pt-20">
-        <aside className="hidden w-72 shrink-0 space-y-2 border-l border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+        <aside className="hidden w-72 shrink-0 space-y-2 border-l border-border bg-card p-4 md:block">
           <SkeletonBlock className="mb-5 h-5 w-32" />
           {Array.from({ length: itemCount }, (_, index) => (
             <SkeletonBlock key={index} className="h-11 w-full" />

@@ -48,7 +48,7 @@ export default function DiscountCountdown({
           className,
         )
       : cn(
-          "box-border inline-flex items-center justify-between gap-4 rounded-[8px] bg-primary px-3 py-1.5 text-sm font-bold text-primary-foreground tabular-nums shadow-sm transition-transform duration-300 motion-reduce:transition-none",
+          "box-border inline-flex items-center justify-between gap-4 rounded-[8px] bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground tabular-nums shadow-sm transition-transform duration-300 motion-reduce:transition-none",
           className,
         );
 

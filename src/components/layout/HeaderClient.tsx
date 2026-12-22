@@ -58,12 +58,8 @@ export default function HeaderClient({ session }: HeaderClientProps) {
               </Button>
 
               <Link href="/" className="group flex items-center gap-2.5">
-                <span className="flex size-11 items-center justify-center rounded-lg bg-brand-accent">
-                  <Handbag
-                    aria-hidden="true"
-                    className="size-6 text-primary-foreground"
-                    strokeWidth={2}
-                  />
+                <span className="rounded-xl bg-brand-accent p-2.5 text-secondary">
+                  <Handbag size={26} strokeWidth={2} />
                 </span>
                 <span className="hidden flex-col sm:flex">
                   <span className="text-xl font-bold leading-none tracking-tight text-foreground">

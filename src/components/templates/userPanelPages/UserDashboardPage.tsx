@@ -98,12 +98,15 @@ export default function UserDashboardPage({
   return (
     <div className="space-y-6">
       {/* خوش‌آمدگویی */}
-      <div className="rounded-xl bg-linear-to-l from-brand-secondary to-primary p-6 text-primary-foreground shadow-sm">
-        <h1 className="mb-1 text-2xl font-bold">خوش آمدید، {user.name} 👋</h1>
-        <p className="text-sm text-primary-foreground/80">
-          خلاصه‌ای از فعالیت‌های شما در فروشگاه
-        </p>
-      </div>
+      <section className="rounded-lg border border-brand-secondary bg-linear-to-l from-brand-secondary via-brand to-brand-secondary p-4 text-white shadow-[0_4px_12px_rgb(15_23_42/0.12)] sm:p-6 [&_p]:text-white/85 dark:border-border dark:bg-card dark:bg-linear-to-l dark:from-[color-mix(in_oklab,var(--ds-brand)_35%,var(--ds-card))] dark:via-[color-mix(in_oklab,var(--ds-brand)_15%,var(--ds-card))] dark:to-card dark:shadow-none">
+        <div className="min-w-0">
+          <p className="mb-1 text-sm font-medium dark:text-brand!">خوش آمدید</p>
+          <h1 className="text-[28px] leading-tight font-bold tracking-tight">
+            پنل کاربری
+          </h1>
+          <p className="mt-1 text-sm">خلاصه‌ای از فعالیت‌های شما در فروشگاه</p>
+        </div>
+      </section>
 
       {/* کارت‌های آمار */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -202,25 +205,27 @@ export default function UserDashboardPage({
                 <User className="size-6 text-primary" />
               </div>
               <div>
-                <p className="font-bold text-foreground">
-                  {user.name}
+                <p className="font-bold text-foreground">{user.name}</p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {user.email}
                 </p>
-                <p className="truncate text-xs text-muted-foreground">{user.email}</p>
               </div>
             </div>
             <div className="mb-4 text-xs text-muted-foreground">
               عضو از {e2p(new Date(user.createdAt).toLocaleDateString("fa-IR"))}
             </div>
-            <Button asChild variant="outline" className="h-11 w-full border-border">
+            <Button
+              asChild
+              variant="outline"
+              className="h-11 w-full border-border"
+            >
               <Link href="/dashboard/profile">ویرایش پروفایل</Link>
             </Button>
           </Card>
 
           {/* مجموع خرید */}
           <Card className="gap-0 border-success/30 bg-success/5 p-5 shadow-none">
-            <p className="mb-1 text-sm text-muted-foreground">
-              مجموع خرید شما
-            </p>
+            <p className="mb-1 text-sm text-muted-foreground">مجموع خرید شما</p>
             <p className="text-2xl font-bold text-success">
               {sp(totalSpent)} تومان
             </p>
@@ -247,13 +252,9 @@ function StatCard({ title, value, icon, bg, href }: StatCardProps) {
     <div
       className={`${bg} flex items-center gap-4 rounded-xl border border-border p-5 text-card-foreground transition-colors hover:border-primary/40 motion-reduce:transition-none`}
     >
-      <div className="rounded-lg bg-card p-2 shadow-sm">
-        {icon}
-      </div>
+      <div className="rounded-lg bg-card p-2 shadow-sm">{icon}</div>
       <div>
-        <p className="text-2xl font-bold text-foreground">
-          {value}
-        </p>
+        <p className="text-2xl font-bold text-foreground">{value}</p>
         <p className="text-xs text-muted-foreground">{title}</p>
       </div>
     </div>

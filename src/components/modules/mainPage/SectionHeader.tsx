@@ -15,13 +15,13 @@ function SectionHeader({
   title,
   subtitle,
   href,
-  iconColor,
+  iconColor="bg-brand-accent",
 }: SectionHeaderProps) {
   return (
     <div className="mb-6 flex items-center justify-between gap-3">
       <div className="flex items-center gap-3">
         <div className={`shrink-0 rounded-xl p-2.5 ${iconColor}`}>
-          <Icon className="size-5 text-white" strokeWidth={2} aria-hidden="true" />
+          <Icon className="size-5 text-card" strokeWidth={2} aria-hidden="true" />
         </div>
         <div className="min-w-0">
           <h2 className="text-lg font-black leading-tight text-foreground md:text-xl">

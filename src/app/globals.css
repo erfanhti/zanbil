@@ -6,6 +6,7 @@
 @theme inline {
   --color-background: var(--ds-background);
   --color-foreground: var(--ds-foreground);
+  --color-brand-accent-foreground: var(--ds-brand-accent-foreground);
   --color-card: var(--ds-card);
   --color-card-foreground: var(--ds-card-foreground);
   --color-popover: var(--ds-popover);
@@ -37,91 +38,97 @@
 }
 
 :root {
-  --ds-background: #f8fafc;
-  --ds-foreground: #0f172a;
+  --ds-background: #f7f9fc;
+  --ds-foreground: #000814;
   --ds-card: #ffffff;
-  --ds-card-foreground: #0f172a;
+  --ds-card-foreground: #000814;
   --ds-popover: #ffffff;
-  --ds-popover-foreground: #0f172a;
-  --ds-primary: #1a659e;
+  --ds-popover-foreground: #000814;
+  --ds-primary: #003566;
   --ds-primary-foreground: #ffffff;
-  --ds-secondary: #004e89;
+  --ds-secondary: #001d3d;
   --ds-secondary-foreground: #ffffff;
-  --ds-muted: #efefd0;
-  --ds-muted-foreground: #64748b;
-  --ds-accent: #f7c59f;
-  --ds-accent-foreground: #0f172a;
+  --ds-muted: #edf1f7;
+  --ds-muted-foreground: #526075;
+  --ds-accent: #ffd60a;
+  --ds-accent-foreground: #000814;
   --ds-destructive: #dc2626;
   --ds-destructive-foreground: #ffffff;
-  --ds-border: #e2e8f0;
-  --ds-input: #e2e8f0;
-  --ds-ring: #1a659e;
-  --ds-brand: #1a659e;
-  --ds-brand-secondary: #004e89;
-  --ds-brand-accent: #ff6b35;
+  --ds-border: #dbe2ec;
+  --ds-input: #dbe2ec;
+  --ds-ring: #003566;
+  --ds-brand: #003566;
+  --ds-brand-secondary: #001d3d;
+  --ds-brand-accent: #ffc300;
+  --ds-brand-accent-foreground: #121212;
   --ds-success: #15803d;
   --ds-success-foreground: #ffffff;
   --ds-success-soft: #16a34a;
-  --ds-warning: #b45309;
+  --ds-warning: #c2410c;
   --ds-warning-foreground: #ffffff;
-  --ds-warning-soft: #d97706;
+  --ds-warning-soft: #ea580c;
   --ds-info: #2563eb;
   --ds-info-foreground: #ffffff;
 }
 
 .dark {
-  --ds-background: #101828;
-  --ds-foreground: #f8fafc;
-  --ds-card: #1e293b;
-  --ds-card-foreground: #f8fafc;
-  --ds-popover: #1e293b;
-  --ds-popover-foreground: #f8fafc;
-  --ds-primary: #1a659e;
-  --ds-primary-foreground: #ffffff;
-  --ds-secondary: #004e89;
-  --ds-secondary-foreground: #ffffff;
-  --ds-muted: #334155;
-  --ds-muted-foreground: #94a3b8;
-  --ds-accent: #334155;
-  --ds-accent-foreground: #f8fafc;
+  --ds-background: #121212;
+  --ds-foreground: #f2f2f2;
+  --ds-card: #1c1c1e;
+  --ds-card-foreground: #f2f2f2;
+  --ds-popover: #1c1c1e;
+  --ds-popover-foreground: #f2f2f2;
+  --ds-primary: #ffc300;
+  --ds-primary-foreground: #121212;
+  --ds-secondary: #2c2c2e;
+  --ds-secondary-foreground: #f2f2f2;
+  --ds-muted: #262628;
+  --ds-muted-foreground: #a1a1a6;
+  --ds-accent: #2c2c2e;
+  --ds-accent-foreground: #ffd60a;
   --ds-destructive: #dc2626;
   --ds-destructive-foreground: #ffffff;
-  --ds-border: #334155;
-  --ds-input: #334155;
-  --ds-ring: #1a659e;
-  --ds-brand: #1a659e;
-  --ds-brand-secondary: #004e89;
-  --ds-brand-accent: #ff6b35;
+  --ds-border: #333336;
+  --ds-input: #333336;
+  --ds-ring: #ffd60a;
+  --ds-brand: #ffc300;
+  --ds-brand-secondary: #003566;
+  --ds-brand-accent: #ffc300;
   --ds-success: #15803d;
   --ds-success-foreground: #ffffff;
   --ds-success-soft: #16a34a;
-  --ds-warning: #b45309;
+  --ds-warning: #c2410c;
   --ds-warning-foreground: #ffffff;
-  --ds-warning-soft: #d97706;
+  --ds-warning-soft: #ea580c;
   --ds-info: #2563eb;
   --ds-info-foreground: #ffffff;
 }
 
 :root {
-  /* Existing values are preserved; semantic tokens reference the current UI. */
-  --background: #353535;
-  --foreground: #e8e8e8;
-  --input-bg: #f4f4f4;
-  --input-text: #353535;
+  --background: #121212;
+  --foreground: #f2f2f2;
 }
 
 html.dark {
-  --input-bg: #364153;
-  --input-text: #d1d5dc;
+  --input-bg: #262628;
+  --input-text: #e5e5e7;
 }
 
 body {
-  background-color: #f5f8fc;
+  background-color: var(--ds-background);
   background-image:
-    radial-gradient(circle at top right, rgb(186 230 253 / 50%), transparent 24rem),
-    radial-gradient(circle at bottom left, rgb(224 231 255 / 70%), transparent 30rem);
+    radial-gradient(
+      circle at top right,
+      color-mix(in oklab, var(--ds-brand) 12%, transparent),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at bottom left,
+      color-mix(in oklab, var(--ds-brand-accent) 14%, transparent),
+      transparent 30rem
+    );
   background-attachment: fixed;
-  color: var(--background);
+  color: var(--ds-foreground);
   min-height: 100vh;
   max-width: 100%;
   margin: auto;
@@ -129,30 +136,19 @@ body {
 }
 
 html.dark body {
-  background-color: var(--ds-background);
   background-image:
-    radial-gradient(circle at top right, rgb(12 74 110 / 20%), transparent 24rem),
-    radial-gradient(circle at bottom left, rgb(30 27 75 / 30%), transparent 30rem);
+    radial-gradient(
+      circle at top right,
+      color-mix(in oklab, var(--ds-brand) 14%, transparent),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at bottom left,
+      color-mix(in oklab, var(--ds-brand-accent) 7%, transparent),
+      transparent 30rem
+    );
 }
 
-input:not([data-slot="input"]),
-textarea:not([data-slot="textarea"]),
-select {
-  padding: 16px;
-  background-color: var(--input-bg);
-  color: var(--input-text);
-  border: none;
-  outline: none;
-  border-radius: 12px;
-  transition: all 0.3s ease-in;
-}
-
-input:not([data-slot="input"]):focus,
-textarea:not([data-slot="textarea"]):focus,
-select:focus {
-  outline: none;
-  box-shadow: 0 0 0 1px #0ea5e9;
-}
 
 /* =========================
    Desktop scrollbar styling
@@ -169,7 +165,7 @@ select:focus {
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #0069a8;
+    background: var(--ds-brand);
     border-radius: 16px;
   }
 
@@ -184,7 +180,7 @@ select:focus {
   @supports (-moz-appearance: none) {
     * {
       scrollbar-width: thin;
-      scrollbar-color: #0069a8 transparent;
+      scrollbar-color: var(--ds-brand) transparent;
     }
   }
 }

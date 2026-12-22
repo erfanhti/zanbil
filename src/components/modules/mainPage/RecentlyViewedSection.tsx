@@ -29,7 +29,7 @@ export default function RecentlyViewedSection() {
     <section>
       <SectionHeader
         icon={History}
-        iconColor="bg-purple-500"
+        iconColor="bg-primary"
         title="به‌تازگی بازدید کرده‌اید"
         subtitle="محصولاتی که اخیراً مشاهده کرده‌اید"
       />
@@ -60,7 +60,10 @@ export default function RecentlyViewedSection() {
                     </div>
                   )}
                   {hasDiscount && (
-                    <Badge variant="accent" className="absolute inset-s-2 top-2 h-7 border-0 shadow-sm">
+                    <Badge
+                      variant="accent"
+                      className="absolute inset-s-2 top-2 h-7 border-0 shadow-sm"
+                    >
                       {e2p(product.discount)}٪
                     </Badge>
                   )}
@@ -77,7 +80,9 @@ export default function RecentlyViewedSection() {
                     {product.name}
                   </h3>
                   {product.stock === 0 ? (
-                    <Badge variant="destructive" className="self-start">ناموجود</Badge>
+                    <Badge variant="destructive" className="self-start">
+                      ناموجود
+                    </Badge>
                   ) : (
                     <span className="mt-auto text-sm font-bold text-foreground">
                       {sp(pricing.finalPrice)}

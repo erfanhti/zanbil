@@ -18,7 +18,7 @@ function Block({ className }: { className: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-xl bg-gray-300 dark:bg-gray-800/80 ${className}`}
+      className={`animate-pulse rounded-md bg-foreground/10 motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -27,6 +27,7 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <div
       dir="rtl"
+      role="status"
       aria-label="در حال بارگذاری"
       className="container mx-auto w-full min-w-0 space-y-6 px-3 py-4 sm:px-4 sm:py-6"
     >
@@ -86,7 +87,7 @@ function FormSkeleton() {
   return (
     <Shell>
       <Block className="h-9 w-56" />
-      <div className="space-y-5 rounded-2xl bg-white p-4 dark:bg-gray-800 sm:p-5">
+      <div className="space-y-5 rounded-lg border border-border bg-card p-4 sm:p-5">
         {Array.from({ length: 6 }, (_, i) => (
           <Block key={i} className="h-12 w-full" />
         ))}

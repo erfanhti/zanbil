@@ -26,7 +26,7 @@ function CartIcon() {
           {cartCount > 0 && (
             <Badge
               variant="accent"
-              className="absolute -top-1.5 -right-1.5 h-6 min-w-6 rounded-full px-1.5 text-xs shadow-sm"
+              className="absolute -top-1.5 -right-1.5 h-6 min-w-6 rounded-full px-1.5 text-sm shadow-sm"
             >
               {sp(cartCount)}
             </Badge>

@@ -55,7 +55,10 @@ function AddToCartButton({
   return (
     <>
       {stock === 0 ? (
-        <Button variant="secondary" className="h-auto w-full gap-2 overflow-hidden rounded-lg bg-muted p-4 font-bold text-muted-foreground hover:bg-muted hover:text-muted-foreground">
+        <Button
+          variant="secondary"
+          className="h-auto w-full gap-2 overflow-hidden rounded-lg bg-muted p-4 font-bold text-muted-foreground "
+        >
           محصول ناموجود است
         </Button>
       ) : (
@@ -64,12 +67,15 @@ function AddToCartButton({
           disabled={isPending}
           className={`h-auto w-full gap-2 rounded-lg p-4 font-bold transition-colors duration-200 motion-reduce:transition-none ${
             isPending
-              ? "cursor-not-allowed bg-muted text-muted-foreground hover:bg-muted hover:text-muted-foreground"
-              : "bg-primary text-primary-foreground hover:bg-brand-secondary hover:text-primary-foreground"
+              ? "cursor-not-allowed bg-muted text-muted-foreground "
+              : "bg-primary text-primary-foreground "
           }`}
         >
           {isPending ? (
-            <Loader2 size={20} className="animate-spin motion-reduce:animate-none" />
+            <Loader2
+              size={20}
+              className="animate-spin motion-reduce:animate-none"
+            />
           ) : (
             <ShoppingCart size={20} aria-hidden="true" />
           )}
