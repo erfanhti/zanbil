@@ -10,16 +10,21 @@ import HomeCampaignBanners from "@/components/modules/mainPage/HomeCampaignBanne
 import HomeCategoryPromos from "@/components/modules/mainPage/HomeCategoryPromos";
 import HomeServiceBanners from "@/components/modules/mainPage/HomeServiceBanners";
 import type { IProduct } from "@/models/Product";
-import type { ICategory } from "@/models/Category";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+interface HomeCategory {
+  _id: string;
+  name: string;
+}
 
 interface HomePageProps {
   bestSelling: IProduct[];
   newest: IProduct[];
   discounted: IProduct[];
-  categories: ICategory[];
+  categories: HomeCategory[];
+  mobileCategoryId: string;
+  furnitureCategoryId: string;
 }
 
 function HomePage({
@@ -27,6 +32,8 @@ function HomePage({
   newest,
   discounted,
   categories,
+  mobileCategoryId,
+  furnitureCategoryId,
 }: HomePageProps) {
   return (
     <div>
@@ -64,7 +71,10 @@ function HomePage({
               </div>
             </div>
             <div className="order-1 lg:order-2">
-              <HomeCampaignBanners />
+          <HomeCampaignBanners
+            mobileCategoryId={mobileCategoryId}
+            furnitureCategoryId={furnitureCategoryId}
+          />
             </div>
           </section>
         </ScrollReveal>
@@ -87,7 +97,7 @@ function HomePage({
                 iconColor="bg-primary"
                 title="پرفروش‌ترین محصولات"
                 subtitle="محصولاتی که بیشترین استقبال را داشته‌اند"
-                href="/filter?sort=discount_desc"
+                href="/filter?sort=sales_desc"
               />
               <ProductRow products={bestSelling} />
             </section>

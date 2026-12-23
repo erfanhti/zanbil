@@ -67,11 +67,13 @@ async function getDiscountedProducts(limit: number = 8) {
 export async function getHomePageData() {
   await connectDB();
 
-  const [bestSelling, newest, discounted, categories] = await Promise.all([
+  const [bestSelling, newest, discounted, categories, mobileCategory, furnitureCategory] = await Promise.all([
     getBestSellingProducts(8),
     getNewestProducts(8),
     getDiscountedProducts(6),
   Category.find({ parentId: null }).sort({ name: 1 }).limit(8),
+  Category.findOne({ parentId: null, $or: [{ name: /mobile|موبایل|گوشی/i }, { slug: /mobile|phone/i }] }).select("_id").lean(),
+  Category.findOne({ parentId: null, $or: [{ name: /furniture|مبلمان|خانه/i }, { slug: /furniture|home/i }] }).select("_id").lean(),
   ]);
 
   return {
@@ -79,5 +81,7 @@ export async function getHomePageData() {
     newest: serialize(newest),
     discounted: serialize(discounted),
     categories: serialize(categories),
+    mobileCategoryId: mobileCategory ? String(mobileCategory._id) : "",
+    furnitureCategoryId: furnitureCategory ? String(furnitureCategory._id) : "",
   };
 }

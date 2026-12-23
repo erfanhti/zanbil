@@ -73,8 +73,13 @@ interface StatItemProps {
   start: boolean;
 }
 
-function StatItem({ stat, start }: StatItemProps) {
+interface StatsCounterSectionProps {
+  animate?: boolean;
+}
+
+function StatItem({ stat, start, animate }: StatItemProps & { animate: boolean }) {
   const count = useCountUp(stat.value, start);
+  const displayedCount = start && animate ? count : stat.value;
   const Icon = stat.icon;
 
   return (
@@ -83,7 +88,7 @@ function StatItem({ stat, start }: StatItemProps) {
         <Icon aria-hidden="true" className="size-7" />
       </div>
       <p className="text-3xl font-black text-primary md:text-4xl">
-        {e2p(count)}
+        {e2p(displayedCount)}
         {stat.suffix}
       </p>
       <p className="text-sm font-medium text-muted-foreground">
@@ -93,11 +98,12 @@ function StatItem({ stat, start }: StatItemProps) {
   );
 }
 
-export default function StatsCounterSection() {
+export default function StatsCounterSection({ animate = true }: StatsCounterSectionProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [start, setStart] = useState(false);
 
   useEffect(() => {
+    if (!animate) return;
     const node = ref.current;
     if (!node) return;
 
@@ -113,7 +119,7 @@ export default function StatsCounterSection() {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [animate]);
 
   return (
     <section
@@ -122,7 +128,7 @@ export default function StatsCounterSection() {
     >
       <div className="grid grid-cols-2 divide-x divide-y divide-border md:grid-cols-4 md:divide-y-0">
         {STATS.map((stat) => (
-          <StatItem key={stat.label} stat={stat} start={start} />
+          <StatItem key={stat.label} stat={stat} start={start} animate={animate} />
         ))}
       </div>
     </section>

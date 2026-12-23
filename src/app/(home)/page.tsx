@@ -23,7 +23,7 @@ async function HomeContent() {
   await connection();
 
   try {
-    const { bestSelling, newest, discounted, categories } =
+    const { bestSelling, newest, discounted, categories, mobileCategoryId, furnitureCategoryId } =
       await getHomePageData();
 
     return (
@@ -32,6 +32,8 @@ async function HomeContent() {
         newest={newest}
         discounted={discounted}
         categories={categories}
+        mobileCategoryId={mobileCategoryId}
+        furnitureCategoryId={furnitureCategoryId}
       />
     );
   } catch (error) {
