@@ -50,23 +50,6 @@
 
 پرداخت در نسخهٔ نمایشی با محیط Sandbox زرین‌پال انجام می‌شود. اطلاعات ورود مدیر در مخزن عمومی قرار نمی‌گیرد.
 
-## تصاویر رابط کاربری
-
-تصاویر دسکتاپ و موبایل از پوشهٔ `public/screenshots/` نمایش داده شده‌اند. نام فایل‌های موبایل در این مجموعه شماره‌گذاری روشنی برای هر صفحه ندارند؛ بنابراین برای جلوگیری از نسبت‌دادن عنوان اشتباه، آن‌ها با نام فایلشان فهرست شده‌اند.
-
-### دسکتاپ
-
-- [اسکرین‌شات دسکتاپ ۱](public/screenshots/desktop/desktop-1.png)
-- [اسکرین‌شات دسکتاپ ۲](public/screenshots/desktop/desktop-2.png)
-- [اسکرین‌شات دسکتاپ ۳](public/screenshots/desktop/desktop-3.png)
-- [اسکرین‌شات دسکتاپ ۴](public/screenshots/desktop/desktop-4.png)
-- [اسکرین‌شات دسکتاپ ۵](public/screenshots/desktop/desktop-5.png)
-
-### موبایل
-
-| <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max.png" alt="اسکرین‌شات موبایل" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(1).png" alt="اسکرین‌شات موبایل شمارهٔ ۱" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(2).png" alt="اسکرین‌شات موبایل شمارهٔ ۲" width="180"> |
-
-| <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(3).png" alt="اسکرین‌شات موبایل شمارهٔ ۳" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(4).png" alt="اسکرین‌شات موبایل شمارهٔ ۴" width="180"> | <img src="public/screenshots/mobile/mobile-iPhone_17_Pro_Max%20(5).png" alt="اسکرین‌شات موبایل شمارهٔ ۵" width="180"> |
 
 ## ویژگی‌ها
 
